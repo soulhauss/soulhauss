@@ -141,21 +141,32 @@ const T=[
  {k:"photo",c:"Community",a:"stars",A:C.green,B:C.gold,cap:"Good people",t:"Photo caption goes here"},
  {k:"photo",c:"Behind the scenes",a:"bunting",A:C.sand,B:C.green,cap:"Getting ready",t:"Photo caption goes here"},
  {k:"photo",c:"Events",a:"mug",A:C.sage,B:C.green,cap:"Tea break",t:"Photo caption goes here"}];
-const cats=["All",...new Set(T.filter(x=>x.k!=="note").map(x=>x.c))];let f="All";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function safeImg(u){u=String(u||"").trim();return u.indexOf("/img/uploads/")===0||u.indexOf("img/uploads/")===0?u:""}
+function safeLink(u){u=String(u||"").trim();return /^https:\/\//.test(u)?u:""}
+let SAMPLE=T.slice();
+const NOTEBG=[C.burnt,C.green,C.brown];
+function fromData(it,n){
+ if(it.type==="note")return {k:"note",c:"Community",bg:NOTEBG[n%3],q:esc(it.quote),s:esc(it.source||"SoulHauss")};
+ const img=safeImg(it.image);
+ return {k:it.type==="video"?"video":"photo",c:it.category||"Community",real:true,img:img,a:"sun",A:C.brown,B:C.gold,cap:it.caption||"",t:it.title||it.caption||"Photo",d:it.duration||"",desc:it.description||"",vurl:safeLink(it.videoLink)}}
+const cats0=()=>["All",...new Set(T.filter(x=>x.k!=="note").map(x=>x.c))];
+let cats=cats0();let f="All";
+
 const bd=document.getElementById("bd");
 function tile(x,i){
  if(x.k==="note")return `<div class="t" style="cursor:default"><div class="in2 note2" style="background:${x.bg}">${x.q}<small>${x.s}</small></div></div>`;
- const art=ART[x.a](x.A,x.B);
- return `<button class="t" data-i="${i}" aria-label="${x.k==="video"?"Play video":"Open photo"}: ${x.t}"><span class="tape"></span><div class="in2 pl"><div class="im">${art}${x.k==="video"?`<span class="play"><span></span></span><span class="dur">${x.d}</span>`:""}<span class="badge">${x.k==="video"?"Video":"Photo"} goes here</span></div><div class="cap">${x.cap||"&nbsp;"}</div></div></button>`}
+ const art=x.img?`<img src="${esc(x.img)}" alt="${esc(x.cap||x.t)}" loading="lazy" style="width:100%;display:block">`:ART[x.a](x.A,x.B);
+ return `<button class="t" data-i="${i}" aria-label="${x.k==="video"?"Play video":"Open photo"}: ${esc(x.t)}"><span class="tape"></span><div class="in2 pl"><div class="im">${art}${x.k==="video"?`<span class="play"><span></span></span><span class="dur">${x.d}</span>`:""}${x.real?"":`<span class="badge">${x.k==="video"?"Video":"Photo"} goes here</span>`}</div><div class="cap">${x.cap?esc(x.cap):"&nbsp;"}</div></div></button>`}
 function render(){
  document.getElementById("fl").innerHTML=cats.map(c=>`<button class="f" aria-pressed="${c===f}" data-c="${c}">${c}</button>`).join("");
  bd.innerHTML=T.map((x,i)=>({x,i})).filter(o=>f==="All"||o.x.c===f||o.x.k==="note").map(o=>tile(o.x,o.i)).join("")}
 document.getElementById("fl").onclick=e=>{const b=e.target.closest(".f");if(b){f=b.dataset.c;render()}};
 const d=document.getElementById("dlg");
-function open_(i){const x=T[i];document.getElementById("lim").innerHTML=ART[x.a](x.A,x.B);document.getElementById("lt").textContent=x.t;document.getElementById("ld").textContent=x.k==="video"?"A short video plays here.":"A longer caption, the date and where it was taken go here.";d.showModal()}
+function open_(i){const x=T[i];document.getElementById("lim").innerHTML=x.img?`<img src="${esc(x.img)}" alt="${esc(x.cap||x.t)}" style="width:100%;display:block">`:ART[x.a](x.A,x.B);document.getElementById("lt").textContent=x.t;const ld=document.getElementById("ld");if(x.real){ld.textContent=x.desc||"";if(x.vurl){const a=document.createElement("a");a.href=x.vurl;a.rel="noopener";a.textContent="Watch the video \u2192";ld.appendChild(document.createElement("br"));ld.appendChild(a)}}else ld.textContent=x.k==="video"?"A short video plays here.":"A longer caption, the date and where it was taken go here.";d.showModal()}
 bd.onclick=e=>{const b=e.target.closest(".t[data-i]");if(b)open_(+b.dataset.i)};
 document.getElementById("cl").onclick=()=>d.close();d.addEventListener("click",e=>{if(e.target===d)d.close()});
-render();
-if(location.hash==="#open")open_(5);
+function start(){cats=cats0();render();if(location.hash==="#open")open_(5)}
+fetch("data/board.json").then(r=>r.json()).then(j=>{let n=0;const L=(j.items||[]).filter(it=>it.type==="note"||it.agreed===true).map(it=>fromData(it,n++));if(L.length)T.length=0,L.forEach(x=>T.push(x));start()}).catch(start);
 </script><script src="menu.js"></script>
 </body></html>

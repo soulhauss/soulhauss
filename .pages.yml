@@ -40,3 +40,41 @@ content:
           - { name: price, label: "Price line, for example Tickets £10", type: string }
           - { name: access, label: Accessibility note, type: string }
           - { name: link, label: "Luma link to book", type: string }
+  - name: board
+    label: Community Board
+    type: file
+    path: data/board.json
+    format: json
+    fields:
+      - name: items
+        label: Board items
+        type: object
+        list: true
+        fields:
+          - { name: type, label: "What is it?", type: select, options: { values: [photo, video, note] } }
+          - { name: agreed, label: "Everyone pictured has said yes to being shown (not needed for a note)", type: boolean }
+          - { name: category, label: "Group, for example Events, Creative, Community", type: string }
+          - { name: image, label: Photo (or a picture for the video), type: image }
+          - { name: caption, label: Short caption, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: description, label: "A longer caption: date, place, what happened", type: text }
+          - { name: videoLink, label: "Video link, starting https:// (videos only)", type: string }
+          - { name: duration, label: "Video length, for example 0:24 (videos only)", type: string }
+          - { name: quote, label: "The words (notes only)", type: string }
+          - { name: source, label: "Who said it (notes only)", type: string }
+  - name: sponsors
+    label: "Powered by (sponsors)"
+    type: file
+    path: data/sponsors.json
+    format: json
+    fields:
+      - name: sponsors
+        label: Sponsors
+        type: object
+        list: true
+        fields:
+          - { name: agreed, label: "They have said yes to being named on the website", type: boolean }
+          - { name: name, label: Name, type: string }
+          - { name: line, label: "What they do (shown under the name)", type: string }
+          - { name: logo, label: "Logo (only with their permission)", type: image }
+          - { name: link, label: "Website link, starting https:// (optional)", type: string }

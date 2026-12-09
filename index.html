@@ -305,12 +305,7 @@ footer p,footer li{font-size:15px;margin:0 0 6px}footer ul{list-style:none;paddi
 </div></section>
 
 <section class="pow" aria-label="Sponsors"><div class="wrap"><small>Powered by</small>
- <div class="track"><div class="slide">
-  <span class="sp logoph">Leeds City Council logo to come</span><span class="sp stack"><b>Emma Fielding</b>Award Winning Property Developer</span>
-  <span class="sp logoph">Leeds City Council logo to come</span><span class="sp stack"><b>Emma Fielding</b>Award Winning Property Developer</span>
-  <span class="sp logoph">Leeds City Council logo to come</span><span class="sp stack"><b>Emma Fielding</b>Award Winning Property Developer</span>
-  <span class="sp logoph">Leeds City Council logo to come</span><span class="sp stack"><b>Emma Fielding</b>Award Winning Property Developer</span>
- </div></div></div></section>
+ <div class="track"><div class="slide" id="slide"></div></div></div></section>
 
 <footer><div class="wrap"><div class="fg">
  <div><a class="logo flogo" href="index.html" aria-label="SoulHauss home"><img src="assets/soulhauss-logo.png" alt="SoulHauss"></a><h3 style="margin-top:16px">About SoulHauss</h3><p>A cultural home for connection, creativity and belonging.</p><p>A space to meet people, share ideas and feel part of something.</p></div>
@@ -335,6 +330,21 @@ fetch("data/home-events.json").then(function(r){return r.json()}).then(function(
  var ev=(d.events||[]).slice(0,3);
  box.innerHTML=ev.map(function(e,i){return '<article class="card c'+(i%3+1)+' grain"><span class="date"><b>'+esc(e.day)+'</b>'+esc(e.month)+' &middot; '+esc(e.weekday)+'</span><h3>'+esc(e.title)+'</h3><p class="t">'+esc(e.time)+'</p><p class="v">'+esc(e.venue)+'</p><p class="pr">'+esc(e.price)+'</p><p class="ac">'+esc(e.access)+'</p><a class="btn" href="'+esc(safe(e.link))+'">Book on Luma &rarr;</a></article>'}).join("")||"<p>New events coming soon. <a href=\"calendar.html\">See the calendar</a>.</p>";
 }).catch(function(){box.innerHTML='<p>We could not load the events just now. <a href="https://luma.com/soulhauss">See them on Luma</a>.</p>'});
+})();
+</script>
+<script>
+(function(){var s=document.getElementById("slide");if(!s)return;
+function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function img(u){u=String(u||"").trim();return u.indexOf("/img/uploads/")===0||u.indexOf("img/uploads/")===0?u:""}
+function link(u){u=String(u||"").trim();return /^https:\/\//.test(u)?u:""}
+function draw(list){var one=list.map(function(p){
+ var inner=p.logo?'<img src="'+esc(p.logo)+'" alt="'+esc(p.name)+'" style="max-height:54px;width:auto;display:block">':'<span class="sp stack"><b>'+esc(p.name)+'</b>'+esc(p.line)+'</span>';
+ return p.link?'<a href="'+esc(p.link)+'" rel="noopener" style="color:inherit;text-decoration:none">'+inner+'</a>':inner}).join("");
+ s.innerHTML=one+one+one+one}
+var sample=[{name:"Leeds City Council logo to come",line:"",logo:"",link:""},{name:"Emma Fielding",line:"Award Winning Property Developer",logo:"",link:""}];
+fetch("data/sponsors.json").then(function(r){return r.json()}).then(function(d){
+ var L=(d.sponsors||[]).filter(function(p){return p.agreed===true&&p.name}).map(function(p){return {name:p.name,line:p.line,logo:img(p.logo),link:link(p.link)}});
+ draw(L.length?L:sample)}).catch(function(){draw(sample)});
 })();
 </script>
 <script src="door.js"></script>
