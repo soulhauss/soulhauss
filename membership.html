@@ -149,10 +149,10 @@ input[aria-invalid=true]{border-color:#B3261E}.err{color:#B3261E;font-size:14px;
    <label class="l" for="n">Name</label><input id="n" type="text" autocomplete="name" aria-describedby="en"><div class="err" id="en" role="alert"></div>
    <label class="l" for="e">Email address</label><input id="e" type="email" autocomplete="email" aria-describedby="ee"><div class="err" id="ee" role="alert"></div>
    <div class="consent"><input id="c" type="checkbox" aria-describedby="ec"><label for="c">I'm happy for SoulHauss to email me about Membership. I can ask to stop at any time.</label></div><div class="err" id="ec" role="alert"></div>
-   <div class="consent"><input id="nl" type="checkbox"><label for="nl">I would also like the SoulHauss newsletter. This is optional, and I can unsubscribe at any time.</label></div>
+   <div class="consent"><input id="nl" type="checkbox"><label for="nl">I would also like the SoulHauss newsletter. This is optional. I will get a link to subscribe on Luma, and I can unsubscribe at any time.</label></div>
    <div class="err" id="sendErr" role="alert"></div><button class="go" type="submit">Keep me posted</button>
-   <p class="priv">We'll only use your details to tell you about Membership, and to send the newsletter if you ticked that box. See our <a href="privacy.html">privacy notice</a>. <i>(Wording to check with Shannon.)</i></p></form>
-  <div class="ok" id="ok" role="status"><h3>Thank you<span id="nm"></span>.</h3><p>We've got your interest down. We'll be in touch when Membership opens.</p></div></div>
+   <p class="priv">We'll only use your details to tell you about Membership, and to point you to the newsletter if you ticked that box. See our <a href="privacy.html">privacy notice</a>. <i>(Wording to check with Shannon.)</i></p></form>
+  <div class="ok" id="ok" role="status"><h3>Thank you<span id="nm"></span>.</h3><p>We've got your interest down. We'll be in touch when Membership opens.</p><div id="nlmsg" hidden><p><b>To get the newsletter,</b> subscribe to the SoulHauss calendar on Luma. Luma sends the emails, and you can unsubscribe at any time.</p><a class="go" style="display:inline-block;text-decoration:none;text-align:center" href="https://luma.com/soulhauss" rel="noopener">Subscribe on Luma &rarr;</a></div></div></div>
 </div>
 <div class="steps"><div><b>1</b><p>Tell us your name and email.</p></div><div><b>2</b><p>We keep you in the loop while we build it.</p></div><div><b>3</b><p>You hear first when Membership opens.</p></div></div>
 </div></main>
@@ -171,7 +171,7 @@ $("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
  if(!ok){document.querySelector("[aria-invalid=true]")?.focus();return}
  $("sendErr").textContent="";const b=document.querySelector(".go");b.disabled=true;
  sendForm({form:"membership",name:n,email:m,consent:true,newsletter:$("nl").checked,page:location.pathname,website:document.querySelector(".hp input").value}).then(r=>{b.disabled=false;
- if(r.ok){$("nm").textContent=", "+n.split(" ")[0];$("f").style.display="none";$("ok").classList.add("show")}
+ if(r.ok){$("nm").textContent=", "+n.split(" ")[0];$("f").style.display="none";$("nlmsg").hidden=!$("nl").checked;$("ok").classList.add("show")}
  else $("sendErr").textContent=r.notConnected?"This form is not connected yet, so nothing has been sent. (Draft site.)":"Sorry, that did not send. Please try again, or email connect@soulhauss.com."})});
 if(location.hash==="#err")$("f").requestSubmit();
 if(location.hash==="#done"){$("n").value="Sam Example";$("e").value="sam@example.com";$("c").checked=true;$("f").requestSubmit()}
