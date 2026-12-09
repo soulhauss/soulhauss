@@ -1,0 +1,147 @@
+/* Front door, taken from the current site */
+:root{
+  --paper:#F3EFDD;
+  --white:#FFFDF6;
+  --sand:#EBD3A4;
+  --sage:#B9BC8F;
+  --sage-deep:#7C8450;
+  --olive:#3A3D1F;
+  --ink:#2A2413;
+  --amber:#D08838;
+  --gold:#E9B454;
+  --pop:#BF4317;
+  --pop-soft:#D9722F;
+  --pop-deep:#A93A12;
+
+  --ff-display:"Playfair Display","Iowan Old Style",Georgia,serif;
+  --ff-hand:"Jost","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --ff-note:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --ff-mono:"Jost","Avenir Next","Helvetica Neue",Arial,sans-serif;
+
+  --ease:cubic-bezier(.2,.7,.1,1);
+  --pad:clamp(20px,5.4vw,44px);
+  --max:1280px;
+}
+:root,html[data-mood="mid"]{
+  --bg:var(--paper); --fg:var(--ink); --soft:#5B5230; --card:#FBF8EC;
+  --accent:var(--pop); --cta-bg:var(--pop); --cta-fg:var(--white);
+  --cell-off:rgba(42,36,19,.12);
+  --panel:var(--olive); --panel-fg:var(--paper);
+  --bar-bg:var(--olive); --bar-fg:var(--paper); --bar-btn:var(--gold); --bar-btn-fg:var(--ink);
+  --shadow:rgba(42,36,19,.18);
+}
+html.door-closed,html.door-closed body{overflow:hidden;height:100%}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.defs{position:absolute}
+.door{display:none;position:fixed;inset:0;z-index:100;overflow:hidden auto;background-color:var(--paper);color:var(--ink);transition:background-color .55s ease .95s}
+.door-closed .door{display:grid;place-items:center}
+.door__scene{width:min(88vw,50vh,480px);padding-block:10px;text-align:center;transform-origin:50% 66%;transition:transform 1.25s cubic-bezier(.55,0,.3,1) .55s,opacity .55s ease 1.1s}
+.door__kicker{margin:0 0 4px;font:700 .9rem/1.3 var(--ff-mono)}
+.door__title{margin:0 0 3.2vh;font-weight:800;font-size:clamp(1.9rem,8.2vw,2.7rem);line-height:1.02;color:var(--pop)}
+.doorway{position:relative;aspect-ratio:360/470;perspective:1100px}
+.doorway__wall{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.doorway__glow,.doorway__leaf{position:absolute;left:25%;top:27.66%;width:50%;height:63.83%}
+.doorway__glow{background:radial-gradient(ellipse at 50% 66%,#FFF3CF 0%,#F6CB6C 55%,#D08838 100%);opacity:0;transition:opacity .5s ease .1s}
+.doorway__leaf{transform-origin:left center;transition:transform 1.1s cubic-bezier(.6,0,.2,1);will-change:transform}
+.doorway__leaf svg{width:100%;height:100%}
+.doorway.thud{animation:thud .2s ease-out}
+@keyframes thud{0%{transform:translateX(0)}30%{transform:translateX(-4px)}65%{transform:translateX(3px)}100%{transform:translateX(0)}}
+.knock{position:absolute;font-weight:800;font-size:1.5rem;color:var(--ink);opacity:0;transform:scale(.5) rotate(var(--kr));transition:opacity .15s,transform .28s cubic-bezier(.3,1.5,.5,1)}
+.knock.on{opacity:1;transform:scale(1) rotate(var(--kr))}
+.knock--1{left:-3%;top:40%;--kr:-13deg}
+.knock--2{right:-5%;top:52%;--kr:9deg}
+.door__note{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:2.2vh 0 0;font:700 .9rem/1.3 var(--ff-mono)}
+.door__dots{display:inline-flex;gap:5px}
+.door__dots i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--ink);transition:background-color .15s,border-color .15s}
+.door__dots i.on{background:var(--pop);border-color:var(--pop)}
+.door__hit{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.door__hit:focus-visible{outline:none}
+.door:has(.door__hit:focus-visible) .doorway{outline:3px dashed var(--ink);outline-offset:10px;border-radius:12px}
+.door__skip{
+  position:relative;z-index:2;display:inline-block;margin-top:4px;
+  min-height:44px;padding:8px 14px;background:none;border:0;color:var(--ink);
+  font:400 .95rem/1 var(--ff-hand);text-decoration:underline;text-underline-offset:4px;cursor:pointer;
+}
+.door.is-open{background-color:transparent}
+.door.is-open .doorway__leaf{transform:rotateY(-103deg)}
+.door.is-open .doorway__glow{opacity:1}
+.door.is-open .door__scene{transform:scale(3.4);opacity:0}
+.door.is-open .door__kicker,.door.is-open .door__title,.door.is-open .door__note,.door.is-open .door__skip,.door.is-open .knock{opacity:0;transition:opacity .25s}
+.h1,.h2,.h3,.door__title,.bat__state,.step__time,.step__h,.next__title,.next__date b,.sleeve__title,.sleeve__when,.rule,.rules__note p,.founder__sig,.stub__price,.noon__now span:first-child{
+  font-family:var(--ff-display);font-weight:600;letter-spacing:-.012em;
+}
+.h1 em,.h2 em,.door__title em{font-style:italic;font-weight:500;color:var(--accent)}
+.door__title{font-size:clamp(2rem,8.4vw,2.9rem);line-height:1.06;color:var(--ink)}
+.door__title em{color:var(--pop);display:block}
+.door__kicker,.door__note,.kicker,.small,.bat__ends,.sleeve__cat,.sleeve__find,.crate__hint,.rules__kicker,.foot__h,.foot__preview,.next__label,.next__date span,.stub__note,.noon__now span:last-child,.bar__text span,.previewtag{font-family:var(--ff-hand);font-weight:600;letter-spacing:.02em}
+.print figcaption,.knock,.mat{font-family:var(--ff-note);font-weight:600}
+.knock{font-size:1.9rem;font-weight:700}
+.lineart{display:block;width:100%;height:auto;overflow:visible}
+.lineart .ink{fill:none;stroke:var(--ink);stroke-width:2.2px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.lineart .ink--fine{stroke-width:1.5px}
+.lineart .ink--light{stroke:#F6EEDD}
+.lineart .shape{transition:transform 1.4s var(--ease)}
+.js .lineart .draw{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1) var(--delay,0s)}
+.js .lineart.in .draw{stroke-dashoffset:0}
+.art .lineart{filter:none}
+.faces .lineart:nth-child(odd){transform:translateY(10px)}
+.faces .lineart:nth-child(odd){transform:none}
+.faces .lineart.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px))}
+.faces .lineart.tilt.is-tilting{box-shadow:none}
+.lineart .aura{transform-box:fill-box;transform-origin:center;animation:glow 8s ease-in-out infinite}
+.lineart .rays{transform-box:fill-box;transform-origin:center;animation:turn 120s linear infinite}
+.lineart .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 4.5s ease-in-out infinite;animation-delay:var(--tw,0s)}
+@keyframes glow{0%,100%{transform:scale(.97);opacity:.88}50%{transform:scale(1.04);opacity:1}}
+@keyframes turn{to{transform:rotate(360deg)}}
+html[data-mood="low"] .lineart .ink:not(.ink--light){stroke:#F1EBD3}
+html[data-mood="low"] .bat .lineart .ink:not(.ink--light){stroke:var(--ink)}
+.door__sun{position:absolute;left:50%;top:45%;width:165%;max-width:none;height:auto;transform:translate(-50%,-50%);transition:transform 1.5s cubic-bezier(.4,0,.2,1)}
+.doorway__wall,.doorway__glow,.doorway__leaf{z-index:1}
+.door__scene{transition:transform 1.1s cubic-bezier(.4,0,.2,1) .35s,opacity .7s ease .75s}
+.door{transition:background-color .7s ease .75s}
+.door.is-open .door__scene{transform:scale(1.06);opacity:0}
+.door.is-open .door__sun{transform:translate(-50%,-50%) scale(1.7)}
+.door__skip{margin-top:3vh}
+.burst{position:absolute;z-index:3;width:120px;height:120px;margin:-60px 0 0 -60px;pointer-events:none;animation:burst .85s cubic-bezier(.2,.8,.2,1) forwards}
+.burst--big{width:180px;height:180px;margin:-90px 0 0 -90px}
+.burst svg{width:100%;height:100%}
+@keyframes burst{0%{transform:scale(.15) rotate(-25deg);opacity:0}22%{opacity:1}100%{transform:scale(1.2) rotate(28deg);opacity:0}}
+.h1 em,.h2 em,.door__title em{color:inherit}
+.door__title em{color:var(--pop)}
+.doorway{z-index:0}
+.door__kicker,.door__title{position:relative;z-index:1}
+.door{background-image:radial-gradient(ellipse at 50% 48%,rgba(233,180,84,.2),rgba(233,180,84,0) 64%),repeating-linear-gradient(90deg,rgba(42,36,19,.04) 0 2px,transparent 2px 9px),repeating-linear-gradient(0deg,rgba(42,36,19,.025) 0 1px,transparent 1px 7px)}
+.door.is-open{background-image:none}
+.door__hit{touch-action:manipulation}
+.lineart .ink--hair{stroke-width:1.05px}
+.door{background-color:var(--sand);background-image:radial-gradient(ellipse at 50% 48%,rgba(255,246,214,.75),rgba(255,246,214,0) 62%),repeating-linear-gradient(90deg,rgba(255,253,246,.26) 0 2px,transparent 2px 8px)}
+.door.is-open{background-image:none}
+.door[hidden]{display:none !important}
+.door-closed .door,.door.is-open{display:grid;place-items:center}
+.door{transition:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.door__hit{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.door__scene{transition:transform 1.6s cubic-bezier(.45,0,.2,1),opacity .4s ease;will-change:transform}
+.door.is-open{overflow:hidden;background-color:var(--sand);background-image:radial-gradient(ellipse at 50% 48%,rgba(255,246,214,.75),rgba(255,246,214,0) 62%),repeating-linear-gradient(90deg,rgba(255,253,246,.26) 0 2px,transparent 2px 8px)}
+.door.is-open .door__scene{transform:none;opacity:1}
+.door.is-open .doorway__leaf{transform:rotateY(-112deg);transition:transform 1.3s cubic-bezier(.55,0,.15,1)}
+.door.is-open .doorway__glow{opacity:1;transition:opacity .45s ease .08s}
+.door.is-open .door__sun{transform:translate(-50%,-50%) scale(1.28);transition:transform 2.2s cubic-bezier(.4,0,.2,1)}
+.fanlight{transition:fill .35s ease}
+.door.knocked-1 .fanlight{fill:#FFEFB0}
+.door__flood{position:absolute;left:var(--fx,50%);top:var(--fy,56%);width:40vmax;height:40vmax;margin:-20vmax 0 0 -20vmax;border-radius:50%;pointer-events:none;z-index:4;opacity:0;transform:scale(.16);
+  background:radial-gradient(circle,#FFFAEA 0,#FFFAEA 50%,#FBE7AA 74%,rgba(243,214,132,0) 100%);transition:transform 1.2s cubic-bezier(.6,0,.35,1),opacity .45s ease;will-change:transform,opacity}
+.door.is-flood .door__flood{opacity:1;transform:scale(9)}
+.door.is-flood .door__scene{transform:scale(1.45)}
+.door.is-through{background:transparent;pointer-events:none}
+.door.is-through .door__scene,.door.is-through .burst{opacity:0;transition:none}
+.door.is-through .door__flood{opacity:0;transition:opacity 1s ease}
+.calm .doorway.thud{animation:none}
+.calm .burst{animation:burst-soft .8s ease forwards}
+@keyframes burst-soft{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+.calm .door.is-open .doorway__leaf{transform:none;opacity:0;transition:opacity .5s ease}
+.calm .door.is-open .door__sun{transform:translate(-50%,-50%)}
+.calm .door.is-flood .door__scene{transform:none}
+.calm .door__flood{transform:scale(9);transition:opacity .65s ease}
+.calm .door.is-flood .door__flood{transform:scale(9)}
+.calm .door__sun .rays,.calm .door__sun .aura{animation:none}
+@keyframes lampglow{from{opacity:.3}to{opacity:.95}}

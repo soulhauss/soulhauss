@@ -1,0 +1,9 @@
+/* Phone menu */
+.burger{cursor:pointer;min-width:44px;min-height:44px}
+@media (max-width:820px){
+  .nav.open ul{display:flex !important;flex-direction:column;gap:0;position:fixed;left:0;right:0;top:0;padding:84px 24px 28px;background:#4A1E0E;z-index:40;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+  .nav.open ul li{border-bottom:1px solid rgba(227,204,163,.2)}
+  .nav.open ul a{display:block;padding:15px 4px;font-size:19px;color:#F4EAD3}
+  .nav.open .burger{position:relative;z-index:50}
+  .nav.open .logo{position:relative;z-index:50}
+}

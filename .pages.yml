@@ -1,0 +1,42 @@
+# Pages CMS settings: what Shannon can edit, and where photos go.
+media:
+  input: img/uploads
+  output: /img/uploads
+content:
+  - name: guests
+    label: Guests
+    type: file
+    path: data/guests.json
+    format: json
+    fields:
+      - name: guests
+        label: Guests
+        type: object
+        list: true
+        fields:
+          - { name: agreed, label: "This guest has said yes to being named and shown on the website", type: boolean }
+          - { name: name, label: Name, type: string }
+          - { name: role, label: "What they do", type: string }
+          - { name: photo, label: Photo (only with their permission), type: image }
+          - { name: bio, label: "A few lines about them", type: text }
+          - { name: link, label: "Website or Instagram link (optional)", type: string }
+  - name: home-events
+    label: "Homepage events (the three cards)"
+    type: file
+    path: data/home-events.json
+    format: json
+    fields:
+      - name: events
+        label: Events
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Event name, type: string }
+          - { name: day, label: "Day number, for example 7", type: string }
+          - { name: month, label: "Month, for example Jan", type: string }
+          - { name: weekday, label: "Day of the week, for example Thursday", type: string }
+          - { name: time, label: "Time, for example 12:30pm to 5pm", type: string }
+          - { name: venue, label: Where, type: string }
+          - { name: price, label: "Price line, for example Tickets £10", type: string }
+          - { name: access, label: Accessibility note, type: string }
+          - { name: link, label: "Luma link to book", type: string }
