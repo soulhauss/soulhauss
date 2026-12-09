@@ -1,10 +1,100 @@
 {
   "cards": [
-    { "show": true, "message": "You don't have to be on form to be welcome here." },
-    { "show": true, "message": "Resting counts as doing something." },
-    { "show": true, "message": "Come as you are. Leave a bit lighter." },
-    { "show": true, "message": "Small steps still get you there." },
-    { "show": true, "message": "You're allowed to take up space." },
-    { "show": true, "message": "Nobody is watching how you do this. Do it your way." }
+    {
+      "show": true,
+      "message": "You don't have to be on form to be welcome here."
+    },
+    {
+      "show": true,
+      "message": "Resting counts as doing something."
+    },
+    {
+      "show": true,
+      "message": "Come as you are. Leave a bit lighter."
+    },
+    {
+      "show": true,
+      "message": "Small steps still get you there."
+    },
+    {
+      "show": true,
+      "message": "You're allowed to take up space."
+    },
+    {
+      "show": true,
+      "message": "Nobody is watching how you do this. Do it your way."
+    },
+    {
+      "show": true,
+      "message": "The weird thing about bravery is when you’re doing it right it feels like fear."
+    },
+    {
+      "show": true,
+      "message": "As long as I am alive I can begin again and again and again."
+    },
+    {
+      "show": true,
+      "message": "Sometimes it takes years and years to get that one year that changes your life."
+    },
+    {
+      "show": true,
+      "message": "Fill your life with ‘I can’t believe I did that’ instead of ‘I wish I would have done that’."
+    },
+    {
+      "show": true,
+      "message": "If you don’t know what to pursue right now, pursue yourself. Then the right path will reveal itself."
+    },
+    {
+      "show": true,
+      "message": "Being ready is a myth. You try, you fail, you figure it out & you get better."
+    },
+    {
+      "show": true,
+      "message": "You’re doing better than you think."
+    },
+    {
+      "show": true,
+      "message": "What if everything works out better than you imagined?"
+    },
+    {
+      "show": true,
+      "message": "Trust your gut, then be brave enough to follow it."
+    },
+    {
+      "show": true,
+      "message": "Never take criticism from someone you wouldn’t take advice from."
+    },
+    {
+      "show": true,
+      "message": "If it makes you happy, it’s not a waste of time."
+    },
+    {
+      "show": true,
+      "message": "May the love you give return tenfold."
+    },
+    {
+      "show": true,
+      "message": "Maybe you didn’t get what you wanted because you deserved more."
+    },
+    {
+      "show": true,
+      "message": "Keep going, because you deserve to see what happens when all your hard work pays off."
+    },
+    {
+      "show": true,
+      "message": "Rest is productive too."
+    },
+    {
+      "show": true,
+      "message": "You've already survived every version of yourself that thought it couldn’t."
+    },
+    {
+      "show": true,
+      "message": "Pressure makes diamonds."
+    },
+    {
+      "show": true,
+      "message": "You miss 100% of the shots you don’t take."
+    }
   ]
 }
