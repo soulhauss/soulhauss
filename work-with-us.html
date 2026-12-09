@@ -136,7 +136,7 @@ textarea[aria-invalid=true]{border-color:#B3261E}
 </style><link rel="stylesheet" href="menu.css">
 <script src="send.js"></script>
 <link rel="stylesheet" href="affirm.css">
-</head><body>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&display=swap" rel="stylesheet"><link rel="stylesheet" href="look.css"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="recolour" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0.914 0.957"/><feFuncG type="discrete" tableValues="0.706 0.918"/><feFuncB type="discrete" tableValues="0.329 0.827"/></feComponentTransfer></filter></svg>
 <header class="top grain">
 <svg class="light" viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE2A8" stop-opacity=".6"/><stop offset="1" stop-color="#FFC775" stop-opacity=".15"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="3.5"/></filter></defs><g transform="translate(560,-30) skewX(-24)" filter="url(#bl)" fill="url(#lg)"><rect x="330" y="30" width="190" height="190"/><rect x="535" y="30" width="190" height="190"/><rect x="740" y="30" width="190" height="190"/><rect x="330" y="235" width="190" height="190"/><rect x="535" y="235" width="190" height="190"/><rect x="740" y="235" width="190" height="190"/></g></svg>
@@ -145,7 +145,7 @@ textarea[aria-invalid=true]{border-color:#B3261E}
 <span class="eyebrow" style="color:var(--ochre)">Work with us</span><h1>Fancy working with us?</h1><p>Got an idea? Something you'd love to bring to SoulHauss? We're always happy to hear from people doing interesting things.</p></div></header>
 
 <main><div class="wrap">
-<p class="draftnote"><b>Draft.</b> The form is not connected yet, so it does not send or store anything. The privacy wording is a first try for you to check. Where enquiries land (an inbox, a spreadsheet or a board) is not decided yet.</p>
+<details class="draftnote"><summary>Notes for Shannon</summary><div class="dn-body"><b>Draft.</b> The form is not connected yet, so it does not send or store anything. The privacy wording is a first try for you to check. Where enquiries land (an inbox, a spreadsheet or a board) is not decided yet.</div></details>
 <div class="two" style="align-items:start">
  <div><div class="art"><svg viewBox="0 0 520 380" role="img" aria-label="Drawn artwork: a woman and a man in profile facing each other, with a gold star between them and a golden sun behind, in brand colours">
   <circle cx="260" cy="190" r="170" fill="#CE8A39"/><circle cx="260" cy="190" r="170" fill="none" stroke="#F0C27A" stroke-opacity=".4" stroke-width="2"/>
@@ -169,7 +169,13 @@ textarea[aria-invalid=true]{border-color:#B3261E}
   <div class="ok" id="ok" role="status"><h3>Thank you<span id="nm"></span>.</h3><p>Your enquiry is with us. We read every one, and we'll be in touch if it feels like a fit.</p></div></div>
 </div></div></main>
 <section class="cta"><div class="wrap"><div><h2>Just want to come along?</h2><p style="margin:6px 0 0">See what's on and book a seat.</p></div><a href="calendar.html">Explore What's On &rarr;</a></div></section>
-<footer><div class="wrap">connect@soulhauss.com &middot; Instagram @soulhauss_ &middot; TikTok @soulhauss &middot; <a href="feedback.html" style="color:inherit">Feedback</a> &middot; Draft of the new website. Not live.</div></footer>
+<div class="cs" aria-hidden="true"><img src="assets/crowd.svg" alt=""></div>
+<footer><div class="wrap"><div class="fg">
+ <div><a class="logo flogo" href="index.html" aria-label="SoulHauss home"><img src="assets/soulhauss-logo.png" alt="SoulHauss"></a><h3 style="margin-top:16px">About SoulHauss</h3><p>A cultural home for connection, creativity and belonging.</p><p>A space to meet people, share ideas and feel part of something.</p></div>
+ <div><h3>Find your way</h3><ul><li><a href="calendar.html">Calendar</a></li><li><a href="past-events.html">Past events</a></li><li><a href="community.html">Community Board</a></li><li><a href="guests.html">Guests</a></li><li><a href="membership.html">Membership</a></li><li><a href="work-with-us.html">Work with us</a></li></ul></div>
+ <div><h3>Say hello</h3><ul><li><a href="mailto:connect@soulhauss.com">connect@soulhauss.com</a></li><li><a href="https://www.instagram.com/soulhauss_/" rel="noopener">Instagram @soulhauss_</a></li><li><a href="https://www.tiktok.com/@soulhauss" rel="noopener">TikTok @soulhauss</a></li><li><a href="house-rules.html">House rules</a></li><li><a href="accessibility.html">Accessibility</a></li><li><a href="feedback.html">Feedback</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+ <div><h3>Stay in the loop</h3><p>Good things are happening. Follow our calendar on Luma to get updates and upcoming events in your inbox.</p><a class="sub-btn" href="https://luma.com/soulhauss" rel="noopener">Subscribe on Luma &rarr;</a><p class="tiny">This opens Luma, which sends the emails. You can unsubscribe at any time. See our <a href="privacy.html">privacy policy</a>.</p></div>
+</div><div class="copy">SoulHauss, Leeds. Draft of the new website. Not live.</div></div></footer>
 <script>
 const $=id=>document.getElementById(id);
 const bad=(i,m,e)=>{$(i).setAttribute("aria-invalid","true");$(e).textContent=m},good=(i,e)=>{$(i).removeAttribute("aria-invalid");$(e).textContent=""};
@@ -190,4 +196,5 @@ if(location.hash==="#err")$("f").requestSubmit();
 if(location.hash==="#done"){$("n").value="Sam Example";$("e").value="sam@example.com";$("d").value="Ceramics";$("w").value="A workshop";$("c").checked=true;$("f").requestSubmit()}
 </script><script src="menu.js"></script>
 <script src="affirm.js"></script>
+<script src="look.js" defer></script>
 </body></html>
