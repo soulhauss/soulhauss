@@ -1,7 +1,37 @@
 {
   "events": [
-    { "title": "SoulHauss Lounge", "day": "7", "month": "Jan", "weekday": "Thursday", "time": "12:30pm to 5pm", "venue": "Roots Of Respect, 16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN", "price": "Tickets £10 to £14", "access": "Accessibility info to add", "link": "https://luma.com/vy5ktm8d" },
-    { "title": "SoulHauss Read n Chill", "day": "7", "month": "Jan", "weekday": "Thursday", "time": "5:30pm to 7:30pm", "venue": "Roots Of Respect, 16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN", "price": "Tickets £9", "access": "Accessibility info to add", "link": "https://luma.com/vx245o3h" },
-    { "title": "Women's Wellness Soulcial", "day": "24", "month": "Jan", "weekday": "Sunday", "time": "3pm to 5:30pm", "venue": "Roots Of Respect, 16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN", "price": "Tickets £10 to £18", "access": "Accessibility info to add", "link": "https://luma.com/xqodmi4f" }
+    {
+      "title": "SoulHauss Lounge TEST",
+      "day": "7",
+      "month": "Jan",
+      "weekday": "Thursday",
+      "time": "12:30pm to 5pm",
+      "venue": "Roots Of Respect, 16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN",
+      "price": "Tickets £10 to £14",
+      "access": "Accessibility info to add",
+      "link": "https://luma.com/vy5ktm8d"
+    },
+    {
+      "title": "SoulHauss Read n Chill",
+      "day": "7",
+      "month": "Jan",
+      "weekday": "Thursday",
+      "time": "5:30pm to 7:30pm",
+      "venue": "Roots Of Respect, 16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN",
+      "price": "Tickets £9",
+      "access": "Accessibility info to add",
+      "link": "https://luma.com/vx245o3h"
+    },
+    {
+      "title": "Women's Wellness Soulcial",
+      "day": "24",
+      "month": "Jan",
+      "weekday": "Sunday",
+      "time": "3pm to 5:30pm",
+      "venue": "Roots Of Respect, 16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN",
+      "price": "Tickets £10 to £18",
+      "access": "Accessibility info to add",
+      "link": "https://luma.com/xqodmi4f"
+    }
   ]
 }
