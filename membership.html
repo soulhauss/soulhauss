@@ -124,6 +124,7 @@ input[aria-invalid=true]{border-color:#B3261E}.err{color:#B3261E;font-size:14px;
 @media(max-width:860px){.two{grid-template-columns:1fr;gap:26px}.steps{grid-template-columns:1fr}.card{padding:22px 18px}}
 </style><link rel="stylesheet" href="menu.css">
 <script src="send.js"></script>
+<link rel="stylesheet" href="affirm.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="recolour" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0.914 0.957"/><feFuncG type="discrete" tableValues="0.706 0.918"/><feFuncB type="discrete" tableValues="0.329 0.827"/></feComponentTransfer></filter></svg>
 <header class="top grain">
@@ -174,4 +175,5 @@ $("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
 if(location.hash==="#err")$("f").requestSubmit();
 if(location.hash==="#done"){$("n").value="Sam Example";$("e").value="sam@example.com";$("c").checked=true;$("f").requestSubmit()}
 </script><script src="menu.js"></script>
+<script src="affirm.js"></script>
 </body></html>

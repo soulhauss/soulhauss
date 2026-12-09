@@ -78,3 +78,16 @@ content:
           - { name: line, label: "What they do (shown under the name)", type: string }
           - { name: logo, label: "Logo (only with their permission)", type: image }
           - { name: link, label: "Website link, starting https:// (optional)", type: string }
+  - name: affirmations
+    label: "Affirmation cards (the little pop-up)"
+    type: file
+    path: data/affirmations.json
+    format: json
+    fields:
+      - name: cards
+        label: Cards
+        type: object
+        list: true
+        fields:
+          - { name: message, label: "The message (keep it short, about a line)", type: string }
+          - { name: show, label: "Show this card", type: boolean, default: true }

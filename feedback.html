@@ -125,6 +125,7 @@ input[aria-invalid=true]{border-color:#B3261E}.err{color:#B3261E;font-size:14px;
 textarea{width:100%;font:inherit;padding:13px 14px;border:1.5px solid #B8A38C;border-radius:10px;background:#fff;min-height:120px;resize:vertical}textarea:focus{outline:3px solid #CE8A39;outline-offset:2px}textarea[aria-invalid=true]{border-color:#B3261E}.opt{font-weight:400;color:#6b5646}select{width:100%;padding:13px 14px;border:1.5px solid #B8A38C;border-radius:10px;font:inherit;background:#fff;color:var(--ink,#2A1A10)}select:focus{outline:3px solid #CE8A39;outline-offset:2px}
 </style><link rel="stylesheet" href="menu.css">
 <script src="send.js"></script>
+<link rel="stylesheet" href="affirm.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="recolour" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0.914 0.957"/><feFuncG type="discrete" tableValues="0.706 0.918"/><feFuncB type="discrete" tableValues="0.329 0.827"/></feComponentTransfer></filter></svg>
 <header class="top grain">
@@ -167,4 +168,5 @@ $("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
  if(r.ok){$("f").style.display="none";$("ok").classList.add("show")}
  else $("sendErr").textContent=r.notConnected?"This form is not connected yet, so nothing has been sent. (Draft site.)":"Sorry, that did not send. Please try again, or email connect@soulhauss.com."})});
 </script><script src="menu.js"></script>
+<script src="affirm.js"></script>
 </body></html>

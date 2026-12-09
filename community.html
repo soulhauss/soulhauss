@@ -101,6 +101,7 @@ dialog{border:0;border-radius:6px;padding:0;max-width:700px;width:calc(100% - 32
 .soft{color:#8a7a66;font-style:italic}
 @media(max-width:860px){.board{columns:2 150px;column-gap:12px}.t{margin-bottom:12px}.note2{font-size:21px;padding:18px 14px}.pl .cap{font-size:17px}}
 </style><link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="affirm.css">
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="recolour" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0"/><feComponentTransfer><feFuncR type="discrete" tableValues="0.914 0.957"/><feFuncG type="discrete" tableValues="0.706 0.918"/><feFuncB type="discrete" tableValues="0.329 0.827"/></feComponentTransfer></filter></svg>
 <header class="top grain">
@@ -169,4 +170,5 @@ document.getElementById("cl").onclick=()=>d.close();d.addEventListener("click",e
 function start(){cats=cats0();render();if(location.hash==="#open")open_(5)}
 fetch("data/board.json").then(r=>r.json()).then(j=>{let n=0;const L=(j.items||[]).filter(it=>it.type==="note"||it.agreed===true).map(it=>fromData(it,n++));if(L.length)T.length=0,L.forEach(x=>T.push(x));start()}).catch(start);
 </script><script src="menu.js"></script>
+<script src="affirm.js"></script>
 </body></html>

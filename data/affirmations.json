@@ -1,0 +1,10 @@
+{
+  "cards": [
+    { "show": true, "message": "You don't have to be on form to be welcome here." },
+    { "show": true, "message": "Resting counts as doing something." },
+    { "show": true, "message": "Come as you are. Leave a bit lighter." },
+    { "show": true, "message": "Small steps still get you there." },
+    { "show": true, "message": "You're allowed to take up space." },
+    { "show": true, "message": "Nobody is watching how you do this. Do it your way." }
+  ]
+}
