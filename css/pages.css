@@ -355,3 +355,31 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .inner .pagehead .jump a{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border:1px solid currentColor;border-radius:999px;color:inherit;font-size:.85rem;font-weight:500;line-height:1.5;text-decoration:none}
 .inner .pagehead .jump a::after{content:"";position:absolute;inset:-8px 0}
 #dates{scroll-margin-top:16px}
+
+/* singles night registration form */
+.pagebody .sf{background:#FFF8F1;color:#2A2B15;border-radius:20px;padding:24px 18px 28px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.pagebody .sf a{color:#2A2B15}
+.pagebody .sf h2{font-size:1.5rem;margin:34px 0 6px;color:#2A2B15}
+.pagebody .sf .l{display:block;font-weight:600;margin:16px 0 6px;padding:0}
+.pagebody .sf input:not([type=checkbox]):not([type=radio]),.pagebody .sf textarea{box-sizing:border-box;width:100%;min-height:48px;padding:10px 14px;border:2px solid #2A2B15;border-radius:14px;background:#fff;color:#2A2B15;font:inherit}
+.pagebody .sf textarea{min-height:110px;resize:vertical}
+.pagebody .sf__set{border:0;margin:0;padding:0;min-width:0}
+.pagebody .sf__opt{display:flex;gap:12px;align-items:flex-start;margin:0;padding:9px 0;font-weight:400;cursor:pointer}
+.pagebody .sf__opt input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:#A44819}
+.pagebody .sf [aria-invalid=true]{outline:3px solid #7A1F06;outline-offset:2px}
+.pagebody .sf__preview{display:block;max-width:200px;max-height:240px;margin-top:12px;border-radius:14px}
+.pagebody .sf__preview[hidden]{display:none}
+.pagebody .sf__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pagebody .sf__err{color:#7A1F06;font-weight:700;margin:20px 0 0}
+.pagebody .sf__err:empty{display:none}
+.pagebody .sf .go{width:100%;margin-top:18px;background:#A44819;color:#FFF8F1;cursor:pointer}
+.pagebody .sf .go:disabled{opacity:.6}
+@media(min-width:700px){.pagebody .sf{padding:44px 56px 48px}}
+.pagebody .sf fieldset.sf__set{border:0;margin:0;padding:0;border-radius:0;background:none;box-shadow:none}
+.pagebody .sf fieldset.sf__set legend{float:left;width:100%;font-size:1rem;color:#2A2B15}
+.pagebody .sf fieldset.sf__set legend+*{clear:both}
+.pagebody .sf label.sf__opt{display:flex;margin:0;padding:8px 0;font-weight:400;min-height:0}
+.pagebody .sf label.sf__opt input[type]{appearance:auto;-webkit-appearance:auto;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0}
+.pagebody .sf form{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;max-width:none}
+.pagehead.sf-head{padding-bottom:12px}
+.pagebody.sf-body{padding-block:10px 36px}
