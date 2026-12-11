@@ -165,7 +165,7 @@ html[data-battery="1"] .pagebody .fold:not([open]),html[data-battery="2"] .pageb
 /* the three doors, closed: a panelled door with its name underneath */
 .pagebody .fold:not([open]){background:none;border:0;border-radius:0;box-shadow:none;color:inherit}
 .pagebody .fold:not([open])>summary{aspect-ratio:auto;justify-content:flex-start;gap:12px;padding:0;overflow:visible;border-radius:12px}
-.pagebody .fold:not([open])>summary::before{position:static;display:block;width:100%;aspect-ratio:3/4.6;box-sizing:border-box;border:5px solid #E3CCA3;border-radius:999px 999px 4px 4px;background:url(../img/door.svg?v=4) center/100% 100% no-repeat,var(--door);box-shadow:0 0 0 2px var(--ink),0 6px 0 2px #a8946f,0 16px 24px var(--shadow)}
+.pagebody .fold:not([open])>summary::before{position:static;display:block;width:100%;aspect-ratio:3/4.6;box-sizing:border-box;border:5px solid #E3CCA3;border-radius:999px 999px 4px 4px;background:var(--door);box-shadow:0 0 0 2px var(--ink),0 6px 0 2px #a8946f,0 16px 24px var(--shadow)}
 .pagebody .fold:not([open])>summary::after{content:none}
 .pagebody .fold:not([open])>summary h2{margin-top:4px}
 .pagebody .fold:not([open])>summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}
@@ -409,3 +409,27 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .pagebody .fold .vol label.vl__opt input{flex:none;width:22px;height:22px;min-height:0;margin:1px 0 0;padding:0;accent-color:#A44819}
 .pagebody .fold .vol input[type=date]{-webkit-appearance:none;appearance:none;min-width:0;display:block}
 .pagebody .fold .vol [aria-invalid=true]{outline:3px solid #7A1F06;outline-offset:2px}
+
+/* the doors: bold colour and a different Caribbean pattern on each */
+.pagebody .doors .fold:nth-child(1){--door:#A44819;--on:#FFF8F1;--art:url(../img/door-1.svg?v=2)}
+.pagebody .doors .fold:nth-child(2){--door:#3B3D1E;--on:#FFF8F1;--art:url(../img/door-2.svg?v=2)}
+.pagebody .doors .fold:nth-child(3){--door:#CE8A39;--on:#2A2B15;--art:url(../img/door-3.svg?v=2)}
+.pagebody .doors .fold:nth-child(4){--door:#6B6D3A;--on:#FFF8F1;--art:url(../img/door-4.svg?v=2)}
+.pagebody .doors .fold:not([open])>summary::before{border:0;background:var(--art) center/100% 100% no-repeat,var(--door);box-shadow:0 16px 28px -12px rgba(42,20,8,.45)}
+.pagebody .doors .fold:not([open])>summary h2{font-family:var(--ff-display);font-weight:800;letter-spacing:0}
+
+/* the names sit in the middle of each window, a touch low because the arch narrows at the top */
+.pagebody .doors .fold:not([open])>summary h2{top:12cqw;height:39.3cqw;align-items:center;padding:6cqw 20% 0}
+
+/* a quiet line so people know the doors open */
+.pagebody .doors::after{content:"Tap a door to open it";grid-column:1/-1;justify-self:center;font-weight:400;font-style:italic;font-size:.85rem;line-height:1.2;opacity:.75;text-align:center}
+
+/* on a phone the doors sit in one row you can swipe along */
+@media(max-width:699px){
+ .pagebody .doors:not(:has(.fold[open])){max-width:none;grid-template-columns:repeat(4,42%);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:6px 4px}
+ .pagebody .doors:not(:has(.fold[open]))::-webkit-scrollbar{display:none}
+ .pagebody .doors:not(:has(.fold[open]))>.fold{scroll-snap-align:start}
+ .pagebody .doors:not(:has(.fold[open]))::after{content:"Swipe along and tap a door to open it";position:sticky;left:0;justify-self:start;width:calc(100vw - 48px);padding-top:10px}
+ /* once one is open, the other three tuck into a row above it */
+ .pagebody .doors:has(.fold[open]){max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+}
