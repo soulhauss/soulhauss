@@ -165,7 +165,7 @@ html[data-battery="1"] .pagebody .fold:not([open]),html[data-battery="2"] .pageb
 /* the three doors, closed: a panelled door with its name underneath */
 .pagebody .fold:not([open]){background:none;border:0;border-radius:0;box-shadow:none;color:inherit}
 .pagebody .fold:not([open])>summary{aspect-ratio:auto;justify-content:flex-start;gap:12px;padding:0;overflow:visible;border-radius:12px}
-.pagebody .fold:not([open])>summary::before{position:static;display:block;width:100%;aspect-ratio:3/4.6;box-sizing:border-box;border:5px solid #E3CCA3;border-radius:999px 999px 4px 4px;background:url(../img/door.svg?v=3) center/100% 100% no-repeat,var(--door);box-shadow:0 0 0 2px var(--ink),0 6px 0 2px #a8946f,0 16px 24px var(--shadow)}
+.pagebody .fold:not([open])>summary::before{position:static;display:block;width:100%;aspect-ratio:3/4.6;box-sizing:border-box;border:5px solid #E3CCA3;border-radius:999px 999px 4px 4px;background:url(../img/door.svg?v=4) center/100% 100% no-repeat,var(--door);box-shadow:0 0 0 2px var(--ink),0 6px 0 2px #a8946f,0 16px 24px var(--shadow)}
 .pagebody .fold:not([open])>summary::after{content:none}
 .pagebody .fold:not([open])>summary h2{margin-top:4px}
 .pagebody .fold:not([open])>summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}
@@ -383,3 +383,11 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .pagebody .sf form{background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;max-width:none}
 .pagehead.sf-head{padding-bottom:12px}
 .pagebody.sf-body{padding-block:10px 36px}
+
+/* the door names sit inside the arched window at the top of each door */
+.pagebody .fold:not([open])>summary{container-type:inline-size}
+.pagebody .fold:not([open])>summary h2{position:absolute;top:0;left:0;right:0;height:calc(51.3cqw + 1px);box-sizing:border-box;margin:0;padding:0 23% 3px;text-wrap:balance;display:flex;align-items:flex-end;justify-content:center;color:#2A2B15;font-size:clamp(.6rem,9.6cqw,1.15rem);line-height:1.12;pointer-events:none}
+
+/* less space between the community heading and the doors */
+.inner .pagehead:has(+.pagebody.folds){padding-bottom:12px}
+.inner .pagebody.folds{padding-top:12px}
