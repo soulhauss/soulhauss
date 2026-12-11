@@ -28,43 +28,31 @@
   /* ---------- The door ---------- */
   const door = $('#door');
   const doorway = $('#doorway');
-  const hintText = $('#door-hint-text');
-  const dots = $$('.door__dots i');
-  const knockWords = $$('.knock');
-  let knocks = 0;
   let opened = false;
   let audio;
   let autoTimer;
 
-  function knockSound() {
+  // "ding dong": two soft chimes, the second lower
+  function bellSound() {
     try {
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       if (audio.state === 'suspended') audio.resume();
-      const t = audio.currentTime;
-      const osc = audio.createOscillator();
-      const gain = audio.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(210, t);
-      osc.frequency.exponentialRampToValueAtTime(72, t + 0.09);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.5, t + 0.006);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
-      osc.connect(gain).connect(audio.destination);
-      osc.start(t);
-      osc.stop(t + 0.17);
-      const len = Math.floor(audio.sampleRate * 0.03);
-      const buf = audio.createBuffer(1, len, audio.sampleRate);
-      const data = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
-      const noise = audio.createBufferSource();
-      noise.buffer = buf;
-      const band = audio.createBiquadFilter();
-      band.type = 'bandpass';
-      band.frequency.value = 950;
-      const g2 = audio.createGain();
-      g2.gain.value = 0.22;
-      noise.connect(band).connect(g2).connect(audio.destination);
-      noise.start(t);
+      const now = audio.currentTime;
+      [[659.25, 0], [523.25, 0.34]].forEach(([freq, at]) => {
+        [[1, 0.32], [2.01, 0.08], [3.02, 0.03]].forEach(([mult, vol]) => {
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          const t = now + at;
+          osc.type = 'sine';
+          osc.frequency.value = freq * mult;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+          osc.connect(gain).connect(audio.destination);
+          osc.start(t);
+          osc.stop(t + 0.95);
+        });
+      });
     } catch (e) { /* silence is fine */ }
   }
 
@@ -75,6 +63,7 @@
     if (opened || !door) return;
     opened = true;
     clearTimeout(autoTimer);
+    try { sessionStorage.setItem('sh-door', '1'); } catch (e) { /* the door just shows again */ }
     const leaf = $('#door-leaf');
     const scene = $('#door-scene');
     if (leaf && scene) {
@@ -102,66 +91,53 @@
     }, T.done);
   }
 
-  // Each knock lands as an eight-point star, in the brand colours
+  // Each ring lands as an eight-point star, in the brand colours
   function burst(x, y, bigger) {
     const el = document.createElement('span');
     el.className = `burst${bigger ? ' burst--big' : ''}`;
     el.style.left = `${x}px`;
     el.style.top = `${y}px`;
-    el.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0L59 41L100 50L59 59L50 100L41 59L0 50L41 41Z" fill="${bigger ? '#E9B454' : '#BF4317'}"/><path d="M20 20L50 42L80 20L58 50L80 80L50 58L20 80L42 50Z" fill="${bigger ? '#BF4317' : '#E9B454'}"/></svg>`;
+    el.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0L59 41L100 50L59 59L50 100L41 59L0 50L41 41Z" fill="${bigger ? '#CE8A39' : '#A44819'}"/><path d="M20 20L50 42L80 20L58 50L80 80L50 58L20 80L42 50Z" fill="${bigger ? '#A44819' : '#CE8A39'}"/></svg>`;
     door.appendChild(el);
     setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 950);
   }
 
-  function knock(e) {
-    if (opened) return;
-    knocks += 1;
+  let rung = false;
+  function ring() {
+    if (opened || rung) return;
+    rung = true;
     clearTimeout(autoTimer);
-    if (doorway) {
-      // the star always shows, so a knock is never silent
-      const r = doorway.getBoundingClientRect();
-      const x = e && e.clientX ? e.clientX : r.left + r.width / 2;
-      const y = e && e.clientY ? e.clientY : r.top + r.height * 0.44;
-      burst(x, y, knocks > 1);
-      if (!reduce) {
-        doorway.classList.remove('thud');
-        void doorway.offsetWidth;
-        doorway.classList.add('thud');
-      }
+    const bell = $('#doorbell');
+    if (bell) {
+      // the star sits on the bell, so a ring is never silent
+      const r = bell.getBoundingClientRect();
+      burst(r.left + r.width / 2, r.top + r.height / 2, true);
+      bell.classList.add('is-rung');
     }
-    door.classList.add(knocks > 1 ? 'knocked-2' : 'knocked-1');
-    if (dots[knocks - 1]) dots[knocks - 1].classList.add('on');
-    if (knockWords[knocks - 1]) knockWords[knocks - 1].classList.add('on');
-    if (hintText) hintText.textContent = knocks === 1 ? 'And once more' : 'Come on in';
-    if (knocks >= 2) setTimeout(() => openDoor(false), reduce ? 220 : 400);
-    else autoTimer = setTimeout(() => openDoor(true), 12000);
+    door.classList.add('knocked-1');
+    setTimeout(() => openDoor(false), reduce ? 350 : 800);
     if (navigator.vibrate) { try { navigator.vibrate(18); } catch (err) { /* fine */ } }
-    knockSound();
+    bellSound();
   }
 
   if (door && root.classList.contains('door-closed')) {
-    // One knock per touch. Pointer events where the browser has them, touch or mouse where it does not,
+    // One ring per visit. Pointer events where the browser has them, touch or mouse where it does not,
     // and a plain click as the last resort (screen readers, unusual in-app browsers).
     const hit = $('#door-hit');
     let lastDown = -1e9;
-    const down = (e) => {
-      const now = performance.now();
-      if (now - lastDown < 60) return;
-      knock(e);
-      lastDown = performance.now();
-    };
+    const down = () => { lastDown = performance.now(); ring(); };
     if (window.PointerEvent) {
       hit.addEventListener('pointerdown', down);
     } else {
-      hit.addEventListener('touchstart', (e) => { const t = e.touches && e.touches[0]; down(t ? { clientX: t.clientX, clientY: t.clientY } : e); }, { passive: true });
-      hit.addEventListener('mousedown', (e) => { if (performance.now() - lastDown > 500) down(e); });
+      hit.addEventListener('touchstart', down, { passive: true });
+      hit.addEventListener('mousedown', down);
     }
-    hit.addEventListener('click', (e) => { if (performance.now() - lastDown > 800) { knock(e); } });
+    hit.addEventListener('click', () => { if (performance.now() - lastDown > 800) ring(); });
     $('#door-skip').addEventListener('click', (e) => { e.stopPropagation(); openDoor(false); });
     document.addEventListener('keydown', (e) => { if (!opened && e.key === 'Escape') openDoor(false); });
     document.addEventListener('keydown', (e) => {
       if (opened || e.target.closest('#door-skip')) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); knock(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ring(); }
     });
     autoTimer = setTimeout(() => openDoor(true), 16000);
   } else {
@@ -180,7 +156,7 @@
     5: ['Fully charged.', 'Get stuck into the group quiz, meet everyone and fill your cup.']
   };
   const VALUE_TEXT = { 1: 'Running on empty', 2: 'A bit flat', 3: 'Half charged', 4: 'Feeling sociable', 5: 'Fully charged' };
-  const THEME = { low: '#2C2F18', mid: '#F3EFDD', high: '#F2C76F' };
+  const THEME = { low: '#3B3D1E', mid: '#FFF8F1', high: '#E3CCA3' };
 
   const batUI = $('#battery-ui');
   const batInput = $('#battery-input');
@@ -206,10 +182,18 @@
     }
     if (batState) batState.textContent = STATES[v][0];
     if (batSay) batSay.textContent = STATES[v][1];
-    if (themeMeta) themeMeta.setAttribute('content', THEME[mood]);
+    if (themeMeta) themeMeta.setAttribute('content', { 1: '#3B3D1E', 2: '#A44819', 3: '#FFF8F1', 4: '#E3CCA3', 5: '#CE8A39' }[v]);
+    // header logo: light version on pale backgrounds, dark version on olive and terracotta
+    const logo = $('header .wordmark img');
+    if (logo) logo.src = v <= 2 ? 'img/wordmark-dark.png' : 'img/wordmark-light.png';
+    $$('.sbdot').forEach((d, i) => { d.classList.toggle('on', i < v); d.setAttribute('aria-pressed', i === v - 1 ? 'true' : 'false'); });
+    const barState = $('#sbar-state');
+    if (barState) barState.textContent = STATES[v][0];
     if (opts.save) { try { sessionStorage.setItem('sh-battery', String(v)); } catch (e) {} }
     if (changed && opts.haptic && navigator.vibrate) { try { navigator.vibrate(8); } catch (e) {} }
   }
+
+  $$('.sbdot').forEach((d) => d.addEventListener('click', () => setLevel(Number(d.dataset.level), { save: true, haptic: true })));
 
   let stored = 3;
   try { stored = parseInt(sessionStorage.getItem('sh-battery'), 10) || 3; } catch (e) {}
@@ -245,6 +229,21 @@
   const nowTime = $('#noon-time');
   const nowWhat = $('#noon-what');
   const rules = $$('.rule');
+  // The white lines on the illustrations draw themselves the first time each picture comes into view
+  const drawn = $$('.drawn');
+  if ('IntersectionObserver' in window) {
+    const lineIO = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        lineIO.unobserve(en.target);
+      });
+    }, { threshold: 0.4 });
+    drawn.forEach((el) => lineIO.observe(el));
+  } else {
+    drawn.forEach((el) => el.classList.add('in'));
+  }
+
   const reveals = $$('.reveal');
   let ticking = false;
   let tiltEls = [];
@@ -324,7 +323,7 @@
   onScroll();
 
   /* ---------- Thumb bar ---------- */
-  if ('IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window && $('#bar')) {
     const bar = $('#bar');
     const watch = [$('#hero-book'), $('#tickets-book'), $('.foot__cols')].filter(Boolean);
     const seen = new Map();
@@ -386,7 +385,7 @@
       el.className = 'spark';
       el.style.left = `${e.clientX}px`;
       el.style.top = `${e.clientY}px`;
-      el.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0L59 41L100 50L59 59L50 100L41 59L0 50L41 41Z" fill="#E9B454"/><path d="M20 20L50 42L80 20L58 50L80 80L50 58L20 80L42 50Z" fill="#BF4317"/></svg>';
+      el.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0L59 41L100 50L59 59L50 100L41 59L0 50L41 41Z" fill="#CE8A39"/><path d="M20 20L50 42L80 20L58 50L80 80L50 58L20 80L42 50Z" fill="#A44819"/></svg>';
       document.body.appendChild(el);
       setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
     }, { passive: true });
@@ -401,26 +400,136 @@
     });
   });
 
-  /* ---------- Sign-up (preview only, nothing is sent) ---------- */
-  const join = $('#join');
-  if (join) {
-    join.addEventListener('submit', (e) => {
+  /* ---------- Experience cards: tap to turn over ---------- */
+  $$('.xp-list').forEach((list) => list.classList.add('is-flippable'));
+  $$('.xp').forEach((card) => {
+    const front = $('.xp__front', card);
+    const back = $('.xp__back', card);
+    const turn = (over, focus) => {
+      card.classList.toggle('is-flipped', over);
+      front.inert = over;
+      back.inert = !over;
+      front.setAttribute('aria-expanded', over ? 'true' : 'false');
+      if (focus) (over ? $('.xp__turn', back) : front).focus({ preventScroll: true });
+    };
+    turn(false);
+    front.addEventListener('click', (e) => turn(true, e.detail === 0));
+    back.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) turn(false, e.detail === 0);
+    });
+  });
+
+  /* ---------- Corner buttons: affirmation (left) and guidelines (right) ---------- */
+  $$('.fab').forEach((fab) => {
+    // a corner can hold more than one button, each opening its own card
+    const pairs = $$('.fab__btn[aria-controls]', fab).map((btn) => ({ btn, card: document.getElementById(btn.getAttribute('aria-controls')) }));
+    const show = (pair, on) => { pair.card.hidden = !on; pair.btn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    const openPair = () => pairs.find((p) => !p.card.hidden);
+    const closeAll = () => pairs.forEach((p) => show(p, false));
+    pairs.forEach((pair) => {
+      pair.btn.addEventListener('click', () => { const on = pair.card.hidden; closeAll(); show(pair, on); });
+      $('.fab__close', pair.card).addEventListener('click', () => { show(pair, false); pair.btn.focus(); });
+    });
+    document.addEventListener('keydown', (e) => { const p = openPair(); if (e.key === 'Escape' && p) { closeAll(); p.btn.focus(); } });
+    // a click anywhere else closes it (the path is read before anything inside is hidden)
+    document.addEventListener('click', (e) => { if (openPair() && !e.composedPath().includes(fab)) closeAll(); });
+  });
+
+  const aff = $('#aff-card');
+  if (aff) {
+    const pick = $('.aff__pick', aff);
+    const back = $('.aff__back', aff);
+    const msg = $('.aff__msg', aff);
+    let cards = [];
+    let last = -1;
+    const draw = () => {
+      let i = 0;
+      do { i = Math.floor(Math.random() * cards.length); } while (cards.length > 1 && i === last);
+      last = i;
+      msg.textContent = cards[i] || "You're welcome here.";
+      pick.hidden = true;
+      back.hidden = false;
+      back.classList.remove('is-turning');
+      void back.offsetWidth;
+      back.classList.add('is-turning');
+      msg.focus({ preventScroll: true });
+    };
+    fetch('data/affirmations.json')
+      .then((r) => r.json())
+      .then((d) => { cards = d.cards.filter((c) => c.show !== false && c.message).map((c) => c.message); })
+      .catch(() => {});
+    pick.addEventListener('click', draw);
+    $('.aff__again', aff).addEventListener('click', draw);
+    // closing the card puts it face down again
+    new MutationObserver(() => { if (aff.hidden) { pick.hidden = false; back.hidden = true; } })
+      .observe(aff, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  /* ---------- Sign-up: saved to the membership sheet in Google Drive (see send.js) ---------- */
+  $$('form.join').forEach((form) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = $('#j-name').value.trim();
-      const email = $('#j-email').value.trim();
-      const ok = name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && $('#j-consent').checked;
-      const err = $('#j-err');
-      const done = $('#j-done');
+      const name = $('input[name="name"]', form).value.trim();
+      const email = $('input[name="email"]', form).value.trim();
+      const agreed = $('input[name="consent"]', form).checked;
+      const ok = name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && agreed;
+      const err = $('.field__err', form);
+      const done = $('.join__done', form);
       if (!ok) {
-        err.textContent = $('#j-consent').checked
-          ? 'Please add a name and a valid email address.'
-          : 'Please add your name and email, and tick the box so we know it is okay to email you.';
+        err.textContent = !name || !email
+          ? 'Please add your details.'
+          : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            ? 'Please add a valid email address.'
+            : 'Please tick the box so we know it is okay to email you.';
         err.hidden = false;
         done.hidden = true;
         return;
       }
       err.hidden = true;
-      done.hidden = false;
+      done.hidden = true;
+      const button = $('button[type="submit"]', form);
+      button.disabled = true;
+      window.sendForm({ form: 'membership', name, email, consent: true, newsletter: true, page: 'Home: Stay in the loop', website2: $('input[name="website2"]', form).value }).then((r) => {
+        button.disabled = false;
+        if (r && r.ok) {
+          done.hidden = false;
+          form.reset();
+          return;
+        }
+        err.textContent = 'Sorry, that did not send. Please try again, or email connect@soulhauss.com.';
+        err.hidden = false;
+      });
     });
+  });
+
+  /* ---------- Sign-up pop-up: once, at the Community Board, until crossed off ---------- */
+  const signpop = $('#signpop');
+  const board = $('#board');
+  const mainForm = $('#whats-next');
+  if (signpop && board && mainForm && 'IntersectionObserver' in window) {
+    let closed = false;
+    try { closed = sessionStorage.getItem('sh-signup') === '1'; } catch (e) { /* storage off */ }
+    if (!closed) {
+      let shown = false;
+      const shut = () => {
+        signpop.hidden = true;
+        try { sessionStorage.setItem('sh-signup', '1'); } catch (e) { /* storage off */ }
+      };
+      new IntersectionObserver((entries, io) => {
+        if (shown || root.classList.contains('door-closed')) return;
+        if (!entries.some((en) => en.isIntersecting)) return;
+        shown = true;
+        signpop.hidden = false;
+        io.disconnect();
+      }, { rootMargin: '0px 0px -40% 0px' }).observe(board);
+      // the full form is on screen, so the pop-up gets out of its way
+      new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { shown = true; signpop.hidden = true; }
+      }).observe(mainForm);
+      $('.signpop__close', signpop).addEventListener('click', shut);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !signpop.hidden) shut(); });
+      // opening a corner card puts the pop-up away, so two things never overlap
+      $$('.fab__btn').forEach((b2) => b2.addEventListener('click', () => { if (!signpop.hidden) shut(); }));
+    }
   }
 })();

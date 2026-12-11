@@ -1,0 +1,357 @@
+/* Extra pages, built on the live site's own styles (style.css). One column, one idea at a time. */
+.narrow{max-width:760px}
+.pagehead{padding-block:clamp(40px,9vw,80px)}
+.pagehead .h1{font-size:clamp(2.6rem,10vw,5.2rem);margin-bottom:14px}
+.pagehead .lead{max-width:34ch}
+.pagebody{padding-block:clamp(40px,8vw,72px)}
+.pagebody h2{font:800 clamp(1.7rem,6vw,2.5rem)/1.05 var(--ff-hand);margin:2.2em 0 .5em;text-wrap:balance}
+.pagebody h2:first-child{margin-top:0}
+.pagebody h3{font:800 1.3rem/1.15 var(--ff-hand);margin:1.6em 0 .4em}
+.pagebody p,.pagebody li{max-width:62ch}
+.pagebody ul,.pagebody ol{padding-left:1.3em}
+.pagebody li{margin-bottom:.4em}
+.pagebody a{text-underline-offset:4px}
+/* notes for Shannon */
+details.draft{margin:0 0 28px;font-size:.92rem}
+details.draft>summary{display:inline-block;cursor:pointer;list-style:none;border:1.5px dashed currentColor;border-radius:99px;padding:6px 16px;font-weight:600}
+details.draft>summary::-webkit-details-marker{display:none}
+details.draft>div{margin-top:10px;padding:12px 16px;background:var(--white);color:var(--ink);border-left:5px solid var(--amber);border-radius:0 12px 12px 0;max-width:62ch}
+/* placeholder pictures */
+.ph{display:grid;place-items:center;text-align:center;min-height:180px;padding:14px;background:var(--sand);border:2px dashed #a8946f;border-radius:20px;color:#5f5238;font-size:.9rem}
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:24px}
+.cardx{background:var(--white);color:var(--ink);border-radius:20px;padding:14px;box-shadow:0 8px 22px var(--shadow)}
+.cardx .ph{min-height:200px;margin-bottom:12px}
+.cardx h3{margin:0 0 4px}
+.cardx p{margin:0;font-size:.95rem}
+.cardx img{width:100%;border-radius:14px;margin-bottom:12px}
+/* old content blocks, calmed down into one column */
+.pagebody .tiles,.pagebody .bento{display:block}
+.pagebody .tile{padding:28px 0;border-top:1px solid rgba(42,36,19,.18);background:none;color:inherit}
+.pagebody .tile h2{margin-top:0}
+.pagebody .tag{font-style:italic;margin:0 0 10px}
+.pagebody .facts{border-top:1px solid rgba(42,36,19,.18);margin-top:14px;padding-top:10px;font-size:.98rem}
+.pagebody .chips2{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+.pagebody .chips2 span,.pagebody .chips2 li{background:var(--sand);padding:6px 16px;border-radius:99px;font-weight:600}
+.pagebody .pillbtn,.pagebody .go,.pagebody .sub-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:18px 22px 18px 24px;background:var(--cta-bg);color:var(--cta-fg);font:800 1.05rem var(--ff-hand);text-decoration:none;cursor:pointer;margin:6px 8px 6px 0}
+.pagebody details{background:var(--white);color:var(--ink);border-radius:16px;margin:0 0 10px;box-shadow:0 4px 14px var(--shadow)}
+.pagebody details>summary{cursor:pointer;list-style:none;padding:16px 20px;font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+.pagebody details>summary::-webkit-details-marker{display:none}
+.pagebody details>summary::after{content:"+";font-size:1.5rem;line-height:1}
+.pagebody details[open]>summary::after{content:"\2212"}
+.pagebody details>summary h2,.pagebody details>summary h3{margin:0;font-size:1.2rem}
+.pagebody details>:not(summary){padding:0 20px 16px}
+.pagebody .art,.pagebody .two>.art{display:none}
+/* forms */
+.pagebody .card,.pagebody form{background:var(--white);color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 8px 22px var(--shadow)}
+.pagebody .card form{padding:0;box-shadow:none;background:none}
+.pagebody label{display:block;font-weight:800;margin:16px 0 6px}
+.pagebody input[type=text],.pagebody input[type=email],.pagebody input[type=url],.pagebody input[type=tel],.pagebody select,.pagebody textarea{width:100%;min-height:54px;padding:12px 14px;border:2.5px solid var(--ink);border-radius:14px;background:var(--white);color:var(--ink);font:inherit}
+.pagebody textarea{min-height:130px;resize:vertical}
+.pagebody .consent{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.pagebody .consent label{margin:0;font-weight:400}
+.pagebody .consent input{width:24px;height:24px;flex:none;margin-top:2px}
+.pagebody .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.pagebody .err{color:#7A1F06;font-weight:700;margin-top:6px;min-height:0}
+.pagebody .clear{background:var(--sand);padding:12px 16px;border-radius:12px;margin:14px 0}
+.pagebody .priv{font-size:.85rem;opacity:.85;margin-top:14px}
+.pagebody .steps{display:grid;gap:12px;margin-top:28px}
+.pagebody .steps>div{background:var(--sand);padding:16px 20px;border-radius:16px;display:flex;gap:14px;align-items:center}
+.pagebody .steps b{font:800 1.6rem var(--ff-hand)}
+.pagebody .steps p{margin:0}
+.pagebody .ok{display:none}
+.pagebody .ok.show,.pagebody .ok.on,.pagebody .ok[style*="block"]{display:block}
+.embedwrap iframe{width:100%;min-height:900px;border:0;border-radius:16px}
+@media(max-width:640px){.pagebody .card,.pagebody form{padding:18px}}
+
+/* Community Board: four little front doors. Tap one and it opens into its section */
+.pagebody.folds{padding-block:28px 0}
+.pagebody.folds+.pagebody{padding-top:32px}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:12px;align-items:end;max-width:640px}
+.pagebody .fold{--door:#A44819;--on:#FFF8F1;margin:0;min-width:0;background:var(--door);color:var(--on);border-radius:999px 999px 14px 14px;border:6px solid var(--ink);box-shadow:0 10px 22px var(--shadow);scroll-margin-top:16px;transition:transform .2s ease}
+.pagebody .fold:nth-child(2){--door:#3B3D1E}
+.pagebody .fold:nth-child(3){--door:#CE8A39;--on:#2A2B15}
+.pagebody .fold:not([open]):hover{transform:translateY(-4px)}
+.pagebody .fold>summary{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;aspect-ratio:3/4.6;padding:0 6px 16px;text-align:center;border-radius:inherit;overflow:hidden}
+/* fanlight over the door */
+.pagebody .fold>summary::before{content:"";position:absolute;left:12%;right:12%;top:8%;aspect-ratio:2/1;border-radius:999px 999px 0 0;border:3px solid var(--ink);background:repeating-conic-gradient(from -90deg at 50% 100%,var(--ink) 0 1.4deg,#E3CCA3 1.4deg 30deg)}
+/* the knocker */
+.pagebody .fold>summary::after{content:"";order:-1;width:22px;height:22px;border-radius:50%;border:4px solid #E3CCA3;box-shadow:0 -7px 0 -5px #E3CCA3}
+.pagebody .fold>summary h2{margin:0;font-size:clamp(.95rem,3.8vw,1.2rem);line-height:1.15;color:inherit}
+.pagebody .fold>summary:focus-visible{outline:3px solid var(--on);outline-offset:-8px}
+/* open: the door becomes the room */
+.pagebody .fold[open]{grid-column:1/-1;background:var(--white);color:var(--ink);border-width:2px;border-color:var(--door);border-radius:28px 28px 16px 16px}
+.pagebody .fold[open]>summary{flex-direction:row;justify-content:space-between;aspect-ratio:auto;min-height:68px;padding:10px 22px;background:var(--door);color:var(--on);border-radius:25px 25px 0 0}
+.pagebody .fold[open]>summary::before{display:none}
+.pagebody .fold[open]>summary::after{content:"\2212";order:0;width:auto;height:auto;border:0;box-shadow:none;font:400 1.9rem/1 var(--ff-display)}
+.pagebody .fold[open]>summary h2{font-size:1.5rem}
+.pagebody .fold>.fold__in{padding:20px 20px 24px;min-width:0}
+@media (prefers-reduced-motion:reduce){.pagebody .fold{transition:none}}
+.calm .pagebody .fold{transition:none}
+/* inside those sections: forms, rules and cards */
+.fold__in h2{font-size:1.5rem;margin:1.4em 0 .4em}
+.fold__in .lead{margin-top:0}
+.fold .hp{position:absolute;left:-9999px}
+.fold .ok{display:none}
+.fold .ok.show{display:block}
+.fold .two{display:grid;gap:20px}
+.fold .col2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.fold .l{display:block;font-weight:600;margin:14px 0 6px}
+.fold input:not([type=checkbox]),.fold select,.fold textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:inherit}
+.fold textarea{min-height:120px;resize:vertical}
+.fold .consent{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.fold .consent input{flex:none;width:24px;height:24px;margin-top:2px}
+.fold .err{color:var(--pop-deep);font-weight:600;font-size:.92rem;margin-top:4px}
+.fold .err:empty{display:none}
+.fold .go{width:100%;margin-top:18px;background:var(--pop);color:var(--white);font:inherit;font-weight:600;cursor:pointer}
+.fold .priv{font-size:.9rem}
+.fold .who{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fold .who span{background:var(--sand);padding:6px 14px;border-radius:99px;font-weight:600}
+.fold .tell b,.fold .big b{display:block}
+.fold .big{margin:8px 0 20px;font-size:1.1rem}
+.fold .r{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(42,43,21,.18)}
+.fold .r .n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sand);font-weight:700}
+.fold .r h3{margin:4px 0 4px}
+.fold .r p{margin:0}
+.fold .help{margin-top:24px;padding:4px 18px;background:var(--sand);border-radius:16px}
+.fold .wall{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+
+/* ---------- matching the homepage ---------- */
+.inner .pagehead{padding-block:clamp(28px,6vw,64px) clamp(36px,6vw,64px)}
+.inner .pagehead .kicker{margin-top:0}
+.inner .band.pagebody{padding-block:clamp(36px,6vw,64px) clamp(56px,8vw,88px)}
+.inner .band.pagebody+.band.foot{margin-top:0}
+.inner .pagebody .pillbtn,.inner .pagebody .go{background:var(--cta-bg);color:var(--cta-fg);border-radius:999px;font-weight:600}
+.inner .fold .go{background:var(--pop);color:var(--white)}
+/* room under the doors for the scalloped edge */
+.inner .pagebody.folds{padding-bottom:64px}
+/* contents list one per line, and pills that show up on the sand band */
+.pagebody .toc a{display:block;padding:6px 0}
+.pagebody .toc b,.pagebody .toc strong,.pagebody .toc h2,.pagebody .toc p{display:block;margin-bottom:6px}
+.inner .band.pagebody .chips2 span,.inner .band.pagebody .chips2 li{background:var(--white);color:var(--ink)}
+/* on the two dark backgrounds the doors get a pale frame so they don't vanish */
+html[data-battery="1"] .pagebody .fold:not([open]),html[data-battery="2"] .pagebody .fold:not([open]){border-color:#E3CCA3}
+/* the first block in the band needs no line above it */
+.pagebody .narrow>div>.tile:first-child,.pagebody .tiles>.tile:first-child{border-top:0;padding-top:0}
+/* About: a gentle order. Standfirst, a slightly larger opening, easy body text, a warm sign-off */
+.inner .pagehead .standfirst{max-width:34ch;font-size:1.3rem;font-weight:600;line-height:1.45}
+.story-intro{margin-top:24px;max-width:58ch}
+.story-intro p{margin:0 0 1.2em;line-height:1.7}
+.story-intro .story-intro__open{font-size:1.28rem;line-height:1.6}
+.story-intro .story-intro__sign{margin:1.6em 0 0;font:600 1.4rem/1.4 var(--ff-display)}
+.story-intro .story-intro__sign em{font-style:italic;color:var(--accent)}
+/* the love letter: one easy column to read */
+.pagebody .letter{max-width:60ch}
+.pagebody .letter h2{margin:0 0 6px;font-family:var(--ff-display);font-size:clamp(2rem,7vw,2.8rem)}
+.pagebody .letter .letter__sub{margin:0 0 8px;font:italic 500 1.25rem/1.4 var(--ff-display)}
+.pagebody .letter h3{margin:2em 0 .6em;font-family:var(--ff-display);font-size:1.45rem}
+.pagebody .letter p{line-height:1.7}
+.pagebody .letter .letter__sign{font:italic 600 1.3rem/1.45 var(--ff-display)}
+/* the letter sits on its own sheet of paper, clear of the introduction on every battery colour */
+.inner .band.pagebody .tile.letter{max-width:none;margin:32px 0 40px;padding:clamp(28px,6vw,56px) clamp(20px,6vw,56px);background:var(--white);color:var(--ink);border:0;border-radius:24px;box-shadow:0 18px 44px rgba(42,43,21,.22)}
+.pagebody .letter .letter__from{margin:1.4em 0 0;font:400 2.6rem/1.15 "Pinyon Script",cursive;color:var(--pop)}
+/* About: less empty space between the introduction and the letter */
+.inner .pagehead:has(.story-intro){padding-bottom:34px}
+.inner .band.pagebody:has(.letter){padding-top:0}
+.inner .band.pagebody .tile.letter{margin-top:8px}
+
+/* guest cards and community board photos, in a grid */
+.pagebody #wall{display:grid;gap:16px;align-items:start;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pagebody #bd{display:grid;gap:10px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pagebody #bd .cardx{padding:6px;border-radius:14px}
+.pagebody #bd .cardx img{display:block;margin:0;border-radius:10px}
+.pagebody #bd .cardx--wide{grid-column:1/-1}
+@media(min-width:700px){.pagebody #bd{gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* the three doors, closed: a panelled door with its name underneath */
+.pagebody .fold:not([open]){background:none;border:0;border-radius:0;box-shadow:none;color:inherit}
+.pagebody .fold:not([open])>summary{aspect-ratio:auto;justify-content:flex-start;gap:12px;padding:0;overflow:visible;border-radius:12px}
+.pagebody .fold:not([open])>summary::before{position:static;display:block;width:100%;aspect-ratio:3/4.6;box-sizing:border-box;border:5px solid #E3CCA3;border-radius:999px 999px 4px 4px;background:url(../img/door.svg?v=3) center/100% 100% no-repeat,var(--door);box-shadow:0 0 0 2px var(--ink),0 6px 0 2px #a8946f,0 16px 24px var(--shadow)}
+.pagebody .fold:not([open])>summary::after{content:none}
+.pagebody .fold:not([open])>summary h2{margin-top:4px}
+.pagebody .fold:not([open])>summary:focus-visible{outline:3px solid currentColor;outline-offset:6px}
+.pagebody .doors{align-items:start}
+
+/* work with us: who we'd love to hear from, and what happens next */
+.fold__in .wk__h{margin:28px 0 8px;font:700 1.45rem/1.2 var(--ff-display);text-align:left}
+.fold .wk__who{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid rgba(42,43,21,.2)}
+.fold .wk__who li{break-inside:avoid;display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 0;border-bottom:1px solid rgba(42,43,21,.2);font-weight:600;font-size:.98rem;line-height:1.25}
+.fold .wk__who li::before{content:"";flex:none;width:7px;height:7px;background:var(--pop);transform:rotate(45deg)}
+.fold__in .card h2{margin:0 0 4px;font-family:var(--ff-display);font-weight:700;font-size:1.45rem}
+.fold .help{text-align:center;padding:20px 18px}
+.fold__in .help h2,.fold__in .help h3{margin:0 0 8px;text-align:center}
+.fold__in .help p{margin:0}
+
+/* community guidelines: each part is its own boxed section with a titled top */
+#rules .lead{margin-bottom:0}
+#rules .sec{margin-top:28px;border:2px solid #3B3D1E;border-radius:20px;overflow:hidden}
+#rules .sec>h2{margin:0;padding:18px 16px;background:#3B3D1E;color:#FFF8F1;font:700 1.35rem/1.2 var(--ff-display);text-align:center;text-wrap:balance}
+#rules .sec>.lede{margin:0;padding:0 16px 18px;background:#3B3D1E;color:#FFF8F1;text-align:center;font-size:.98rem}
+#rules .sec>h2:has(+.lede){padding-bottom:6px}
+#rules .sec .rg{padding:2px 14px}
+#rules .sec .r{margin:0;padding:18px 0;gap:12px}
+#rules .sec .r:first-child{border-top:0}
+#rules .help{margin-top:28px}
+#rules .sec>.lede{margin-top:-1px;position:relative}
+
+/* community board: follow buttons, top right of the heading */
+.bd__top{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-bottom:14px}
+.bd__social{display:flex;gap:8px;margin:0}
+.bd__social a{display:grid;place-items:center;width:44px;height:44px;border:2px solid currentColor;border-radius:50%;color:inherit}
+.bd__social svg{width:20px;height:20px}
+.bd__social a:hover{background:var(--cta-bg);color:var(--cta-fg);border-color:var(--cta-bg)}
+
+/* the two forms behind the doors: titled top, calm fields, clear spacing */
+.fold__in>.lead{margin-bottom:24px}
+.pagebody .fold .card{padding:0;border:2px solid #3B3D1E;border-radius:20px;overflow:hidden;box-shadow:none;background:var(--white);color:var(--ink)}
+.pagebody .fold .card>h2{margin:0;padding:18px 16px;background:#3B3D1E;color:#FFF8F1;font:700 1.35rem/1.2 var(--ff-display);text-align:center;text-wrap:balance}
+.pagebody .fold .card>form,.pagebody .fold .card>.ok{padding:4px 16px 20px}
+.pagebody .fold .card .l{margin:20px 0 8px;font-size:1rem;line-height:1.3}
+.pagebody .fold .card .opt{display:block;margin-top:2px;font-weight:400;font-size:.9rem;opacity:.8}
+.pagebody .fold .card .col2{gap:0 14px}
+.pagebody .fold .card input:not([type=checkbox]),.pagebody .fold .card select,.pagebody .fold .card textarea{min-height:50px;border:1.5px solid rgba(42,43,21,.45);border-radius:12px;background:#fff}
+.pagebody .fold .card textarea{min-height:130px}
+.pagebody .fold .card :is(input:not([type=checkbox]),select,textarea):focus-visible{outline:3px solid #3B3D1E;outline-offset:1px}
+.pagebody .fold .card :is(input,textarea)[aria-invalid=true]{border:2px solid var(--pop-deep)}
+.pagebody .fold .card .l[for="fb-n"]{margin-top:24px;padding-top:22px;border-top:1px solid rgba(42,43,21,.2)}
+.pagebody .fold .card .consent{margin-top:22px;padding:14px;background:var(--sand);border-radius:12px}
+.pagebody .fold .card .go{width:100%;margin:22px 0 0;border-radius:999px}
+.pagebody .fold .card .priv{margin:14px 0 0;font-size:.86rem;line-height:1.5;text-align:center}
+
+/* doors drawn in the same flat, warm style as the line of people */
+.pagebody .fold:nth-child(1){--door:#AD441C;--on:#FFF8F1}
+.pagebody .fold:nth-child(2){--door:#75742F;--on:#FFF8F1}
+.pagebody .fold:nth-child(3){--door:#E0943A;--on:#2A2B15}
+.pagebody .fold:not([open])>summary::before{border:7px solid #FBDFB6;box-shadow:0 8px 0 2px #5E2612,0 18px 26px var(--shadow)}
+
+/* about: soft shapes behind "What's SoulHauss?" */
+.inner .pagehead:has(.story-intro){background-repeat:no-repeat;
+ background-image:url(../img/about-right.svg),url(../img/about-left.svg);
+ background-position:right 40px,left 220px;
+ background-size:min(200px,34vw) auto,min(120px,22vw) auto}
+
+/* about: the opening words sit on their own cream panel, whatever colour the page is */
+.inner .pagehead:has(.story-intro){padding:22px 14px 40px}
+.inner .pagehead:has(.story-intro)>.wrap{box-sizing:border-box;width:100%;margin-inline:auto;padding:32px 22px;background:#FFF8F1;color:#2A2B15;border-radius:28px;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.inner .pagehead:has(.story-intro)>.wrap :is(h1,p,.story-intro__open,.story-intro__sign){color:#2A2B15}
+.inner .pagehead:has(.story-intro)>.wrap em{color:#A44819}
+/* on the cream page colour the panel turns sand, so it still stands apart */
+html[data-battery="3"] .inner .pagehead:has(.story-intro)>.wrap{background:#E3CCA3}
+
+/* about: reading order. Title, then the one-line description, then the opening feeling, then the detail, then the sign-off */
+.inner .pagehead:has(.story-intro)>.wrap{padding:36px 22px 40px}
+.inner .pagehead:has(.story-intro) .h1{margin:0 0 12px;font-size:clamp(3rem,12vw,5rem);line-height:1.02;text-align:center;text-wrap:balance}
+.inner .pagehead:has(.story-intro) .standfirst{max-width:30ch;margin:0 auto;text-align:center;text-wrap:balance;font-size:1.12rem;font-weight:700;line-height:1.45}
+.inner .pagehead:has(.story-intro)>.wrap .standfirst{color:#A44819}
+.inner .story-intro{max-width:56ch;margin:36px auto 0}
+.inner .story-intro .story-intro__open{margin:0 0 28px;font:400 clamp(1.45rem,5.6vw,1.8rem)/1.4 var(--ff-display);text-align:center;text-wrap:balance}
+.inner .story-intro p{font-size:1rem;line-height:1.75}
+.inner .story-intro .story-intro__sign{margin:36px 0 0;font:600 1.5rem/1.35 var(--ff-display);text-align:center}
+.inner .story-intro .story-intro__sign em{display:block}
+@media(min-width:700px){.inner .pagehead:has(.story-intro) .standfirst{max-width:none;font-size:1.35rem}}
+
+/* the letter follows the same reading order as the panel above it */
+.inner .band.pagebody .tile.letter{padding:36px 22px 40px}
+.inner .band.pagebody .tile.letter>*{max-width:56ch;margin-left:auto;margin-right:auto}
+.inner .tile.letter h2{margin-top:0;margin-bottom:12px;font-size:clamp(2.4rem,9.4vw,3.6rem);line-height:1.08;text-align:center;text-wrap:balance}
+.inner .tile.letter .letter__sub{margin-bottom:12px;color:#A44819;font:700 1.12rem/1.45 var(--ff-body,inherit);text-align:center;text-wrap:balance}
+.inner .tile.letter h3{margin-top:44px;margin-bottom:16px;font-size:clamp(1.5rem,6vw,1.85rem);line-height:1.25;text-align:center;text-wrap:balance}
+.inner .tile.letter p:not([class]){font-size:1rem;line-height:1.75}
+.inner .tile.letter p:has(>.pillbtn){text-align:center}
+.inner .tile.letter p:has(>strong:only-child){margin-top:40px;font:600 1.5rem/1.35 var(--ff-display);text-align:center}
+.inner .tile.letter p>strong:only-child{font-weight:inherit}
+.inner .tile.letter .letter__from{text-align:center}
+@media(min-width:700px){.inner .band.pagebody .tile.letter{padding:56px 56px 60px}.inner .tile.letter .letter__sub{font-size:1.35rem}}
+
+/* about: quieter, editorial styling. Lighter type, small capitals, fine gold rules, more air. */
+.inner .pagehead:has(.story-intro)>.wrap,
+.inner .band.pagebody .tile.letter{border-radius:6px;outline:1px solid rgba(174,122,56,.55);outline-offset:-10px}
+.inner .pagehead:has(.story-intro)>.wrap{padding:56px 30px 60px}
+html[data-battery="3"] .inner .pagehead:has(.story-intro)>.wrap{background:#F4EADA}
+
+.inner .pagehead:has(.story-intro) .h1,
+.inner .tile.letter h2{font-weight:400;font-size:clamp(2.5rem,9.5vw,4rem);line-height:1.08;letter-spacing:-.01em;margin-bottom:20px}
+.inner .pagehead:has(.story-intro) .h1 em{font-weight:400}
+
+.inner .pagehead:has(.story-intro) .standfirst,
+.inner .tile.letter .letter__sub{max-width:34ch;margin-left:auto;margin-right:auto;font:500 .76rem/2 var(--ff-body,Jost,sans-serif);letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.inner .pagehead:has(.story-intro)>.wrap .standfirst,
+.inner .tile.letter .letter__sub{color:#6B5A3A}
+.inner .pagehead:has(.story-intro) .standfirst::after,
+.inner .tile.letter .letter__sub::after,
+.inner .story-intro .story-intro__open::after{content:"";display:block;width:56px;height:1px;margin:28px auto 0;background:#AE7A38}
+
+.inner .story-intro{margin-top:30px;max-width:50ch}
+.inner .story-intro .story-intro__open{margin:0 0 36px;font:italic 400 clamp(1.3rem,5vw,1.55rem)/1.6 var(--ff-display)}
+.inner .story-intro p,
+.inner .tile.letter p:not([class]){font-weight:350;font-size:1.04rem;line-height:1.9}
+.inner .story-intro p:not([class]),
+.inner .tile.letter p:not([class]){color:#33341F}
+
+.inner .story-intro .story-intro__sign{margin-top:44px;font:400 1.4rem/1.5 var(--ff-display)}
+.inner .story-intro .story-intro__sign em{font-weight:400}
+
+.inner .tile.letter h3{margin-top:56px;font-weight:400;font-size:clamp(1.4rem,5.4vw,1.7rem)}
+.inner .tile.letter p:has(>strong:only-child){font-weight:400}
+
+@media(min-width:700px){
+  .inner .pagehead:has(.story-intro)>.wrap{padding:80px 64px 84px}
+  .inner .pagehead:has(.story-intro) .standfirst,.inner .tile.letter .letter__sub{max-width:none;font-size:.8rem}
+  .inner .band.pagebody .tile.letter{padding:72px 64px 76px}
+}
+
+/* calendar: our own list of dates */
+.pagebody .dates{display:grid;gap:12px;margin-bottom:18px}
+.pagebody .dates__where{margin:0;font-weight:600}
+.pagebody .dates__month{background:#FFF8F1;color:#2A2B15;border-radius:18px;box-shadow:0 8px 22px rgba(42,43,21,.14);overflow:hidden}
+.pagebody .dates__month summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 18px;cursor:pointer;list-style:none}
+.pagebody .dates__month summary::-webkit-details-marker{display:none}
+.pagebody .dates__month summary::after{content:"+";font:400 1.6rem/1 var(--ff-display);color:#A44819}
+.pagebody .dates__month[open] summary::after{content:"\2212"}
+.pagebody .dates__month h2{margin:0;font-size:1.3rem;color:#2A2B15}
+.pagebody .dates__month ul{list-style:none;margin:0;padding:0 14px 8px}
+.pagebody .dates__month li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;max-width:none;margin:0;padding:10px 0;border-top:1px solid rgba(42,43,21,.14)}
+.pagebody .dates__day{margin:0;display:flex;flex-direction:column;justify-content:center;border-radius:12px;background:#F4E3D3;text-align:center;line-height:1.1;color:#A44819}
+.pagebody .dates__events{display:grid}
+.pagebody .dates__event{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:6px 0}
+.pagebody .dates__event+.dates__event{border-top:1px dashed rgba(42,43,21,.16)}
+.pagebody .dates__day span{display:block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.pagebody .dates__day b{font:700 1.6rem/1.1 var(--ff-display)}
+.pagebody .dates__what h3{margin:0;font-size:1rem;line-height:1.3;color:#2A2B15}
+.pagebody .dates__what p{margin:2px 0 0;font-size:.88rem;line-height:1.35}
+.pagebody a.dates__go{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:44px;padding:0 16px;border-radius:999px;background:#A44819;color:#FFF8F1;font-weight:600;font-size:.9rem;text-align:center;text-decoration:none}
+@media(max-width:480px){.pagebody a.dates__go{padding:4px 10px;max-width:96px;line-height:1.15;font-size:.84rem}}
+
+.pagebody .dates__venue{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:stretch;padding:14px;background:#FFF8F1;color:#2A2B15;border-radius:18px;box-shadow:0 8px 22px rgba(42,43,21,.14)}
+.pagebody .dates__pin{display:flex;align-items:center;justify-content:center;border-radius:12px;background:#F4E3D3;color:#A44819}
+.pagebody .dates__venue p{margin:0;max-width:none;font-size:.88rem;line-height:1.4}
+.pagebody .dates__venue .dates__kicker{font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#A44819}
+.pagebody .dates__venue .dates__place{font:700 1.3rem/1.3 var(--ff-display)}
+.pagebody a.dates__venue{text-decoration:none;color:#2A2B15}
+.pagebody .dates__venue .dates__map{margin-top:6px;font-weight:600;color:#A44819;text-decoration:underline;text-underline-offset:3px}
+
+/* about: the opening panel and the letter are a matching pair of sheets on one continuous background */
+.inner .pagehead:has(.story-intro){padding-bottom:14px}
+.inner .band.pagebody:has(.letter){background:transparent;padding-inline:14px}
+.inner .band.pagebody:has(.letter)>.edge{display:none}
+.inner .band.pagebody:has(.letter)>.wrap{box-sizing:border-box;width:100%;margin-inline:auto;padding-inline:0}
+.inner .pagehead:has(.story-intro)>.wrap,
+.inner .band.pagebody .tile.letter{background:#FFF8F1;padding:56px 30px 60px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+html[data-battery="3"] .inner .pagehead:has(.story-intro)>.wrap,
+html[data-battery="3"] .inner .band.pagebody .tile.letter{background:#F4EADA}
+.inner .band.pagebody .tile.letter{margin-top:14px}
+@media(min-width:700px){.inner .pagehead:has(.story-intro)>.wrap,.inner .band.pagebody .tile.letter{padding:76px 64px 80px}}
+/* "Say hello" needs its own sheet now there is no band behind it */
+.inner .band.pagebody:has(.letter) .tile.k-green{margin-top:0;padding:36px 30px;background:#FFF8F1;color:#2A2B15;border:0;border-radius:6px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+.inner .band.pagebody:has(.letter) .tile.k-green :is(h2,p,a){color:#2A2B15}
+html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{background:#F4EADA}
+
+/* what's on: cards sit closer under the heading */
+.inner .pagehead:has(+ .xps--small){padding-bottom:32px}
+.inner .band.xps.xps--small{padding-top:4px}
+.inner .band.xps.xps--small .xp-list{margin-top:4px}
+
+/* what's on: button that skips straight to the dates */
+.inner .pagehead .jump{margin:8px 0 0}
+.inner .pagehead .jump a{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 13px;border:1px solid currentColor;border-radius:999px;color:inherit;font-size:.85rem;font-weight:500;line-height:1.5;text-decoration:none}
+.inner .pagehead .jump a::after{content:"";position:absolute;inset:-8px 0}
+#dates{scroll-margin-top:16px}

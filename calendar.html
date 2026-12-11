@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-GB" data-battery="3" data-mood="mid"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What&#x27;s on | SoulHauss</title><meta name="theme-color" content="#FFF8F1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Jost:wght@300..800&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/home.css"><link rel="stylesheet" href="css/pages.css">
+<script>(function(d){d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]calm\b/.test(location.search))d.classList.add('calm')}catch(e){}})(document.documentElement);</script></head><body class="inner">
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div class="motes" id="motes" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="wrap hh">
+    <div class="hh__brand">
+      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="calendar.html" aria-current="page">What's on</a><a href="community.html">Community</a><a href="guests.html">Guests</a><hr><a href="community.html#work">Work with us</a><a href="community.html#rules">Community Guidelines</a><a href="community.html#feedback">Feedback</a><a href="privacy.html">Privacy</a></nav></details>
+      <a class="wordmark" href="index.html" aria-label="SoulHauss home"><img src="img/wordmark-light.png" alt="SoulHauss" width="510" height="86"></a>
+    </div>
+    <nav class="hh__nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="calendar.html" aria-current="page">Calendar</a>
+      <a href="guests.html">Guests</a>
+      <a href="community.html">Community Board</a>
+      <a href="#contact">Contact us</a>
+    </nav>
+  </div>
+  <div class="sbar">
+    <div class="wrap sbar__in">
+      <p class="sbar__q"><b>What's your social battery today?</b> <span>Tap a dot</span></p>
+      <div class="sbar__dots" role="group" aria-label="Your social battery, from empty to full">
+        <button type="button" class="sbdot" data-level="1" aria-label="Running on empty"></button>
+        <button type="button" class="sbdot" data-level="2" aria-label="A bit flat"></button>
+        <button type="button" class="sbdot" data-level="3" aria-label="Half charged"></button>
+        <button type="button" class="sbdot" data-level="4" aria-label="Feeling sociable"></button>
+        <button type="button" class="sbdot" data-level="5" aria-label="Fully charged"></button>
+      </div>
+      <p class="sbar__state" id="sbar-state" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead"><div class="wrap narrow"><h1 class="h1" id="page-h">What's <em>on</em></h1><p class="jump"><a href="#dates">Jump to the calendar <span aria-hidden="true">&darr;</span></a></p></div></section>
+  <section class="band band--wine xps xps--small" id="experiences" aria-label="SoulHauss experiences">
+    <div class="edge" aria-hidden="true"></div>
+    <ul class="xp-list" role="list">
+      <li class="xp" style="--lab:var(--olive)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-lounge">
+            <img src="img/exp-lounge.jpg" width="900" height="900" loading="lazy" alt="SoulHauss Lounge poster: co-work, crafts, chill, with a green lamp, plants, books and an orange sofa">
+            <span class="xp__label"><span class="xp__title">SoulHauss Lounge</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-lounge">
+            <h3 class="xp__title">SoulHauss Lounge</h3>
+            <div class="xp__text">
+              <p><strong>Create, Co-work, Chill &amp; Connect.</strong></p>
+              <p>Think of a vibey tea house with a cosy, welcoming atmosphere and a mix of spaces to make yourself comfortable. Kick back on a sofa with a blanket, relax by candlelight or settle in at a desk to get some work done.</p>
+              <p>Whether your social battery is full or running low, the Lounge is a place where you can come solo, meet people, get creative or simply enjoy being around others. No pressure, just good vibes and room to be yourself.</p>
+            </div>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://www.tickettailor.com/events/soulhauss/2580431" rel="noopener">Book 7 January</a>
+              <button class="xp__turn" type="button">Turn back</button>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="xp" style="--lab:var(--ink)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-soulcial">
+            <img src="img/exp-soulcial.jpg" width="900" height="900" loading="lazy" alt="Women's Soulcial poster: a pink hibiscus and a lit candle on a golden background">
+            <span class="xp__label"><span class="xp__title">Women's Soulcial</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-soulcial">
+            <h3 class="xp__title">Women's Soulcial</h3>
+            <div class="xp__text">
+              <p>Soulcials are welcoming, community-led experiences bringing women together to explore and better understand their health and wellbeing.</p>
+              <p>From periods, hormones and reproductive health to mental wellbeing, relationships and menopause, we believe every woman deserves access to knowledge, support and open conversations at every stage of life.</p>
+              <p>Each Soulcial features expert guests, shared experiences and opportunities to ask questions, learn, connect and get creative.</p>
+              <p>No judgement, no pressure and no question too big or small.</p>
+            </div>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://www.tickettailor.com/events/soulhauss/2580435" rel="noopener">Book 24 January</a>
+              <button class="xp__turn" type="button">Turn back</button>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="xp" style="--lab:var(--olive)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-read">
+            <img src="img/exp-read.jpg" width="900" height="900" loading="lazy" alt="Read n Chill poster: reading glasses on a stack of books beside a warm mug">
+            <span class="xp__label"><span class="xp__title">Read n Chill</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-read">
+            <h3 class="xp__title">Read n Chill</h3>
+            <div class="xp__text">
+              <p>Do you love getting lost in a good book, want to make more time for it, or finally finish that one you've been meaning to pick up? This is for you!</p>
+              <p>A relaxed, welcoming book club for anyone who enjoys a good read or wants to get into the habit.</p>
+              <p>Bring along whatever you're reading and kick back in our super cosy atmosphere. Have a little chat, meet new people or find a quiet spot to settle in and enjoy some uninterrupted time to yourself.</p>
+            </div>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://www.tickettailor.com/events/soulhauss/2580432" rel="noopener">Book 7 January</a>
+              <button class="xp__turn" type="button">Turn back</button>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="xp" style="--lab:var(--ink)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-games">
+            <img src="img/exp-games.jpg" width="900" height="900" loading="lazy" alt="Singles Games Night poster: stacked wooden blocks, two dice and a deck of cards">
+            <span class="xp__label"><span class="xp__title">Singles Games Night</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-games">
+            <h3 class="xp__title">Singles Games Night</h3>
+            <div class="xp__text">
+              <p><strong>Aged 25–35 and ready to meet someone new?</strong></p>
+              <p>Forget the dating apps! Join us for a relaxed, playful evening of games, laughs and real-life connections. We'll take care of the introductions – you just bring yourself!</p>
+              <p><strong>Think there could be a spark?</strong> Register your interest through our singles sign-up form and tell us a little about yourself and who you'd like to meet.</p>
+            </div>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://docs.google.com/forms/d/e/1FAIpQLSfs5tGj38nNsCA6hN-s6XllcHEKwY4wo3P-0eKPyj1NnuFjqA/viewform" rel="noopener">Register your interest</a>
+              <button class="xp__turn" type="button">Turn back</button>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+<section class="band band--sage pagebody"><div class="edge" aria-hidden="true"></div><div class="wrap narrow"><div>
+ <div class="dates" id="dates">
+  <a class="dates__venue" href="https://www.google.com/maps/search/?api=1&amp;query=Roots+Of+Respect%2C+16+Blenheim+Terrace%2C+Woodhouse%2C+Leeds+LS2+9HN" rel="noopener"><span class="dates__pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.7-7-11.2a7 7 0 0 1 14 0C19 15.3 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.5"/></svg></span><div><p class="dates__kicker">All events at</p><p class="dates__place">Roots of Respect</p><p>16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN</p><p class="dates__map">Open in Google Maps &rarr;</p></div></a>
+   <details class="dates__month" open><summary><h2>January 2027</h2></summary>
+    <ul>
+     <li data-date="2027-01-07"><p class="dates__day"><span>Thu</span><b>7</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580431" rel="noopener" aria-label="Book SoulHauss Lounge, 7 January">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>5:30pm to 7:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580432" rel="noopener" aria-label="Book SoulHauss Read n Chill, 7 January">Book</a></div></div></li>
+     <li data-date="2027-01-16"><p class="dates__day"><span>Sat</span><b>16</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>10am to 12pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580433" rel="noopener" aria-label="Book SoulHauss Read n Chill, 16 January">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580434" rel="noopener" aria-label="Book SoulHauss Lounge, 16 January">Book</a></div></div></li>
+     <li data-date="2027-01-24"><p class="dates__day"><span>Sun</span><b>24</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>Women&#x27;s Wellness Soulcial</h3><p>3pm to 5:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580435" rel="noopener" aria-label="Book Women&#x27;s Wellness Soulcial, 24 January">Book</a></div></div></li>
+     <li data-date="2027-01-28"><p class="dates__day"><span>Thu</span><b>28</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580436" rel="noopener" aria-label="Book SoulHauss Lounge, 28 January">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>5:30pm to 7:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580437" rel="noopener" aria-label="Book SoulHauss Read n Chill, 28 January">Book</a></div></div></li>
+    </ul>
+   </details>
+   <details class="dates__month"><summary><h2>February 2027</h2></summary>
+    <ul>
+     <li data-date="2027-02-05"><p class="dates__day"><span>Fri</span><b>5</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>Singles Games Night</h3><p>6pm to 9:30pm</p></div><a class="dates__go" href="https://docs.google.com/forms/d/e/1FAIpQLSfs5tGj38nNsCA6hN-s6XllcHEKwY4wo3P-0eKPyj1NnuFjqA/viewform" rel="noopener">Register your interest</a></div></div></li>
+     <li data-date="2027-02-06"><p class="dates__day"><span>Sat</span><b>6</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>10am to 12pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580439" rel="noopener" aria-label="Book SoulHauss Read n Chill, 6 February">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580440" rel="noopener" aria-label="Book SoulHauss Lounge, 6 February">Book</a></div></div></li>
+     <li data-date="2027-02-07"><p class="dates__day"><span>Sun</span><b>7</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>Women&#x27;s Wellness Soulcial</h3><p>3pm to 5:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580441" rel="noopener" aria-label="Book Women&#x27;s Wellness Soulcial, 7 February">Book</a></div></div></li>
+     <li data-date="2027-02-18"><p class="dates__day"><span>Thu</span><b>18</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580442" rel="noopener" aria-label="Book SoulHauss Lounge, 18 February">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>5:30pm to 7:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580443" rel="noopener" aria-label="Book SoulHauss Read n Chill, 18 February">Book</a></div></div></li>
+     <li data-date="2027-02-27"><p class="dates__day"><span>Sat</span><b>27</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>10am to 12pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580444" rel="noopener" aria-label="Book SoulHauss Read n Chill, 27 February">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580445" rel="noopener" aria-label="Book SoulHauss Lounge, 27 February">Book</a></div></div></li>
+    </ul>
+   </details>
+   <details class="dates__month"><summary><h2>March 2027</h2></summary>
+    <ul>
+     <li data-date="2027-03-11"><p class="dates__day"><span>Thu</span><b>11</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580446" rel="noopener" aria-label="Book SoulHauss Lounge, 11 March">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>5:30pm to 7:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580447" rel="noopener" aria-label="Book SoulHauss Read n Chill, 11 March">Book</a></div></div></li>
+     <li data-date="2027-03-14"><p class="dates__day"><span>Sun</span><b>14</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>Women&#x27;s Wellness Soulcial</h3><p>3pm to 5:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580448" rel="noopener" aria-label="Book Women&#x27;s Wellness Soulcial, 14 March">Book</a></div></div></li>
+     <li data-date="2027-03-20"><p class="dates__day"><span>Sat</span><b>20</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>9am to 11am</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580449" rel="noopener" aria-label="Book SoulHauss Read n Chill, 20 March">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580450" rel="noopener" aria-label="Book SoulHauss Lounge, 20 March">Book</a></div></div></li>
+    </ul>
+   </details>
+   <details class="dates__month"><summary><h2>April 2027</h2></summary>
+    <ul>
+     <li data-date="2027-04-01"><p class="dates__day"><span>Thu</span><b>1</b></p><div class="dates__events"><div class="dates__event"><div class="dates__what"><h3>SoulHauss Lounge</h3><p>12:30pm to 5pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580451" rel="noopener" aria-label="Book SoulHauss Lounge, 1 April">Book</a></div><div class="dates__event"><div class="dates__what"><h3>SoulHauss Read n Chill</h3><p>5:30pm to 7:30pm</p></div><a class="dates__go" href="https://www.tickettailor.com/events/soulhauss/2580452" rel="noopener" aria-label="Book SoulHauss Read n Chill, 1 April">Book</a></div></div></li>
+    </ul>
+   </details>
+ </div>
+</div></div></section>
+</main>
+<!-- Affirmation card: bottom left corner. The messages live in data/affirmations.json -->
+<div class="fab fab--left">
+  <div class="fab__card aff" id="aff-card" role="region" aria-label="A card for you" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <button class="aff__pick" type="button"><span class="dot" aria-hidden="true"></span><b>Pick a card</b><small>Tap to turn it over</small></button>
+    <div class="aff__back" hidden>
+      <p class="aff__msg" aria-live="polite" tabindex="-1"></p>
+      <p class="aff__sig">SoulHauss</p>
+      <button class="aff__again" type="button">Another card</button>
+    </div>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="aff-card"><span class="dot" aria-hidden="true"></span> Tap for your message</button>
+</div>
+
+<!-- Community message: a button in the corner that opens a small card -->
+<div class="fab">
+  <div class="fab__card" id="feedback-card" role="region" aria-label="Feedback" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <p class="fab__text">What do you think? Tell us what is working, what is not and what you would love to see.</p>
+    <a class="btn btn--ink btn--wide" href="community.html#feedback">Leave feedback</a>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="feedback-card"><span class="dot" aria-hidden="true"></span> Feedback</button>
+  <a class="fab__btn" href="community.html#rules"><span class="dot" aria-hidden="true"></span> Guidelines</a>
+</div>
+
+<footer class="band band--olive foot" id="contact">
+  <div class="edge" aria-hidden="true"></div>
+  <div class="wrap foot__grid">
+    <p class="foot__mark"><img src="img/wordmark-dark.png" alt="SoulHauss" width="510" height="86" loading="lazy"></p>
+    <div class="foot__cols">
+      <div>
+        <h2 class="foot__h">Say hello</h2>
+        <p><a href="mailto:connect@soulhauss.com">connect@soulhauss.com</a></p>
+        <p><a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener">Join the community chat</a></p>
+      </div>
+      <div>
+        <h2 class="foot__h">Follow along</h2>
+        <p class="social">
+          <a href="https://www.instagram.com/soulhauss_/" rel="noopener" aria-label="SoulHauss on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@soulhauss" rel="noopener" aria-label="SoulHauss on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener" aria-label="SoulHauss community chat on Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.2l5.6 2.1L18 7.4l-7.2 7.4v4.4l3-3.4 4.3 3.2z"/></svg>
+          </a>
+        </p>
+      </div>
+      <div>
+        <h2 class="foot__h">The small print</h2>
+        <p><a href="community.html#rules">Community guidelines</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+<script src="js/pages.js" defer></script>
+</body></html>

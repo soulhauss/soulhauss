@@ -1,0 +1,47 @@
+{
+  "items": [
+    {
+      "type": "photo",
+      "image": "img/board-chat.jpg",
+      "alt": "Three women chatting over cups and colouring books at a table",
+      "agreed": true,
+      "wide": true
+    },
+    {
+      "type": "photo",
+      "image": "img/board-smile.jpg",
+      "alt": "A woman with pink hair resting her chin on her hand and smiling",
+      "agreed": true
+    },
+    {
+      "type": "photo",
+      "image": "img/board-lounge.jpg",
+      "alt": "A green velvet sofa with cushions and plants beside a tall window",
+      "agreed": true
+    },
+    {
+      "type": "photo",
+      "image": "img/board-colouring.jpg",
+      "alt": "A woman in a pink top colouring in at a table",
+      "agreed": true
+    },
+    {
+      "type": "photo",
+      "image": "img/board-laughing.jpg",
+      "alt": "Two women side by side, laughing",
+      "agreed": true
+    },
+    {
+      "type": "photo",
+      "image": "img/board-welcome.jpg",
+      "alt": "A woman smiling across a table set with pens, cups and glasses",
+      "agreed": true
+    },
+    {
+      "type": "photo",
+      "image": "img/board-hug.jpg",
+      "alt": "Two women hugging",
+      "agreed": true
+    }
+  ]
+}

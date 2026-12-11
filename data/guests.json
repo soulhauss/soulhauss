@@ -1,0 +1,29 @@
+{
+  "guests": [
+    {
+      "name": "Funky Fresh Coaching",
+      "photo": "img/guest-funky-fresh.jpg",
+      "agreed": true
+    },
+    {
+      "name": "J.Clayworks",
+      "photo": "img/guest-j-clayworks.jpg",
+      "agreed": true
+    },
+    {
+      "name": "Knitted By Kee",
+      "photo": "img/guest-knitted-by-kee.jpg",
+      "agreed": true
+    },
+    {
+      "name": "NKEM",
+      "photo": "img/guest-nkem.jpg",
+      "agreed": true
+    },
+    {
+      "name": "Dr. Joyti Kaur",
+      "photo": "img/guest-joyti-kaur.jpg",
+      "agreed": true
+    }
+  ]
+}

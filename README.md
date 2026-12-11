@@ -1,6 +1,6 @@
 # SoulHauss website
 
-The SoulHauss website. It is a preview until the "Preview" label comes off, and it is hidden from search engines until then.
+The SoulHauss website. It is live: changes pushed to `main` are public within a minute or two.
 
 Working on it with Claude: open this folder in Claude and ask for what you need in plain words. `CLAUDE.md` holds the rules for how SoulHauss looks, sounds and gets published.
 

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB" data-battery="3" data-mood="mid"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meet the guests. | SoulHauss</title><meta name="theme-color" content="#FFF8F1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Jost:wght@300..800&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/home.css"><link rel="stylesheet" href="css/pages.css">
+<script>(function(d){d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]calm\b/.test(location.search))d.classList.add('calm')}catch(e){}})(document.documentElement);</script></head><body class="inner">
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div class="motes" id="motes" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="wrap hh">
+    <div class="hh__brand">
+      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="calendar.html">What's on</a><a href="community.html">Community</a><a href="guests.html" aria-current="page">Guests</a><hr><a href="community.html#work">Work with us</a><a href="community.html#rules">Community Guidelines</a><a href="community.html#feedback">Feedback</a><a href="privacy.html">Privacy</a></nav></details>
+      <a class="wordmark" href="index.html" aria-label="SoulHauss home"><img src="img/wordmark-light.png" alt="SoulHauss" width="510" height="86"></a>
+    </div>
+    <nav class="hh__nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="guests.html" aria-current="page">Guests</a>
+      <a href="community.html">Community Board</a>
+      <a href="#contact">Contact us</a>
+    </nav>
+  </div>
+  <div class="sbar">
+    <div class="wrap sbar__in">
+      <p class="sbar__q"><b>What's your social battery today?</b> <span>Tap a dot</span></p>
+      <div class="sbar__dots" role="group" aria-label="Your social battery, from empty to full">
+        <button type="button" class="sbdot" data-level="1" aria-label="Running on empty"></button>
+        <button type="button" class="sbdot" data-level="2" aria-label="A bit flat"></button>
+        <button type="button" class="sbdot" data-level="3" aria-label="Half charged"></button>
+        <button type="button" class="sbdot" data-level="4" aria-label="Feeling sociable"></button>
+        <button type="button" class="sbdot" data-level="5" aria-label="Fully charged"></button>
+      </div>
+      <p class="sbar__state" id="sbar-state" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead"><div class="wrap narrow"><h1 class="h1" id="page-h">Meet the <em>guests.</em></h1><p class="lead">Get to know some of the incredible people sharing their talent, knowledge, creativity and experience with us.</p></div></section>
+<section class="band band--sage pagebody"><div class="edge" aria-hidden="true"></div><div class="wrap narrow"><div>
+<div class="wall" id="wall"></div></div></div></section>
+</main>
+<!-- Affirmation card: bottom left corner. The messages live in data/affirmations.json -->
+<div class="fab fab--left">
+  <div class="fab__card aff" id="aff-card" role="region" aria-label="A card for you" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <button class="aff__pick" type="button"><span class="dot" aria-hidden="true"></span><b>Pick a card</b><small>Tap to turn it over</small></button>
+    <div class="aff__back" hidden>
+      <p class="aff__msg" aria-live="polite" tabindex="-1"></p>
+      <p class="aff__sig">SoulHauss</p>
+      <button class="aff__again" type="button">Another card</button>
+    </div>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="aff-card"><span class="dot" aria-hidden="true"></span> Tap for your message</button>
+</div>
+
+<!-- Community message: a button in the corner that opens a small card -->
+<div class="fab">
+  <div class="fab__card" id="feedback-card" role="region" aria-label="Feedback" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <p class="fab__text">What do you think? Tell us what is working, what is not and what you would love to see.</p>
+    <a class="btn btn--ink btn--wide" href="community.html#feedback">Leave feedback</a>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="feedback-card"><span class="dot" aria-hidden="true"></span> Feedback</button>
+  <a class="fab__btn" href="community.html#rules"><span class="dot" aria-hidden="true"></span> Guidelines</a>
+</div>
+
+<footer class="band band--olive foot" id="contact">
+  <div class="edge" aria-hidden="true"></div>
+  <div class="wrap foot__grid">
+    <p class="foot__mark"><img src="img/wordmark-dark.png" alt="SoulHauss" width="510" height="86" loading="lazy"></p>
+    <div class="foot__cols">
+      <div>
+        <h2 class="foot__h">Say hello</h2>
+        <p><a href="mailto:connect@soulhauss.com">connect@soulhauss.com</a></p>
+        <p><a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener">Join the community chat</a></p>
+      </div>
+      <div>
+        <h2 class="foot__h">Follow along</h2>
+        <p class="social">
+          <a href="https://www.instagram.com/soulhauss_/" rel="noopener" aria-label="SoulHauss on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@soulhauss" rel="noopener" aria-label="SoulHauss on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener" aria-label="SoulHauss community chat on Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.2l5.6 2.1L18 7.4l-7.2 7.4v4.4l3-3.4 4.3 3.2z"/></svg>
+          </a>
+        </p>
+      </div>
+      <div>
+        <h2 class="foot__h">The small print</h2>
+        <p><a href="community.html#rules">Community guidelines</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js" defer></script>
+<script src="js/pages.js" defer></script>
+</body></html>

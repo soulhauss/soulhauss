@@ -1,0 +1,93 @@
+# Pages CMS settings: what Shannon can edit, and where photos go.
+media:
+  input: img/uploads
+  output: /img/uploads
+content:
+  - name: guests
+    label: Guests
+    type: file
+    path: data/guests.json
+    format: json
+    fields:
+      - name: guests
+        label: Guests
+        type: object
+        list: true
+        fields:
+          - { name: agreed, label: "This guest has said yes to being named and shown on the website", type: boolean }
+          - { name: name, label: Name, type: string }
+          - { name: role, label: "What they do", type: string }
+          - { name: photo, label: Photo (only with their permission), type: image }
+          - { name: bio, label: "A few lines about them", type: text }
+          - { name: link, label: "Website or Instagram link (optional)", type: string }
+  - name: home-events
+    label: "Homepage events (the three cards)"
+    type: file
+    path: data/home-events.json
+    format: json
+    fields:
+      - name: events
+        label: Events
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Event name, type: string }
+          - { name: day, label: "Day number, for example 7", type: string }
+          - { name: month, label: "Month, for example Jan", type: string }
+          - { name: weekday, label: "Day of the week, for example Thursday", type: string }
+          - { name: time, label: "Time, for example 12:30pm to 5pm", type: string }
+          - { name: venue, label: Where, type: string }
+          - { name: price, label: "Price line, for example Tickets £10", type: string }
+          - { name: access, label: Accessibility note, type: string }
+          - { name: link, label: "Luma link to book", type: string }
+  - name: board
+    label: Community Board
+    type: file
+    path: data/board.json
+    format: json
+    fields:
+      - name: items
+        label: Board items
+        type: object
+        list: true
+        fields:
+          - { name: type, label: "What is it?", type: select, options: { values: [photo, video, note] } }
+          - { name: agreed, label: "Everyone pictured has said yes to being shown (not needed for a note)", type: boolean }
+          - { name: category, label: "Group, for example Events, Creative, Community", type: string }
+          - { name: image, label: Photo (or a picture for the video), type: image }
+          - { name: caption, label: Short caption, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: description, label: "A longer caption: date, place, what happened", type: text }
+          - { name: videoLink, label: "Video link, starting https:// (videos only)", type: string }
+          - { name: duration, label: "Video length, for example 0:24 (videos only)", type: string }
+          - { name: quote, label: "The words (notes only)", type: string }
+          - { name: source, label: "Who said it (notes only)", type: string }
+  - name: sponsors
+    label: "Powered by (sponsors)"
+    type: file
+    path: data/sponsors.json
+    format: json
+    fields:
+      - name: sponsors
+        label: Sponsors
+        type: object
+        list: true
+        fields:
+          - { name: agreed, label: "They have said yes to being named on the website", type: boolean }
+          - { name: name, label: Name, type: string }
+          - { name: line, label: "What they do (shown under the name)", type: string }
+          - { name: logo, label: "Logo (only with their permission)", type: image }
+          - { name: link, label: "Website link, starting https:// (optional)", type: string }
+  - name: affirmations
+    label: "Affirmation cards (the little pop-up)"
+    type: file
+    path: data/affirmations.json
+    format: json
+    fields:
+      - name: cards
+        label: Cards
+        type: object
+        list: true
+        fields:
+          - { name: message, label: "The message (keep it short, about a line)", type: string }
+          - { name: show, label: "Show this card", type: boolean, default: true }

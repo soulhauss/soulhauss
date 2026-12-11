@@ -4,7 +4,7 @@ You look after this website with Shannon, the founder of SoulHauss. She is not a
 
 ## What SoulHauss is
 
-A community-led wellbeing hub in Leeds. We run Soulcials: creative Sunday afternoons for women and trans women aged 18 and over, with a guest-led session, a free hot drink and small gifts to take home. They are social battery friendly: nobody has to socialise in any particular way. Contact: connect@soulhauss.com. Instagram @soulhauss_. TikTok @soulhauss. Tickets are sold through Ticket Tailor.
+A community-led wellbeing hub in Leeds. We run Soulcials: creative Sunday afternoons for women aged 18 and over, with a guest-led session, a free hot drink and small gifts to take home. They are social battery friendly: nobody has to socialise in any particular way. Contact: connect@soulhauss.com. Instagram @soulhauss_. TikTok @soulhauss. Tickets are sold through Ticket Tailor.
 
 ## How we sound
 
@@ -26,7 +26,7 @@ Warm, northern, direct. Short sentences. Phrases that are ours: "youth club for 
 - Type: Playfair Display for headings with one italic phrase in burnt orange, Jost for reading, Caveat only for small handwritten touches.
 - The feel: calm, artistic, handmade. Cut-paper edges between sections, a gold sun with fine rays, the eight-point star as our mark, drawn women each in her own light. No stock photos, no clip art, no generic icons.
 - Movement is gentle and never in the way of reading.
-- The front door (knock twice to come in) is the signature of the site. Do not remove it or shorten it. It must work with one finger on a phone, and it has a gentler version for people who switch on Reduce Motion.
+- The front door (ring the bell to come in) is the signature of the site. Do not remove it or shorten it. It must work with one finger on a phone, and it has a gentler version for people who switch on Reduce Motion.
 
 ## Where things live
 
@@ -47,7 +47,7 @@ This is plain HTML, CSS and JavaScript. There is no build step and there are no 
 4. Publish: commit to `main` with a message in plain words and push. GitHub Pages puts it live in about a minute. Open the live address and confirm the change is there.
 5. To undo, revert that commit and push. Never force push.
 
-After any change to the door or to `js/main.js`, test the door: two knocks open it, one knock opens it after a pause, and the `?calm` version still opens.
+After any change to the door or to `js/main.js`, test the door: one ring of the bell opens it, it opens by itself if left alone, and the `?calm` version still opens. It shows once per visit: going back Home afterwards skips it. To see it again, use a new tab.
 
 ## When Shannon gives you a new Soulcial
 
@@ -57,9 +57,7 @@ Change every place the date, time, venue, guest and price appear: the "next Soul
 
 These were written or chosen before she had seen the site. Ask her about each one before the site goes live.
 
-- "A note from Shannon" is a draft made from her public posts. It needs her own words.
 - The step times 3:20 and 4:15 in the afternoon section are estimates.
-- The answers in the questions section were written from her public posts. She should read each one.
 - Guests are named from public posts. Each needs to be happy to be named.
 - The photos are her captioned Instagram slides. Swap in originals when she sends them, and ask who is in each one.
 - The wordmark was lifted from one of her images. Replace it with her real logo file.

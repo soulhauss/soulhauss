@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en-GB" data-battery="3" data-mood="mid"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little look inside SoulHauss. | SoulHauss</title><meta name="theme-color" content="#FFF8F1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Jost:wght@300..800&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/home.css"><link rel="stylesheet" href="css/pages.css">
+<script>(function(d){d.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]calm\b/.test(location.search))d.classList.add('calm')}catch(e){}})(document.documentElement);</script></head><body class="inner">
+<div class="grain" id="grain" aria-hidden="true"></div>
+<div class="motes" id="motes" aria-hidden="true"></div>
+<header class="top" id="top">
+  <div class="wrap hh">
+    <div class="hh__brand">
+      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="calendar.html">What's on</a><a href="community.html" aria-current="page">Community</a><a href="guests.html">Guests</a><hr><a href="community.html#work">Work with us</a><a href="community.html#rules">Community Guidelines</a><a href="community.html#feedback">Feedback</a><a href="privacy.html">Privacy</a></nav></details>
+      <a class="wordmark" href="index.html" aria-label="SoulHauss home"><img src="img/wordmark-light.png" alt="SoulHauss" width="510" height="86"></a>
+    </div>
+    <nav class="hh__nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="guests.html">Guests</a>
+      <a href="community.html" aria-current="page">Community Board</a>
+      <a href="#contact">Contact us</a>
+    </nav>
+  </div>
+  <div class="sbar">
+    <div class="wrap sbar__in">
+      <p class="sbar__q"><b>What's your social battery today?</b> <span>Tap a dot</span></p>
+      <div class="sbar__dots" role="group" aria-label="Your social battery, from empty to full">
+        <button type="button" class="sbdot" data-level="1" aria-label="Running on empty"></button>
+        <button type="button" class="sbdot" data-level="2" aria-label="A bit flat"></button>
+        <button type="button" class="sbdot" data-level="3" aria-label="Half charged"></button>
+        <button type="button" class="sbdot" data-level="4" aria-label="Feeling sociable"></button>
+        <button type="button" class="sbdot" data-level="5" aria-label="Fully charged"></button>
+      </div>
+      <p class="sbar__state" id="sbar-state" aria-live="polite"></p>
+    </div>
+  </div>
+</header>
+<main id="main">
+<section class="pagehead"><div class="wrap narrow"><div class="bd__top"><p class="social bd__social">
+          <a href="https://www.instagram.com/soulhauss_/" rel="noopener" aria-label="SoulHauss on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@soulhauss" rel="noopener" aria-label="SoulHauss on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener" aria-label="SoulHauss community chat on Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.2l5.6 2.1L18 7.4l-7.2 7.4v4.4l3-3.4 4.3 3.2z"/></svg>
+          </a>
+        </p></div><h1 class="h1" id="page-h">A little look <em>inside SoulHauss.</em></h1></div></section>
+<section class="pagebody folds" aria-label="More from SoulHauss"><div class="wrap narrow doors">
+<details class="fold" name="door" id="work"><summary><h2>Work with us</h2></summary>
+<div class="fold__in"><p class="lead">Got an idea? Something you'd love to bring to SoulHauss? We're always happy to hear from people doing interesting things.</p>
+<div class="two">
+ <div>
+  <h3 class="wk__h">Who we'd love to hear from</h3>
+  <ul class="wk__who" role="list"><li>Our community</li><li>Artists</li><li>Creatives</li><li>Workshop hosts</li><li>Health and wellbeing specialists</li><li>Community partners</li><li>Sponsors</li><li>Collaborators</li></ul></div>
+ <div class="card"><h2>Tell us a little about you</h2>
+  <form id="wk-f" novalidate><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website2" tabindex="-1" autocomplete="off"></label></div>
+   <div class="col2"><div><label class="l" for="wk-n">Name</label><input id="wk-n" type="text" autocomplete="name" aria-describedby="wk-en"><div class="err" id="wk-en" role="alert"></div></div>
+   <div><label class="l" for="wk-e">Email address</label><input id="wk-e" type="email" autocomplete="email" aria-describedby="wk-ee"><div class="err" id="wk-ee" role="alert"></div></div></div>
+   <label class="l" for="wk-d">What do you do?</label><input id="wk-d" type="text" aria-describedby="wk-ed"><div class="err" id="wk-ed" role="alert"></div>
+   <label class="l" for="wk-w">What would you like to work with us on?</label><textarea id="wk-w" aria-describedby="wk-ew"></textarea><div class="err" id="wk-ew" role="alert"></div>
+   <label class="l" for="wk-u">Website or social media link <span class="opt">(optional)</span></label><input id="wk-u" type="url" placeholder="https://" aria-describedby="wk-eu"><div class="err" id="wk-eu" role="alert"></div>
+   <label class="l" for="wk-m">Anything else? <span class="opt">(optional)</span></label><textarea id="wk-m"></textarea>
+   <div class="consent"><input id="wk-c" type="checkbox" aria-describedby="wk-ec"><label for="wk-c">I'm happy for SoulHauss to use these details to reply to my enquiry.</label></div><div class="err" id="wk-ec" role="alert"></div>
+   <div class="err" id="wk-sendErr" role="alert"></div><button class="go" type="submit">Send an enquiry</button>
+   <p class="priv">We'll only use your details to reply to you. See our <a href="privacy.html">privacy notice</a>.</p></form>
+  <div class="ok" id="wk-ok" role="status"><h3>Thank you<span id="wk-nm"></span>.</h3><p>Your enquiry is with us. We read every one, and we'll be in touch if it feels like a fit.</p></div></div>
+</div>
+</div></details>
+<details class="fold" name="door" id="rules"><summary><h2>Community Guidelines</h2></summary>
+<div class="fold__in"><p class="lead">We want SoulHauss to feel like somewhere everyone can enjoy being themselves. A little consideration goes a long way. Here's what we ask of everyone who comes through our doors.</p>
+<section class="sec" aria-labelledby="hr-h1"><h2 id="hr-h1">Our community values</h2><div class="rg"><div class="r"><div class="n" aria-hidden="true">1</div><div><h3>Be kind</h3><p>No bullying, gossip, hate speech, discrimination or harmful behaviour. None of it is welcome here.</p></div></div><div class="r"><div class="n" aria-hidden="true">2</div><div><h3>What's shared here stays here</h3><p>Respect people's privacy at all times. This is a space built on trust, confidentiality and integrity.</p></div></div><div class="r"><div class="n" aria-hidden="true">3</div><div><h3>Everyone's welcome</h3><p>Embrace and respect different backgrounds, beliefs and experiences. We honour what each person brings.</p></div></div><div class="r"><div class="n" aria-hidden="true">4</div><div><h3>Disagree with care</h3><p>Differences are natural. We talk to each other with respect, compassion and an open mind.</p></div></div><div class="r"><div class="n" aria-hidden="true">5</div><div><h3>Look after one another</h3><p>SoulHauss is built on real community, so support each other in whatever way you're able to.</p></div></div><div class="r"><div class="n" aria-hidden="true">6</div><div><h3>Ask a professional</h3><p>Please seek professional guidance for any medical or health advice.</p></div></div><div class="r"><div class="n" aria-hidden="true">7</div><div><h3>Keep it comfortable for everyone</h3><p>If someone's behaviour affects the safety, comfort or wellbeing of others, they may be respectfully asked to leave.</p></div></div></div></section>
+<section class="sec" aria-labelledby="hr-h2"><h2 id="hr-h2">Photography and social media</h2><p class="lede">Taking pictures and sharing them.</p><div class="rg"><div class="r"><div class="n" aria-hidden="true">1</div><div><h3>Photos and videos at Soulcials</h3><p>We may take photos and videos at Soulcials to document and celebrate our community. They may be shared on our channels and in future event marketing. If you'd rather not appear, just let us know.</p></div></div><div class="r"><div class="n" aria-hidden="true">2</div><div><h3>Ask before you share</h3><p>Always ask before sharing pictures or videos of other people. If we share something publicly, that doesn't mean everyone is happy to be reposted. Respect each person's privacy and boundaries.</p></div></div></div></section>
+<section class="sec" aria-labelledby="hr-h3"><h2 id="hr-h3">Health and safety</h2><p class="lede">Keeping everyone safe and supported.</p><div class="rg"><div class="r"><div class="n" aria-hidden="true">1</div><div><h3>Follow the team</h3><p>Follow any guidance from the SoulHauss team during events. It helps keep everyone safe and supported.</p></div></div><div class="r"><div class="n" aria-hidden="true">2</div><div><h3>Tell us if something feels off</h3><p>Let the team know if something feels unsafe or you need support at any time. We're here for you.</p></div></div><div class="r"><div class="n" aria-hidden="true">3</div><div><h3>Mind your things</h3><p>Keep an eye on your belongings. SoulHauss can't take responsibility for lost, damaged or unattended items.</p></div></div><div class="r"><div class="n" aria-hidden="true">4</div><div><h3>Look after yourself</h3><p>If you have any injuries, medical conditions or additional needs, please take responsibility for your own care and let us know if you need support.</p></div></div><div class="r"><div class="n" aria-hidden="true">5</div><div><h3>If there's an emergency</h3><p>Stay calm and follow instructions from the team or venue staff.</p></div></div><div class="r"><div class="n" aria-hidden="true">6</div><div><h3>Go at your own pace</h3><p>By coming along, you agree to take part at your own comfort level and respect the shared safety of the space.</p></div></div></div></section>
+<div class="help"><h2>Something doesn't feel right?</h2><p>Tell a member of the team at any event, or email <a href="mailto:connect@soulhauss.com">connect@soulhauss.com</a>. We're here for you.</p></div>
+</div></details>
+<details class="fold" name="door" id="feedback"><summary><h2>Feedback</h2></summary>
+<div class="fold__in"><p class="lead">Tell us what is working, what is not and what you would love to see. We read everything.</p>
+<div class="two">
+ 
+ <div class="card"><h2>Say it your way</h2><form id="fb-f" novalidate><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+   <label class="l" for="fb-k">What is it about?</label><select id="fb-k"><option>An event</option><option>The website</option><option>The space</option><option>An idea</option><option>Something else</option></select>
+   <label class="l" for="fb-m">What do you think?</label><textarea id="fb-m" aria-describedby="fb-em"></textarea><div class="err" id="fb-em" role="alert"></div>
+   <label class="l" for="fb-n">Name <span class="opt">(optional)</span></label><input id="fb-n" type="text" autocomplete="name">
+   <label class="l" for="fb-e">Email <span class="opt">(optional, only if you would like a reply)</span></label><input id="fb-e" type="email" autocomplete="email" aria-describedby="fb-ee"><div class="err" id="fb-ee" role="alert"></div>
+   <div class="err" id="fb-sendErr" role="alert"></div><button class="go" type="submit">Send feedback</button>
+   <p class="priv">Leave your name and email blank and it is sent anonymously. If you add them, we only use them to reply. See our <a href="privacy.html">privacy policy</a>.</p></form>
+  <div class="ok" id="fb-ok" role="status"><h3>Thank you<span id="fb-nm"></span>.</h3><p>We have got it, and we read everything.</p></div></div>
+</div>
+</div></details>
+</div></section>
+<section class="band band--sage pagebody"><div class="edge" aria-hidden="true"></div><div class="wrap narrow"><div><div class="board" id="bd"></div>
+</div></div></section>
+</main>
+<!-- Affirmation card: bottom left corner. The messages live in data/affirmations.json -->
+<div class="fab fab--left">
+  <div class="fab__card aff" id="aff-card" role="region" aria-label="A card for you" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <button class="aff__pick" type="button"><span class="dot" aria-hidden="true"></span><b>Pick a card</b><small>Tap to turn it over</small></button>
+    <div class="aff__back" hidden>
+      <p class="aff__msg" aria-live="polite" tabindex="-1"></p>
+      <p class="aff__sig">SoulHauss</p>
+      <button class="aff__again" type="button">Another card</button>
+    </div>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="aff-card"><span class="dot" aria-hidden="true"></span> Tap for your message</button>
+</div>
+
+<!-- Community message: a button in the corner that opens a small card -->
+<div class="fab">
+  <div class="fab__card" id="feedback-card" role="region" aria-label="Feedback" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <p class="fab__text">What do you think? Tell us what is working, what is not and what you would love to see.</p>
+    <a class="btn btn--ink btn--wide" href="community.html#feedback">Leave feedback</a>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="feedback-card"><span class="dot" aria-hidden="true"></span> Feedback</button>
+  <a class="fab__btn" href="community.html#rules"><span class="dot" aria-hidden="true"></span> Guidelines</a>
+</div>
+
+<footer class="band band--olive foot" id="contact">
+  <div class="edge" aria-hidden="true"></div>
+  <div class="wrap foot__grid">
+    <p class="foot__mark"><img src="img/wordmark-dark.png" alt="SoulHauss" width="510" height="86" loading="lazy"></p>
+    <div class="foot__cols">
+      <div>
+        <h2 class="foot__h">Say hello</h2>
+        <p><a href="mailto:connect@soulhauss.com">connect@soulhauss.com</a></p>
+        <p><a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener">Join the community chat</a></p>
+      </div>
+      <div>
+        <h2 class="foot__h">Follow along</h2>
+        <p class="social">
+          <a href="https://www.instagram.com/soulhauss_/" rel="noopener" aria-label="SoulHauss on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@soulhauss" rel="noopener" aria-label="SoulHauss on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener" aria-label="SoulHauss community chat on Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.2l5.6 2.1L18 7.4l-7.2 7.4v4.4l3-3.4 4.3 3.2z"/></svg>
+          </a>
+        </p>
+      </div>
+      <div>
+        <h2 class="foot__h">The small print</h2>
+        <p><a href="community.html#rules">Community guidelines</a></p>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="send.js"></script><script>
+(function(){
+const $=id=>document.getElementById("wk-"+id);const box=document.getElementById("work");
+const bad=(i,m,e)=>{$(i).setAttribute("aria-invalid","true");$(e).textContent=m},good=(i,e)=>{$(i).removeAttribute("aria-invalid");$(e).textContent=""};
+$("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
+ const req=[["n","en","Please tell us your name."],["d","ed","Please tell us what you do."],["w","ew","Please tell us what you have in mind."]];
+ req.forEach(([i,er,m])=>{if(!$(i).value.trim()){bad(i,m,er);ok=false}else good(i,er)});
+ const m=$("e").value.trim();
+ if(!m){bad("e","Please add your email address.","ee");ok=false}else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){bad("e","That email doesn't look quite right.","ee");ok=false}else good("e","ee");
+ const u=$("u").value.trim();if(u&&!/^https?:\/\/.+\..+/.test(u)){bad("u","Please start the link with https://","eu");ok=false}else good("u","eu");
+ if(!$("c").checked){$("ec").textContent="Please tick the box so we know you're happy for us to reply.";ok=false}else $("ec").textContent="";
+ if(box.querySelector(".hp input").value)return;
+ if(!ok){box.querySelector("[aria-invalid=true]")?.focus();return}
+ $("sendErr").textContent="";const b=box.querySelector(".go");b.disabled=true;
+ sendForm({form:"work",name:$("n").value,email:m,what:$("d").value,idea:$("w").value,link:u,more:$("m").value,consent:true,website2:box.querySelector(".hp input").value}).then(r=>{b.disabled=false;
+ if(r.ok){$("nm").textContent=", "+$("n").value.trim().split(" ")[0];$("f").style.display="none";$("ok").classList.add("show")}
+ else $("sendErr").textContent=r.notConnected?"This form is not connected yet, so nothing has been sent. (Draft site.)":"Sorry, that did not send. Please try again, or email connect@soulhauss.com."})});
+})();
+(function(){
+const $=id=>document.getElementById("fb-"+id);const box=document.getElementById("feedback");
+$("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
+ const m=$("m").value.trim(),em=$("e").value.trim();
+ if(!m){$("m").setAttribute("aria-invalid","true");$("em").textContent="Please tell us what you think.";ok=false}else{$("m").removeAttribute("aria-invalid");$("em").textContent=""}
+ if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){$("e").setAttribute("aria-invalid","true");$("ee").textContent="That email doesn't look quite right.";ok=false}else{$("e").removeAttribute("aria-invalid");$("ee").textContent=""}
+ if(box.querySelector(".hp input").value)return;
+ if(!ok){box.querySelector("[aria-invalid=true]")?.focus();return}
+ $("sendErr").textContent="";const b=box.querySelector(".go");b.disabled=true;
+ sendForm({form:"feedback",category:$("k").value,feedback:m,name:$("n").value,email:em,website:box.querySelector(".hp input").value}).then(r=>{b.disabled=false;
+ if(r.ok){$("f").style.display="none";$("ok").classList.add("show")}
+ else $("sendErr").textContent=r.notConnected?"This form is not connected yet, so nothing has been sent. (Draft site.)":"Sorry, that did not send. Please try again, or email connect@soulhauss.com."})});
+})();
+// a link such as community.html#feedback opens that section
+function openFold(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.classList.contains("fold")){d.open=true;d.scrollIntoView()}}
+addEventListener("hashchange",openFold);addEventListener("load",openFold);
+</script><script src="js/main.js" defer></script>
+<script src="js/pages.js" defer></script>
+</body></html>

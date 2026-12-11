@@ -4,23 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SoulHauss | Youth club for grown ups, Leeds</title>
-<meta name="description" content="SoulHauss is a community-led wellbeing hub in Leeds. Soulcials are creative Sunday afternoons for women and trans women, with a guest session, a free hot drink and no pressure.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#F3EFDD">
+<meta name="description" content="SoulHauss is a Cultural House in Leeds rooted in creativity, learning and belonging. Soulcials are welcoming, community-led experiences bringing women together to explore and better understand their health and wellbeing.">
+<meta name="theme-color" content="#FFF8F1">
 <meta property="og:title" content="SoulHauss | Youth club for grown ups, Leeds">
-<meta property="og:description" content="Creative Sunday afternoons in Leeds for women and trans women. A guest session, a free hot drink and no pressure.">
+<meta property="og:description" content="SoulHauss is a Cultural House in Leeds rooted in creativity, learning and belonging. Soulcials are welcoming, community-led experiences bringing women together to explore and better understand their health and wellbeing.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soulhauss.github.io/soulhauss/">
 <meta property="og:image" content="https://soulhauss.github.io/soulhauss/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A drawn red front door with a gold sun behind it and the words: Knock twice to come in.">
+<meta property="og:image:alt" content="A drawn red front door with a gold sun behind it and the words: Ring the bell to come in.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Jost:wght@300..800&family=Caveat:wght@500..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-<script>(function(d){d.classList.add('js');if(!location.hash)d.classList.add('door-closed');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]calm\b/.test(location.search))d.classList.add('calm')}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/home.css">
+<script>(function(d){d.classList.add('js');var inside=false;try{inside=sessionStorage.getItem('sh-door')==='1'}catch(e){}if(inside)d.classList.add('came-in');else if(!location.hash)d.classList.add('door-closed');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]calm\b/.test(location.search))d.classList.add('calm')}catch(e){}})(document.documentElement);</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -30,29 +29,16 @@
       "@id": "https://soulhauss.com/#org",
       "name": "SoulHauss",
       "url": "https://soulhauss.com/",
-      "description": "A community-led wellbeing hub in Leeds for women and trans women.",
+      "description": "A Cultural House in Leeds rooted in creativity, learning and belonging, for adults aged 18 and over.",
       "email": "connect@soulhauss.com",
       "areaServed": "Leeds",
-      "founder": { "@type": "Person", "name": "Shannon Cowan" },
-      "sameAs": ["https://www.instagram.com/soulhauss_/", "https://www.tiktok.com/@soulhauss"]
-    },
-    {
-      "@type": "Event",
-      "name": "Soulcial: LEGO art with Nkem",
-      "startDate": "2026-12-13T15:00:00+00:00",
-      "endDate": "2026-12-13T16:30:00+00:00",
-      "eventStatus": "https://schema.org/EventScheduled",
-      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "location": {
-        "@type": "Place",
-        "name": "Cosy Club Leeds",
-        "address": { "@type": "PostalAddress", "streetAddress": "Albion Street", "addressLocality": "Leeds", "postalCode": "LS1 5AA", "addressCountry": "GB" }
+      "founder": {
+        "@type": "Person",
+        "name": "Shannon Cowan"
       },
-      "description": "A cosy, social battery friendly afternoon of LEGO art for women and trans women (18+). A hot drink is included with every ticket.",
-      "organizer": { "@id": "https://soulhauss.com/#org" },
-      "offers": [
-        { "@type": "Offer", "name": "General admission", "price": "13.00", "priceCurrency": "GBP", "availability": "https://schema.org/InStock", "url": "https://buytickets.at/soulhauss/2161450" },
-        { "@type": "Offer", "name": "Community discount", "price": "8.00", "priceCurrency": "GBP", "availability": "https://schema.org/InStock", "url": "https://buytickets.at/soulhauss/2161450" }
+      "sameAs": [
+        "https://www.instagram.com/soulhauss_/",
+        "https://www.tiktok.com/@soulhauss"
       ]
     }
   ]
@@ -76,11 +62,11 @@
   </defs>
 </svg>
 
-<!-- The front door. Knock twice, like calling for a friend in 2002. -->
+<!-- The front door. Ring the bell, like calling for a friend in 2002. -->
 <div class="door" id="door" role="dialog" aria-modal="true" aria-label="Welcome to SoulHauss">
   <div class="door__scene" id="door-scene">
     <p class="door__kicker">SoulHauss, Leeds</p>
-    <p class="door__title">Knock twice <em>to come in.</em></p>
+    <p class="door__title">Ring the bell <em>to come in.</em></p>
     <div class="doorway" id="doorway" aria-hidden="true">
       <svg class="door__sun lineart" viewBox="0 0 440 440"><g class="aura"><circle cx="220" cy="220" r="216" fill="url(#aura)"/><circle class="rays" cx="220" cy="220" r="181" fill="none" stroke="#E9B454" stroke-width="37" stroke-dasharray="1.6 14.3" opacity=".8"/><circle cx="220" cy="220" r="151" fill="none" stroke="#E9B454" stroke-width="1.3" opacity=".85"/></g></svg>
       <svg class="doorway__wall" viewBox="0 0 360 470">
@@ -106,7 +92,12 @@
           <!-- postcode plate -->
           <rect x="298" y="206" width="50" height="30" rx="5" fill="#F3EFDD" stroke="#2A2413" stroke-width="2.2"/>
         </g>
-        <text x="323" y="227" text-anchor="middle" class="plate">LS1</text>
+        <text x="323" y="227" text-anchor="middle" class="plate">LS2</text>
+        <g class="bell" id="doorbell">
+          <circle class="bell__pulse" cx="319" cy="282" r="23" fill="none" stroke="#A44819" stroke-width="3"/>
+          <rect x="299" y="256" width="40" height="52" rx="20" fill="#E9B454" stroke="#2A2413" stroke-width="2.6"/>
+          <circle class="bell__btn" cx="319" cy="282" r="11" fill="#A44819" stroke="#2A2413" stroke-width="2.4"/>
+        </g>
         <text x="180" y="460" text-anchor="middle" class="mat">come as you are</text>
       </svg>
       <div class="doorway__glow"></div>
@@ -122,8 +113,6 @@
           <rect x="55" y="136" width="70" height="17" rx="4" fill="#E9B454" stroke="#2A2413" stroke-width="2.2"/>
           <path d="M66 144.500h48" stroke="#2A2413" stroke-width="2.2" stroke-linecap="round"/>
           <circle cx="90" cy="60" r="8" fill="#E9B454" stroke="#2A2413" stroke-width="2.2"/>
-          <circle cx="90" cy="80" r="14" fill="none" stroke="#2A2413" stroke-width="9"/>
-          <circle cx="90" cy="80" r="14" fill="none" stroke="#E9B454" stroke-width="2.8"/>
           <circle cx="168" cy="150" r="7" fill="#E9B454" stroke="#2A2413" stroke-width="2.2"/>
         </svg>
       </div>
@@ -131,27 +120,37 @@
     <button class="door__skip" id="door-skip" type="button">or walk straight in</button>
   </div>
   <div class="door__flood" aria-hidden="true"></div>
-  <button class="door__hit" id="door-hit" type="button"><span class="sr-only">Knock on the door</span></button>
+  <button class="door__hit" id="door-hit" type="button"><span class="sr-only">Ring the doorbell</span></button>
 </div>
 
 <div class="grain" id="grain" aria-hidden="true"></div>
 <div class="motes" id="motes" aria-hidden="true"></div>
 
 <header class="top" id="top">
-  <div class="wrap top__in">
-    <div class="top__left">
-      <a class="wordmark" href="#top" aria-label="SoulHauss, back to the top"><img src="img/wordmark.png" alt="SoulHauss" width="510" height="86"></a>
-      <span class="previewtag">Preview</span>
+  <div class="wrap hh">
+    <div class="hh__brand">
+      <details class="menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary><nav aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="calendar.html">What's on</a><a href="community.html">Community</a><a href="guests.html">Guests</a><hr><a href="community.html#work">Work with us</a><a href="community.html#rules">Community Guidelines</a><a href="community.html#feedback">Feedback</a><a href="privacy.html">Privacy</a></nav></details>
+      <a class="wordmark" href="index.html" aria-label="SoulHauss home"><img src="img/wordmark-light.png" alt="SoulHauss" width="510" height="86"></a>
     </div>
-    <nav class="top__nav" aria-label="On this page">
-      <a href="#afternoon">What happens</a>
-      <a href="#guests">Guests</a>
-      <a href="#rules">House rules</a>
-      <a href="#good-to-know">Good to know</a>
+    <nav class="hh__nav" aria-label="Main">
+      <a href="about.html">About</a>
+      <a href="calendar.html">Calendar</a>
+      <a href="guests.html">Guests</a>
+      <a href="community.html">Community Board</a>
+      <a href="#contact">Contact us</a>
     </nav>
-    <div class="top__right">
-      <a class="minibat" href="#battery" aria-label="Your social battery. Change it."><i></i><i></i><i></i><i></i><i></i></a>
-      <a class="top__book" href="https://buytickets.at/soulhauss/2161450" rel="noopener">Tickets</a>
+  </div>
+  <div class="sbar">
+    <div class="wrap sbar__in">
+      <p class="sbar__q"><b>What's your social battery today?</b> <span>Tap a dot</span></p>
+      <div class="sbar__dots" role="group" aria-label="Your social battery, from empty to full">
+        <button type="button" class="sbdot" data-level="1" aria-label="Running on empty"></button>
+        <button type="button" class="sbdot" data-level="2" aria-label="A bit flat"></button>
+        <button type="button" class="sbdot" data-level="3" aria-label="Half charged"></button>
+        <button type="button" class="sbdot" data-level="4" aria-label="Feeling sociable"></button>
+        <button type="button" class="sbdot" data-level="5" aria-label="Fully charged"></button>
+      </div>
+      <p class="sbar__state" id="sbar-state" aria-live="polite"></p>
     </div>
   </div>
 </header>
@@ -159,343 +158,213 @@
 <main id="main">
 
   <!-- 1. Opening -->
-  <section class="hero" aria-labelledby="hero-h">
-    <div class="wrap hero__grid">
-      <div class="hero__art"><div class="art" id="hero-art" aria-hidden="true"></div></div>
-      <div class="hero__copy">
-        <h1 class="h1" id="hero-h" tabindex="-1">Youth club for <em>grown ups.</em></h1>
-        <p class="lead">
-          <span class="say say--low">A quiet, cosy Sunday afternoon in Leeds for women and trans women. Sit down, make something, sip something. That is allowed.</span>
-          <span class="say say--mid">SoulHauss is a community-led wellbeing hub in Leeds. Come to a Soulcial: a creative Sunday afternoon for women and trans women, exactly as you are.</span>
-          <span class="say say--high">Creative Sunday afternoons in Leeds for women and trans women. New faces and the kind of good energy that fills your cup.</span>
-        </p>
-        <ul class="promises" role="list"><li>A guest session</li><li>A free hot drink</li><li>Zero pressure</li></ul>
+  <section class="hero intro" aria-labelledby="hero-h">
+    <div class="wrap intro__grid">
+      <div class="intro__copy">
+        <h1 class="h1" id="hero-h" tabindex="-1">A&nbsp;Community Centre for <em>Grown Ups</em></h1>
+        <p class="intro__sub">SoulHauss is a welcoming cultural space that inspires growth, creativity, belonging and comfort.</p>
+        <ul class="promises intro__list" role="list">
+          <li><a href="https://www.tickettailor.com/events/soulhauss/2580431" rel="noopener">Lounge</a></li>
+          <li><a href="https://www.tickettailor.com/events/soulhauss/2580432" rel="noopener">Read n Chill</a></li>
+          <li><a href="https://www.tickettailor.com/events/soulhauss/2580435" rel="noopener">Women's Soulcial</a></li>
+        </ul>
         <div class="hero__cta">
-          <a class="btn" id="hero-book" href="https://buytickets.at/soulhauss/2161450" rel="noopener">Book your seat</a>
-          <a class="textlink" href="#afternoon">See what happens at a Soulcial</a>
+          <a class="btn" id="hero-book" href="https://www.tickettailor.com/events/soulhauss" rel="noopener">Calendar</a>
+          <a class="textlink" href="community.html">See our community board</a>
         </div>
-        <a class="next" href="https://buytickets.at/soulhauss/2161450" rel="noopener">
-          <span class="next__date"><b>13</b><span>Dec</span></span>
-          <span class="next__body">
-            <span class="next__label">Next Soulcial, and the last one at Cosy Club</span>
-            <span class="next__title">LEGO art with Nkem</span>
-            <span class="next__meta">Sunday, 3pm to 4:30pm. Cosy Club, Leeds. From £8.</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. Social battery -->
-  <section class="band band--sand bat" id="battery" aria-labelledby="bat-h">
-    <div class="edge" aria-hidden="true"></div>
-    <div class="wrap bat__grid">
-      <div class="bat__intro">
-        <h2 class="h2 reveal" id="bat-h">How's your <em>social battery</em> today?</h2>
-        <p class="lead">Every Soulcial is social battery friendly. So is this page. Tap a circle to say how you feel, and the page will meet you there.</p>
-        <div class="bat__art">
-          <div class="halo" aria-hidden="true"></div>
-          <div class="art breathe" id="portrait" role="img" aria-label="A drawing of a woman with a big afro in profile, eyes closed and peaceful, with a halo of light behind her, a hoop earring, a nose stud and a small moon tattoo on her neck"></div>
-        </div>
-      </div>
-      <div class="bat__play">
-        <div class="battery" id="battery-ui">
-          <div class="battery__body">
-            <span class="battery__cell" style="--c:var(--sage)"></span>
-            <span class="battery__cell" style="--c:var(--sage-deep)"></span>
-            <span class="battery__cell" style="--c:var(--amber)"></span>
-            <span class="battery__cell" style="--c:var(--pop-soft)"></span>
-            <span class="battery__cell" style="--c:var(--pop)"></span>
+        <div class="next intro__next">
+          <p class="next__date"><b>7</b><span>Jan</span></p>
+          <div class="next__body">
+            <p class="next__label">Thursday 7 January 2027</p>
+            <h2 class="next__title">Lounge and Read n Chill</h2>
+            <p class="next__meta">Co-work, Create, Relax, Read, Connect, Learn.</p>
+            <p class="next__meta">Roots of Respect, 16 Blenheim Terrace, Woodhouse, Leeds LS2 9HN</p>
+            <p class="next__meta next__times"><a href="https://www.tickettailor.com/events/soulhauss/2580431" rel="noopener">Lounge, 12:30pm to 5pm</a> <a href="https://www.tickettailor.com/events/soulhauss/2580432" rel="noopener">Read n Chill, 5:30pm to 7:30pm</a></p>
           </div>
-          <span class="battery__nub" aria-hidden="true"></span>
-          <input class="battery__input" id="battery-input" type="range" min="1" max="5" step="1" value="3" aria-label="Your social battery, from empty to full" aria-valuetext="Half charged">
         </div>
-        <div class="bat__ends" aria-hidden="true"><span>Empty</span><span>Full</span></div>
-        <div class="bat__answer" aria-live="polite">
-          <p class="bat__state" id="bat-state">Half charged.</p>
-          <p class="bat__say" id="bat-say">Drift between a quiet craft and a proper chat. Both are the point.</p>
-        </div>
+      </div>
+      <div class="intro__art">
+        <svg class="sun" viewBox="0 0 440 440" aria-hidden="true" focusable="false">
+          <circle class="sun__rays" cx="220" cy="220" r="190" fill="none" stroke-width="36" stroke-dasharray="3 16.9"/>
+          <circle class="sun__rays sun__rays--long" cx="220" cy="220" r="195" fill="none" stroke-width="46" stroke-dasharray="1.6 58.1" stroke-dashoffset="-10"/>
+          <circle class="sun__ring" cx="220" cy="220" r="160" fill="none" stroke-width="1.5"/>
+          <circle class="sun__disc" cx="220" cy="220" r="148"/>
+        </svg>
+        <div class="drawn drawn--hero"><img src="img/hero-base.webp" width="1330" height="1182" alt="Illustration of two people in side profile with their eyes closed, back to back in front of a golden sun, one with a big cloud of dark curls and a gold hoop earring, one with short cropped curls"><svg class="lines" viewBox="0 0 1330 1182" aria-hidden="true"><defs><mask id="draw-hero" maskUnits="userSpaceOnUse" x="0" y="0" width="1330" height="1182"><path class="draw" pathLength="1000" style="--delay:0.00s" d="M421 533 L423 521 L427 509 L433 499 L439 489 L447 480 L454 470 L463 462 L472 455 L482 448 L493 442 L505 439 L515 433 L527 430 L538 426 L548 419 L560 416 L572 413 L584 413 L596 410 L607 407 L619 403 L629 397 L641 393 L653 392 L664 388 L675 382 L686 377 L696 370 L705 361 L715 355 L724 347 L733 339 L742 332 L751 323 L758 313 L766 304 L773 295 L780 285 L786 274 L792 264 L798 254 L801 242 L804 231 L807 219 L808 213"/><path class="draw" pathLength="1000" style="--delay:0.25s" d="M203 915 L214 910 L225 906 L237 903 L249 900 L261 900 L272 899 L284 898 L296 899 L308 900 L320 900 L332 903 L344 904 L356 907 L367 910 L379 914 L390 917 L401 922 L412 926 L423 931 L434 937 L443 945 L454 951 L464 957 L474 963 L484 969 L495 975 L505 981 L513 990 L523 997 L533 1004 L542 1012 L551 1019 L559 1028 L568 1036 L576 1045 L585 1053 L593 1062 L602 1070 L610 1079 L617 1089 L628 1095 L637 1103 L646 1111 L656 1119 L664 1128 L674 1135 L685 1142 L697 1145 L708 1151 L719 1156 L730 1160 L742 1164 L754 1166 L766 1167 L778 1169 L790 1169 L802 1170 L814 1171 L826 1170 L838 1169 L850 1166 L862 1163 L873 1160 L885 1157 L896 1152 L907 1147 L917 1141 L928 1135 L938 1128 L947 1120 L957 1114 L966 1106 L975 1098 L983 1089 L992 1081 L999 1071 L1007 1062 L1014 1052 L1021 1042 L1026 1032 L1034 1022 L1040 1012 L1042 1008"/></mask></defs><image href="img/hero-lines.webp" width="1330" height="1182" mask="url(#draw-hero)"/></svg></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. The afternoon -->
-  <section class="band noon" id="afternoon" aria-labelledby="noon-h">
+  
+
+  <!-- 2. SoulHauss Experiences -->
+  <section class="band band--wine xps" id="experiences" aria-labelledby="xps-h">
     <div class="edge" aria-hidden="true"></div>
     <div class="wrap">
-      <h2 class="h2 reveal" id="noon-h">One Sunday afternoon, <em>start to finish.</em></h2>
-      <div class="noon__grid">
-        <div class="thread" id="thread" aria-hidden="true">
-          <span class="thread__line"></span>
-          <span class="thread__ink"></span>
-          <span class="thread__now"><i></i><b id="noon-time">3:00pm</b></span>
+      <h2 class="h2" id="xps-h">SoulHauss <em>Experiences.</em></h2>
+    </div>
+    <ul class="xp-list" role="list">
+      <li class="xp" style="--lab:var(--olive)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-lounge">
+            <img src="img/exp-lounge.jpg" width="900" height="900" loading="lazy" alt="SoulHauss Lounge poster: co-work, crafts, chill, with a green lamp, plants, books and an orange sofa">
+            <span class="xp__label"><span class="xp__title">SoulHauss Lounge</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-lounge">
+            <h3 class="xp__title">SoulHauss Lounge</h3>
+            <div class="xp__text">
+              <p><strong>Create, Co-work, Chill &amp; Connect.</strong></p>
+              <p>Think of a vibey tea house with a cosy, welcoming atmosphere and a mix of spaces to make yourself comfortable. Kick back on a sofa with a blanket, relax by candlelight or settle in at a desk to get some work done.</p>
+              <p>Whether your social battery is full or running low, the Lounge is a place where you can come solo, meet people, get creative or simply enjoy being around others. No pressure, just good vibes and room to be yourself.</p>
+            </div>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://www.tickettailor.com/events/soulhauss/2580431" rel="noopener">Book 7 January</a>
+              <button class="xp__turn" type="button">Turn back</button>
+            </div>
+          </div>
         </div>
-        <ol class="noon__steps" id="noon-steps">
-          <li class="step" data-what="Ease in">
-            <div class="step__text">
-              <p class="step__time">3:00</p>
-              <h3 class="step__h">Ease in.</h3>
-              <p>Laid back arts and crafts are already on the table. Settle wherever feels right while the Cosy Club team sorts your drink. It comes free with your ticket.</p>
+      </li>
+      <li class="xp" style="--lab:var(--ink)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-soulcial">
+            <img src="img/exp-soulcial.jpg" width="900" height="900" loading="lazy" alt="Women's Soulcial poster: a pink hibiscus and a lit candle on a golden background">
+            <span class="xp__label"><span class="xp__title">Women's Soulcial</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-soulcial">
+            <h3 class="xp__title">Women's Soulcial</h3>
+            <div class="xp__text">
+              <p>Soulcials are welcoming, community-led experiences bringing women together to explore and better understand their health and wellbeing.</p>
+              <p>From periods, hormones and reproductive health to mental wellbeing, relationships and menopause, we believe every woman deserves access to knowledge, support and open conversations at every stage of life.</p>
+              <p>Each Soulcial features expert guests, shared experiences and opportunities to ask questions, learn, connect and get creative.</p>
+              <p>No judgement, no pressure and no question too big or small.</p>
             </div>
-            <figure class="print print--slide print--step" style="--r:1.5deg"><img src="img/s05.jpg" alt="A free hot drink: women with hot chocolate at a Soulcial" width="864" height="1080" loading="lazy"></figure>
-          </li>
-          <li class="step" data-what="The guest session">
-            <div class="step__text">
-              <p class="step__time">3:20</p>
-              <h3 class="step__h">The guest session.</h3>
-              <p>Someone who knows their stuff leads something creative or calming. Pottery, crochet, LEGO art, a nervous system reset. Join in at your own pace.</p>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://www.tickettailor.com/events/soulhauss/2580435" rel="noopener">Book 24 January</a>
+              <button class="xp__turn" type="button">Turn back</button>
             </div>
-            <figure class="print print--slide print--step" style="--r:-1.5deg"><img src="img/s03.jpg" alt="Special guests: a guest speaker talking at the table" width="864" height="1080" loading="lazy"></figure>
-          </li>
-          <li class="step" data-what="Goodies to go">
-            <div class="step__text">
-              <p class="step__time">4:15</p>
-              <h3 class="step__h">Goodies to go.</h3>
-              <p>You leave with a few little free gifts, for you or for someone you love, to keep the good feeling going at home.</p>
+          </div>
+        </div>
+      </li>
+      <li class="xp" style="--lab:var(--olive)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-read">
+            <img src="img/exp-read.jpg" width="900" height="900" loading="lazy" alt="Read n Chill poster: reading glasses on a stack of books beside a warm mug">
+            <span class="xp__label"><span class="xp__title">Read n Chill</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-read">
+            <h3 class="xp__title">Read n Chill</h3>
+            <div class="xp__text">
+              <p>Do you love getting lost in a good book, want to make more time for it, or finally finish that one you've been meaning to pick up? This is for you!</p>
+              <p>A relaxed, welcoming book club for anyone who enjoys a good read or wants to get into the habit.</p>
+              <p>Bring along whatever you're reading and kick back in our super cosy atmosphere. Have a little chat, meet new people or find a quiet spot to settle in and enjoy some uninterrupted time to yourself.</p>
             </div>
-            <figure class="print print--slide print--step" style="--r:1.2deg"><img src="img/s09.jpg" alt="Free gifts: wrapped gifts in a basket" width="864" height="1080" loading="lazy"></figure>
-          </li>
-        </ol>
-      </div>
-    </div>
-    <div class="expect">
-      <div class="wrap"><h3 class="h3 expect__h">What to expect, in SoulHauss's own pictures</h3></div>
-      <ul class="strip" role="list">
-        <li><figure class="print print--slide" style="--r:1.6deg"><img src="img/s06.jpg" alt="Calming creative sessions: colouring with felt tips" width="864" height="1080" loading="lazy"></figure></li>
-        <li><figure class="print print--slide" style="--r:-1.4deg"><img src="img/s07.jpg" alt="A social battery friendly environment: a woman colouring quietly" width="864" height="1080" loading="lazy"></figure></li>
-        <li><figure class="print print--slide" style="--r:1deg"><img src="img/s04.jpg" alt="Wellbeing sessions: a Soulcial quiz sheet" width="864" height="1080" loading="lazy"></figure></li>
-        <li><figure class="print print--slide" style="--r:-1.2deg"><img src="img/s08.jpg" alt="Authentic connections: two women hugging" width="864" height="1080" loading="lazy"></figure></li>
-        <li><figure class="print print--slide" style="--r:1.2deg"><img src="img/s10.jpg" alt="A collage of women at different Soulcials" width="864" height="1080" loading="lazy"></figure></li>
-      </ul>
-      <p class="crate__hint wrap" aria-hidden="true">Swipe for more</p>
-    </div>
-  </section>
-
-  <!-- 4. Guests -->
-  <section class="band band--wine crate-sec" id="guests" aria-labelledby="guests-h">
-    <div class="edge" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="crate-sec__head">
-        <h2 class="h2 reveal" id="guests-h">Every Soulcial has <em>a guest.</em></h2>
-        <p class="lead">Local women who know their stuff, from potters to coaches. These are the sessions so far. Tap a card to turn it over.</p>
-      </div>
-    </div>
-    <ul class="crate" id="crate" role="list">
-
-      <li class="sleeve" style="--art:var(--pop); --lab:var(--ink); --labfg:var(--paper)">
-        <button class="sleeve__btn" type="button" aria-pressed="false">
-          <span class="sleeve__inner">
-            <span class="sleeve__face sleeve__front">
-              <span class="sleeve__art">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="100" height="60" fill="#BF4317"/>
-                  <g>
-                    <circle cx="10" cy="10" r="7" fill="#B9BC8F"/><circle cx="30" cy="10" r="7" fill="#7C8450"/><circle cx="50" cy="10" r="7" fill="#EBD3A4"/><circle cx="70" cy="10" r="7" fill="#F3EFDD"/><circle cx="90" cy="10" r="7" fill="#D08838"/>
-                    <circle cx="10" cy="30" r="7" fill="#F3EFDD"/><circle cx="30" cy="30" r="7" fill="#D08838"/><circle cx="50" cy="30" r="7" fill="#B9BC8F"/><circle cx="70" cy="30" r="7" fill="#7C8450"/><circle cx="90" cy="30" r="7" fill="#EBD3A4"/>
-                    <circle cx="10" cy="50" r="7" fill="#7C8450"/><circle cx="30" cy="50" r="7" fill="#EBD3A4"/><circle cx="50" cy="50" r="7" fill="#F3EFDD"/><circle cx="70" cy="50" r="7" fill="#D08838"/><circle cx="90" cy="50" r="7" fill="#B9BC8F"/>
-                  </g>
-                </svg>
-                <span class="sleeve__sticker">Next up</span>
-              </span>
-              <span class="sleeve__label">
-                <span class="sleeve__cat"><span>SoulHauss network</span><span>SH 006</span></span>
-                <span class="sleeve__title">LEGO art</span>
-                <span class="sleeve__with">with Nkem</span>
-              </span>
-            </span>
-            <span class="sleeve__face sleeve__back">
-              <span class="sleeve__cat"><span>The notes</span><span>SH 006</span></span>
-              <span class="sleeve__when">Sunday 13 December 2026, 3pm to 4:30pm</span>
-              <span class="sleeve__notes">Flower pots, pins, keyrings and jewellery, all built from LEGO. You leave with your own custom builds, just in time for the festive season.</span>
-              <span class="sleeve__find">@nkem on Instagram</span>
-            </span>
-          </span>
-        </button>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://www.tickettailor.com/events/soulhauss/2580432" rel="noopener">Book 7 January</a>
+              <button class="xp__turn" type="button">Turn back</button>
+            </div>
+          </div>
+        </div>
       </li>
-
-      <li class="sleeve" style="--art:var(--paper); --lab:var(--olive); --labfg:var(--paper)">
-        <button class="sleeve__btn" type="button" aria-pressed="false">
-          <span class="sleeve__inner">
-            <span class="sleeve__face sleeve__front">
-              <span class="sleeve__art">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="100" height="60" fill="#F3EFDD"/>
-                  <g fill="none" stroke-width="6.5" stroke-linejoin="miter">
-                    <polyline stroke="#7C8450" points="-10,12 0,4 10,12 20,4 30,12 40,4 50,12 60,4 70,12 80,4 90,12 100,4 110,12"/>
-                    <polyline stroke="#B9BC8F" points="-10,23 0,15 10,23 20,15 30,23 40,15 50,23 60,15 70,23 80,15 90,23 100,15 110,23"/>
-                    <polyline stroke="#EBD3A4" points="-10,34 0,26 10,34 20,26 30,34 40,26 50,34 60,26 70,34 80,26 90,34 100,26 110,34"/>
-                    <polyline stroke="#D08838" points="-10,45 0,37 10,45 20,37 30,45 40,37 50,45 60,37 70,45 80,37 90,45 100,37 110,45"/>
-                    <polyline stroke="#BF4317" points="-10,56 0,48 10,56 20,48 30,56 40,48 50,56 60,48 70,56 80,48 90,56 100,48 110,56"/>
-                  </g>
-                </svg>
-              </span>
-              <span class="sleeve__label">
-                <span class="sleeve__cat"><span>SoulHauss network</span><span>SH 005</span></span>
-                <span class="sleeve__title">Crochet and chill</span>
-                <span class="sleeve__with">with Keesha, Knitted By Kee</span>
-              </span>
-            </span>
-            <span class="sleeve__face sleeve__back">
-              <span class="sleeve__cat"><span>The notes</span><span>SH 005</span></span>
-              <span class="sleeve__when">Sunday 11 October 2026</span>
-              <span class="sleeve__notes">The basics of crochet, making our own little squares and coasters. Beginner friendly from the first stitch.</span>
-              <span class="sleeve__find">@knittedbykee on Instagram</span>
-            </span>
-          </span>
-        </button>
-      </li>
-
-      <li class="sleeve" style="--art:var(--amber); --lab:var(--paper); --labfg:var(--ink)">
-        <button class="sleeve__btn" type="button" aria-pressed="false">
-          <span class="sleeve__inner">
-            <span class="sleeve__face sleeve__front">
-              <span class="sleeve__art">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="100" height="60" fill="#D08838"/>
-                  <circle cx="50" cy="60" r="52" fill="#BF4317"/>
-                  <circle cx="50" cy="60" r="42" fill="#EBD3A4"/>
-                  <circle cx="50" cy="60" r="32" fill="#B9BC8F"/>
-                  <circle cx="50" cy="60" r="22" fill="#7C8450"/>
-                  <circle cx="50" cy="60" r="12" fill="#F3EFDD"/>
-                </svg>
-              </span>
-              <span class="sleeve__label">
-                <span class="sleeve__cat"><span>SoulHauss network</span><span>SH 004</span></span>
-                <span class="sleeve__title">Be kind to your mind</span>
-                <span class="sleeve__with">with Virginia, Funky Fresh Coaching</span>
-              </span>
-            </span>
-            <span class="sleeve__face sleeve__back">
-              <span class="sleeve__cat"><span>The notes</span><span>SH 004</span></span>
-              <span class="sleeve__when">Sunday 9 August 2026</span>
-              <span class="sleeve__notes">The power of our inner dialogue, and how we can each show ourselves a little more kindness.</span>
-              <span class="sleeve__find">@funkyfreshcoaching on Instagram</span>
-            </span>
-          </span>
-        </button>
-      </li>
-
-      <li class="sleeve" style="--art:var(--sage); --lab:var(--ink); --labfg:var(--paper)">
-        <button class="sleeve__btn" type="button" aria-pressed="false">
-          <span class="sleeve__inner">
-            <span class="sleeve__face sleeve__front">
-              <span class="sleeve__art">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="100" height="60" fill="#B9BC8F"/>
-                  <polygon points="-6,60 24,0 38,0 8,60" fill="#BF4317"/>
-                  <polygon points="14,60 44,0 58,0 28,60" fill="#D08838"/>
-                  <polygon points="34,60 64,0 78,0 48,60" fill="#EBD3A4"/>
-                  <polygon points="54,60 84,0 98,0 68,60" fill="#7C8450"/>
-                  <polygon points="74,60 104,0 118,0 88,60" fill="#F3EFDD"/>
-                </svg>
-              </span>
-              <span class="sleeve__label">
-                <span class="sleeve__cat"><span>SoulHauss network</span><span>SH 003</span></span>
-                <span class="sleeve__title">Fitness that feels real</span>
-                <span class="sleeve__with">with Skye, Skye M Fitness</span>
-              </span>
-            </span>
-            <span class="sleeve__face sleeve__back">
-              <span class="sleeve__cat"><span>The notes</span><span>SH 003</span></span>
-              <span class="sleeve__when">Sunday 14 June 2026</span>
-              <span class="sleeve__notes">Practical, supportive guidance for women. Confidence, strength and an approach you can actually keep up.</span>
-              <span class="sleeve__find">@skyemfitness on Instagram</span>
-            </span>
-          </span>
-        </button>
-      </li>
-
-      <li class="sleeve" style="--art:var(--sand); --lab:var(--pop); --labfg:var(--paper)">
-        <button class="sleeve__btn" type="button" aria-pressed="false">
-          <span class="sleeve__inner">
-            <span class="sleeve__face sleeve__front">
-              <span class="sleeve__art">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="100" height="60" fill="#EBD3A4"/>
-                  <circle cx="64" cy="32" r="46" fill="#D08838"/>
-                  <circle cx="64" cy="32" r="36" fill="#BF4317"/>
-                  <circle cx="64" cy="32" r="26" fill="#B9BC8F"/>
-                  <circle cx="64" cy="32" r="16" fill="#F3EFDD"/>
-                  <circle cx="64" cy="32" r="6" fill="#2A2413"/>
-                </svg>
-              </span>
-              <span class="sleeve__label">
-                <span class="sleeve__cat"><span>SoulHauss network</span><span>SH 002</span></span>
-                <span class="sleeve__title">Pottery and chill</span>
-                <span class="sleeve__with">with Joce, J Clayworks</span>
-              </span>
-            </span>
-            <span class="sleeve__face sleeve__back">
-              <span class="sleeve__cat"><span>The notes</span><span>SH 002</span></span>
-              <span class="sleeve__when">Sunday 14 June 2026</span>
-              <span class="sleeve__notes">Joce shared her tips and techniques so everyone could make something special to take home.</span>
-              <span class="sleeve__find">@j.clayworks on Instagram</span>
-            </span>
-          </span>
-        </button>
-      </li>
-
-      <li class="sleeve" style="--art:var(--sage-deep); --lab:var(--paper); --labfg:var(--ink)">
-        <button class="sleeve__btn" type="button" aria-pressed="false">
-          <span class="sleeve__inner">
-            <span class="sleeve__face sleeve__front">
-              <span class="sleeve__art">
-                <svg viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <rect width="100" height="60" fill="#7C8450"/>
-                  <polygon points="50,-22 102,30 50,82 -2,30" fill="#B9BC8F"/>
-                  <polygon points="50,-10 90,30 50,70 10,30" fill="#EBD3A4"/>
-                  <polygon points="50,2 78,30 50,58 22,30" fill="#D08838"/>
-                  <polygon points="50,14 66,30 50,46 34,30" fill="#BF4317"/>
-                  <polygon points="50,24 56,30 50,36 44,30" fill="#F3EFDD"/>
-                </svg>
-              </span>
-              <span class="sleeve__label">
-                <span class="sleeve__cat"><span>SoulHauss network</span><span>SH 001</span></span>
-                <span class="sleeve__title">Diamond art and a reset</span>
-                <span class="sleeve__with">with Shannon, founder of SoulHauss</span>
-              </span>
-            </span>
-            <span class="sleeve__face sleeve__back">
-              <span class="sleeve__cat"><span>The notes</span><span>SH 001</span></span>
-              <span class="sleeve__when">Sunday 26 April 2026</span>
-              <span class="sleeve__notes">A diamond art session, then a step by step workshop to reset your nervous system for the week ahead.</span>
-              <span class="sleeve__find">@soulhauss_ on Instagram</span>
-            </span>
-          </span>
-        </button>
+      <li class="xp" style="--lab:var(--ink)">
+        <div class="xp__inner">
+          <button class="xp__face xp__front" type="button" aria-controls="xp-games">
+            <img src="img/exp-games.jpg" width="900" height="900" loading="lazy" alt="Singles Games Night poster: stacked wooden blocks, two dice and a deck of cards">
+            <span class="xp__label"><span class="xp__title">Singles Games Night</span><span class="xp__hint">Tap to read more</span></span>
+          </button>
+          <div class="xp__face xp__back" id="xp-games">
+            <h3 class="xp__title">Singles Games Night</h3>
+            <div class="xp__text">
+              <p><strong>Aged 25–35 and ready to meet someone new?</strong></p>
+              <p>Forget the dating apps! Join us for a relaxed, playful evening of games, laughs and real-life connections. We'll take care of the introductions – you just bring yourself!</p>
+              <p><strong>Think there could be a spark?</strong> Register your interest through our singles sign-up form and tell us a little about yourself and who you'd like to meet.</p>
+            </div>
+            <div class="xp__actions">
+              <a class="xp__book" href="https://docs.google.com/forms/d/e/1FAIpQLSfs5tGj38nNsCA6hN-s6XllcHEKwY4wo3P-0eKPyj1NnuFjqA/viewform" rel="noopener">Register your interest</a>
+              <button class="xp__turn" type="button">Turn back</button>
+            </div>
+          </div>
+        </div>
       </li>
     </ul>
-    <p class="crate__hint wrap" aria-hidden="true">Swipe for more</p>
   </section>
 
-  <!-- 5. Everyone -->
-  <section class="band invited" id="invited" aria-labelledby="inv-h">
+  <!-- Community Board -->
+  <section class="band band--sand board" id="board" aria-labelledby="board-h">
     <div class="edge" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="invited__head">
-        <h2 class="h2 reveal" id="inv-h">From <em>all walks</em> of life.</h2>
-        <p class="lead">Women and trans women, 18 and over, of every background and experience. Come on your own or bring someone. There is a seat either way.</p>
-      </div>
-      <div class="procession" id="procession" role="img" aria-label="Six women drawn full length in long dresses, each a different height, shape, age and skin tone, some with tattoos, piercings or a headscarf, each with a halo of light behind her and her eyes peacefully closed"></div>
-    </div>
+    <div class="wrap"><h2 class="h2" id="board-h">Community <em>Board.</em></h2></div>
+    <ul class="strip" role="list">
+        <li class="strip__wide"><figure class="print print--slide"><img src="img/board-chat.jpg" alt="Three women chatting over cups and colouring books at a table" width="1520" height="1080" loading="lazy"></figure></li>
+        <li><figure class="print print--slide"><img src="img/board-smile.jpg" alt="A woman with pink hair resting her chin on her hand and smiling" width="864" height="1080" loading="lazy"></figure></li>
+        <li><figure class="print print--slide"><img src="img/board-lounge.jpg" alt="A green velvet sofa with cushions and plants beside a tall window" width="864" height="1080" loading="lazy"></figure></li>
+        <li><figure class="print print--slide"><img src="img/board-colouring.jpg" alt="A woman in a pink top colouring in at a table" width="864" height="1080" loading="lazy"></figure></li>
+        <li><figure class="print print--slide"><img src="img/board-laughing.jpg" alt="Two women side by side, laughing" width="864" height="1080" loading="lazy"></figure></li>
+        <li><figure class="print print--slide"><img src="img/board-welcome.jpg" alt="A woman smiling across a table set with pens, cups and glasses" width="864" height="1080" loading="lazy"></figure></li>
+        <li><figure class="print print--slide"><img src="img/board-hug.jpg" alt="Two women hugging" width="864" height="1080" loading="lazy"></figure></li>
+        <!-- To add a video later, add an <li> holding a <figure class="print print--slide"> with:
+             <video controls playsinline preload="metadata" poster="img/NAME.jpg"><source src="img/NAME.mp4" type="video/mp4"></video> -->
+    </ul>
+    <p class="board__hint wrap" aria-hidden="true">Swipe for more</p>
   </section>
 
-  <!-- 6. House rules -->
-  <section class="band band--pop rules" id="rules" aria-labelledby="rules-h">
+  <!-- 8. Good to know and tickets -->
+  <section class="band band--sage know" id="good-to-know" aria-labelledby="know-h">
     <div class="edge" aria-hidden="true"></div>
-    <div class="wrap rules__grid">
-      <div>
-        <h2 class="rules__kicker" id="rules-h">House rules</h2>
-        <ul class="rules__list" role="list">
-          <li class="rule">No fluff.</li>
-          <li class="rule">No judgement.</li>
-          <li class="rule">What's shared here stays here.</li>
-          <li class="rule">Come as you are.</li>
-        </ul>
-      </div>
-      <div class="rules__note">
-        <p>SoulHauss is a community, led by the community, for the community. For real. Just humans being humans, and the occasional brew.</p>
-        <a class="btn btn--ink" href="https://drive.google.com/file/d/1U87a4hfTrTP8uXmrwR9IZz2xdZioe2c7/view" rel="noopener">Read the community guidelines</a>
+    <div class="wrap know__grid">
+      <div class="know__faq">
+        <h2 class="h2 reveal" id="know-h">Good to know.</h2>
+        <div class="know__list">
+          <div class="know__col">
+        <details class="q">
+          <summary>Who is invited?</summary>
+          <p>SoulHauss is for adults aged 18 and over, from all walks of life, backgrounds and experiences.</p>
+          <p>Most of our events are open to everyone. Our Women's Wellness Soulcials are exclusively for women aged 18+.</p>
+        </details>
+        <details class="q">
+          <summary>What's on at SoulHauss?</summary>
+          <p><b>Women's Wellness Soulcial.</b> Soulcials are welcoming, community-led experiences bringing women together to explore and better understand their health and wellbeing.</p>
+          <p>From periods, hormones and reproductive health to mental wellbeing, relationships and menopause, we believe every woman deserves access to knowledge, support and open conversations at every stage of life.</p>
+          <p>Each Soulcial features expert guests, shared experiences and opportunities to ask questions, learn, connect and get creative.</p>
+          <p>No judgement, no pressure and no question too big or small.</p>
+          <p><b>SoulHauss Lounge.</b> Create, Co-work, Chill &amp; Connect. Your home away from home. Pop in for a complimentary herbal tea, crafts, reading, co-working, games or just some company. No pressure to spend money, make conversation or be anything but yourself. Stay a little while or settle in.</p>
+          <p><b>Read n Chill.</b> A relaxed, welcoming book club for anyone who enjoys a good read or wants to get into the habit. Bring along whatever you're reading and kick back in our super cosy atmosphere.</p>
+          <p><b>Singles Games Night.</b> <strong>Aged 25–35 and ready to meet someone new?</strong></p>
+          <p>Forget the dating apps! Join us for a relaxed, playful evening of games, laughs and real-life connections. We'll take care of the introductions – you just bring yourself!</p>
+          <p><strong>Think there could be a spark?</strong> Register your interest through our singles sign-up form and tell us a little about yourself and who you'd like to meet.</p>
+        </details>
+        <details class="q">
+          <summary>Social battery friendly? Coming on your own?</summary>
+          <p>You don't have to be switched on all the time. Chat, join an activity, take a quiet moment or simply be around others. Nobody expects you to be the most outgoing person in the room.</p>
+          <p>And absolutely come on your own. Lots of people do. Just come as you are.</p>
+        </details>
+        <details class="q">
+          <summary>Booking and refreshments</summary>
+          <p>All events need booking in advance and spaces are limited, so get your ticket before you come. <a href="https://www.tickettailor.com/events/soulhauss" rel="noopener">See upcoming events and tickets</a>.</p>
+          <p>Complimentary herbal tea is included. You're welcome to bring your own food and drinks, within reason. Anything extra is listed on the event page.</p>
+        </details>
+          </div>
+          <div class="know__col">
+        <details class="q">
+          <summary>Where is it and how do I get in?</summary>
+          <p>Roots of Respect, 16 Blenheim Terrace, Woodhouse Lane, Leeds LS2 9HN.</p>
+          <p>When you arrive, press the buzzer for Roots of Respect and a member of our team will let you in.</p>
+        </details>
+        <details class="q">
+          <summary>Is the venue accessible?</summary>
+          <p>There are stairs up to the main entrance and stairs to the toilets. There is no stairlift or lift.</p>
+          <p>If you have access needs or want to talk about the venue first, <a href="mailto:connect@soulhauss.com">get in touch</a>.</p>
+        </details>
+        <details class="q">
+          <summary>Is there parking?</summary>
+          <p>These car parks are within walking distance:</p>
+          <ul>
+            <li><b>Rose Bowl, Leeds Beckett University</b>, 197 Portland Crescent, LS2 3AW. About 5 to 10 minutes' walk. Listed by Roots of Respect as a nearby option.</li>
+            <li><b>Woodhouse Lane Car Park</b>, Woodhouse Lane, LS2 8BN. About 5 to 10 minutes' walk. Council run.</li>
+            <li><b>CitiPark Merrion Centre</b>, 5 Merrion Way, LS2 8BT. About 10 to 20 minutes' walk. Listed as open 24 hours.</li>
+          </ul>
+          <p>Please check charges, availability and restrictions before you travel.</p>
+        </details>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -504,14 +373,6 @@
   <section class="band founder" aria-labelledby="founder-h">
     <div class="edge" aria-hidden="true"></div>
     <div class="wrap founder__grid">
-      <figure class="venue-print">
-        <svg class="venue-print__rays" viewBox="0 0 440 440" aria-hidden="true"><circle cx="220" cy="220" r="181" fill="none" stroke="#E9B454" stroke-width="20" stroke-dasharray="2.2 13.8"/></svg>
-        <img src="img/cosy-club.svg" alt="A drawing of the Cosy Club corner where Soulcials happen: a palm in a terracotta urn on a stacked round patterned seat, velvet tub chairs, marble tables with small amber lamps and drinks menus, a bird of paradise plant and a floor lamp" width="1330" height="1412" loading="lazy">
-        <span class="venue-print__glow" style="--x:70.2%;--y:65.2%;--s:12%" aria-hidden="true"></span>
-        <span class="venue-print__glow" style="--x:74.2%;--y:52.5%;--s:7.5%;--d:-1.3s" aria-hidden="true"></span>
-        <span class="venue-print__glow" style="--x:17.6%;--y:52.1%;--s:7%;--d:-2.2s" aria-hidden="true"></span>
-        <span class="venue-print__glow" style="--x:73.3%;--y:35%;--s:11%;--d:-.7s" aria-hidden="true"></span>
-      </figure>
       <div class="founder__copy">
         <h2 class="h2 reveal" id="founder-h">A note <em>from Shannon.</em></h2>
         <div class="founder__note">
@@ -521,56 +382,10 @@
           <p>Come as you are, whatever phase of life you are in and however you are feeling. I cannot wait to see you there.</p>
         </div>
         <p class="founder__sig">Shannon x</p>
-        <p class="founder__flag">Draft for Shannon to make her own, written from her posts.</p>
       </div>
     </div>
-  </section>
-
-  <!-- 8. Good to know and tickets -->
-  <section class="band band--sand know" id="good-to-know" aria-labelledby="know-h">
-    <div class="edge" aria-hidden="true"></div>
-    <div class="wrap know__grid">
-      <div class="know__faq">
-        <h2 class="h2 reveal" id="know-h">Good to know.</h2>
-        <details class="q" open>
-          <summary>Who is invited?</summary>
-          <p>Women and trans women, 18 and over, from all walks of life, backgrounds and experiences.</p>
-        </details>
-        <details class="q">
-          <summary>What is a Soulcial?</summary>
-          <p>Think early 2000s youth club, but for adults, rooted in creativity, community, knowledge and wellness. Each one brings together special guests and creative sessions to inspire, fulfil and recharge you.</p>
-        </details>
-        <details class="q">
-          <summary>What does social battery friendly mean?</summary>
-          <p>There is no pressure to socialise in any particular way. Sit quietly and get stuck into something creative, have a deep chat or drift between the two. It is designed with introverts, extroverts and introverted extroverts in mind.</p>
-        </details>
-        <details class="q">
-          <summary>Can I come on my own?</summary>
-          <p>Yes. Show up exactly as you are, on your own or with a friend.</p>
-        </details>
-        <details class="q">
-          <summary>Do I need to be creative?</summary>
-          <p>No. The sessions are led by people who know their stuff and you can join in at your own pace.</p>
-        </details>
-        <details class="q">
-          <summary>Where and when is the next one?</summary>
-          <p>Sunday 13 December 2026, 3pm to 4:30pm, at Cosy Club, Albion Street, Leeds LS1 5AA. It is our last Soulcial at Cosy Club.</p>
-        </details>
-      </div>
-
-      <div class="know__tickets" id="tickets">
-        <h2 class="h3" id="tickets-h">Tickets for Sunday 13 December</h2>
-        <div class="stub">
-          <div class="stub__main"><span class="stub__name">General admission</span><span class="stub__note">A hot drink is included</span></div>
-          <div class="stub__price">£13</div>
-        </div>
-        <div class="stub stub--b">
-          <div class="stub__main"><span class="stub__name">Community discount</span><span class="stub__note">For those who need it. A hot drink is included</span></div>
-          <div class="stub__price">£8</div>
-        </div>
-        <a class="btn btn--wide" id="tickets-book" href="https://buytickets.at/soulhauss/2161450" rel="noopener">Book your seat</a>
-        <p class="small">Booking is handled by Ticket Tailor. Cosy Club, Albion Street, Leeds LS1 5AA.</p>
-      </div>
+  <div class="welcome" id="invited">
+      <div class="drawn drawn--everyone"><img class="welcome__art" src="img/everyone-base.webp" width="2000" height="667" loading="lazy" alt="Illustration of eight people of different ages and backgrounds standing side by side in profile with their eyes closed"><svg class="lines" viewBox="0 0 2000 667" aria-hidden="true"><defs><mask id="draw-everyone" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="667"><path class="draw" pathLength="1000" style="--delay:0.00s" d="M3 577 L9 566 L17 557 L20 543 L25 529 L44 534 L55 529 L65 523 L75 515 L85 510 L97 506 L108 502 L120 499 L132 497 L144 496 L156 497 L168 499 L179 502 L190 506 L200 512 L210 518 L220 525 L229 533 L238 541 L247 548 L255 558 L263 566 L271 575 L279 584 L288 592 L299 598 L309 605 L320 611 L330 618 L340 623 L352 627 L363 631 L375 633 L387 634 L399 634 L411 630 L423 629 L434 626 L445 622 L456 617 L467 612 L478 608 L489 602 L500 597 L510 591 L521 585 L531 579 L542 574 L553 568 L564 565 L576 561 L587 557 L599 556 L611 555 L623 555 L635 557 L646 560 L656 565 L667 569 L677 574 L689 577 L699 583 L709 589 L720 594 L731 600 L741 606 L752 611 L762 617 L773 622 L784 626 L796 627 L808 628 L820 626 L832 625 L843 621 L844 620"/><path class="draw" pathLength="1000" style="--delay:0.25s" d="M764 526 L772 517 L780 508 L788 499 L796 490 L805 482 L815 475 L826 470 L837 464 L849 462 L860 460 L872 459 L884 460 L896 462 L907 465 L918 471 L928 478 L940 483 L949 491 L959 499 L968 506 L976 515 L984 524 L991 534 L1000 542 L1008 551 L1016 559 L1025 567 L1031 578 L1040 586 L1049 593 L1059 599 L1069 605 L1080 609 L1090 614 L1102 618 L1113 621 L1124 624 L1136 625 L1148 626 L1160 626 L1171 624 L1183 622 L1195 619 L1206 614 L1217 610 L1229 606 L1240 602 L1251 597 L1262 592 L1273 587 L1283 582 L1295 579 L1305 573 L1316 568 L1327 564 L1338 560 L1350 557 L1362 556 L1374 556 L1386 556 L1398 557 L1409 559 L1421 563 L1432 566 L1443 571 L1454 576 L1465 581 L1475 587 L1485 594 L1496 599 L1506 605 L1516 613 L1527 616 L1539 620 L1551 623 L1563 626 L1575 628 L1587 630 L1599 628 L1611 626 L1622 623 L1632 619 L1642 614 L1652 610 L1662 605 L1672 601 L1689 605 L1697 595 L1701 581 L1710 574 L1720 567 L1729 560 L1737 551 L1740 536 L1749 527 L1768 531 L1778 524 L1787 516 L1798 510 L1808 504 L1819 499 L1831 494 L1843 492 L1854 490 L1867 487 L1879 491 L1890 492 L1902 495 L1914 498 L1925 503 L1943 495 L1954 501 L1957 519 L1967 526 L1976 535 L1984 544 L1993 551 L1990 577"/><path class="draw" pathLength="1000" style="--delay:0.50s" d="M982 450 L990 441 L1000 433 L1010 426 L1017 416 L1028 409 L1039 403 L1050 399 L1063 399 L1075 398 L1087 398 L1099 401 L1110 406 L1120 410 L1131 416 L1140 423 L1150 430 L1159 438 L1170 444 L1179 451 L1190 456 L1202 459 L1213 462 L1224 459 L1235 453 L1242 443 L1251 437 L1261 430 L1270 421 L1279 413 L1288 406 L1298 398 L1309 392 L1320 388 L1331 385 L1343 383 L1356 384 L1367 386 L1379 389 L1390 394 L1400 399 L1411 404 L1421 410 L1430 417 L1439 425 L1449 433 L1457 441 L1465 450 L1469 455"/><path class="draw" pathLength="1000" style="--delay:0.75s" d="M1563 561 L1572 553 L1581 546 L1591 540 L1602 535 L1613 530 L1625 528 L1637 527 L1648 527 L1660 530 L1672 532 L1682 536 L1693 541 L1703 547 L1722 539 L1730 550 L1732 567 L1739 577 L1750 582 L1761 588 L1772 594 L1782 600 L1793 606 L1805 610 L1816 614 L1828 617 L1840 619 L1852 619 L1854 619"/><path class="draw" pathLength="1000" style="--delay:1.00s" d="M256 477 L266 470 L274 462 L278 446 L286 437 L309 451 L319 447 L329 442 L339 440 L350 438 L361 436 L371 441 L381 442 L393 438 L403 442 L413 447 L423 452 L449 424 L460 430 L471 438 L480 446 L486 460 L493 470 L492 474"/><path class="draw" pathLength="1000" style="--delay:1.25s" d="M1748 492 L1751 480 L1758 470 L1765 460 L1773 451 L1783 445 L1793 437 L1798 422 L1812 424 L1824 421 L1836 419 L1848 419 L1860 421 L1871 426 L1881 431 L1891 436 L1901 442 L1915 443 L1919 456 L1928 463 L1937 471 L1945 479 L1951 490 L1955 502 L1961 512 L1963 514"/><path class="draw" pathLength="1000" style="--delay:1.50s" d="M631 160 L621 168 L613 178 L608 190 L607 203 L608 215 L606 227 L601 239 L592 247 L582 254 L571 259 L560 265 L550 273 L542 284 L539 298 L540 311 L545 322 L552 330 L559 340 L567 350 L567 362 L559 371 L548 376 L536 380 L524 383 L511 387 L501 396 L492 407 L489 421 L489 434 L488 440"/><path class="draw" pathLength="1000" style="--delay:1.75s" d="M1171 101 L1161 108 L1152 117 L1146 128 L1139 138 L1133 148 L1124 157 L1116 165 L1104 169 L1093 173 L1081 175 L1070 178 L1058 180 L1045 181 L1034 188 L1024 195 L1016 205 L1011 217 L1009 229"/><path class="draw" pathLength="1000" style="--delay:2.00s" d="M419 198 L407 204 L398 214 L393 227 L392 240 L396 252 L399 263 L399 267"/></mask></defs><image href="img/everyone-lines.webp" width="2000" height="667" mask="url(#draw-everyone)"/></svg></div>
     </div>
   </section>
 
@@ -579,13 +394,13 @@
     <div class="edge" aria-hidden="true"></div>
     <div class="wrap nextup__grid">
       <div>
-        <h2 class="h2 reveal" id="nextup-h">The end of an era. <em>The start of the next one.</em></h2>
-        <p class="lead">Sunday 13 December is the last ever Soulcial at Cosy Club. Something new is coming, and the list hears about it first.</p>
+        <h2 class="h2" id="nextup-h">Stay in the loop, <em>we have lots of good things for you.</em></h2>
       </div>
       <form class="join" id="join" novalidate>
+<input type="text" name="website2" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <div class="field">
-          <label for="j-name">First name</label>
-          <input id="j-name" name="name" type="text" autocomplete="given-name" required>
+          <label for="j-name">Full name</label>
+          <input id="j-name" name="name" type="text" autocomplete="name" required>
         </div>
         <div class="field">
           <label for="j-email">Email</label>
@@ -594,19 +409,72 @@
         </div>
         <label class="check">
           <input type="checkbox" name="consent" id="j-consent" required>
-          <span>Yes, email me SoulHauss news and dates. I can unsubscribe at any time.</span>
+          <span>Yes, contact me with the goodies! I can unsubscribe at any time. <a href="privacy.html">Privacy policy</a></span>
         </label>
         <button class="btn btn--ink btn--wide" type="submit">Tell me first</button>
-        <p class="join__done" id="j-done" role="status" hidden>Lovely. In the live site you would now be on the list. This preview does not collect or store anything.</p>
+        <p class="join__done" id="j-done" role="status" hidden>Lovely. You are on the list.</p>
       </form>
+    </div>
+    <div class="powered" role="group" aria-label="Powered by">
+      <p class="powered__h">Powered by</p>
+      <div class="powered__view"><div class="powered__track"><ul><li class="powered__logo powered__logo--lcc"><img src="img/partner-leeds-city-council.png" alt="Leeds City Council" width="550" height="160"></li><li>Myles Dacres</li><li>Emma Fielding</li><li class="powered__logo powered__logo--ror"><img src="img/partner-roots-of-respect.png" alt="Roots of Respect" width="594" height="215"></li></ul><ul aria-hidden="true"><li class="powered__logo powered__logo--lcc"><img src="img/partner-leeds-city-council.png" alt="Leeds City Council" width="550" height="160"></li><li>Myles Dacres</li><li>Emma Fielding</li><li class="powered__logo powered__logo--ror"><img src="img/partner-roots-of-respect.png" alt="Roots of Respect" width="594" height="215"></li></ul><ul aria-hidden="true"><li class="powered__logo powered__logo--lcc"><img src="img/partner-leeds-city-council.png" alt="Leeds City Council" width="550" height="160"></li><li>Myles Dacres</li><li>Emma Fielding</li><li class="powered__logo powered__logo--ror"><img src="img/partner-roots-of-respect.png" alt="Roots of Respect" width="594" height="215"></li></ul><ul aria-hidden="true"><li class="powered__logo powered__logo--lcc"><img src="img/partner-leeds-city-council.png" alt="Leeds City Council" width="550" height="160"></li><li>Myles Dacres</li><li>Emma Fielding</li><li class="powered__logo powered__logo--ror"><img src="img/partner-roots-of-respect.png" alt="Roots of Respect" width="594" height="215"></li></ul></div></div>
     </div>
   </section>
 </main>
 
-<footer class="band band--olive foot">
+<!-- Sign-up pop-up: appears once as people reach the Community Board, closes with the cross -->
+<aside class="signpop" id="signpop" role="dialog" aria-labelledby="signpop-h" hidden>
+  <button class="signpop__close" type="button" aria-label="Close">&times;</button>
+  <h2 class="signpop__h" id="signpop-h">Stay in the loop, <em>we have lots of good things for you.</em></h2>
+  <form class="join" id="join-pop" novalidate>
+<input type="text" name="website2" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <div class="field">
+      <label for="p-name">Full name</label>
+      <input id="p-name" name="name" type="text" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="p-email">Email</label>
+      <input id="p-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      <p class="field__err" role="alert" hidden></p>
+    </div>
+    <label class="check">
+      <input type="checkbox" name="consent" required>
+      <span>Yes, contact me with the goodies! I can unsubscribe at any time. <a href="privacy.html">Privacy policy</a></span>
+    </label>
+    <button class="btn btn--ink btn--wide" type="submit">Tell me first</button>
+    <p class="join__done" role="status" hidden>Lovely. You are on the list.</p>
+  </form>
+</aside>
+
+<!-- Affirmation card: bottom left corner. The messages live in data/affirmations.json -->
+<div class="fab fab--left">
+  <div class="fab__card aff" id="aff-card" role="region" aria-label="A card for you" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <button class="aff__pick" type="button"><span class="dot" aria-hidden="true"></span><b>Pick a card</b><small>Tap to turn it over</small></button>
+    <div class="aff__back" hidden>
+      <p class="aff__msg" aria-live="polite" tabindex="-1"></p>
+      <p class="aff__sig">SoulHauss</p>
+      <button class="aff__again" type="button">Another card</button>
+    </div>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="aff-card"><span class="dot" aria-hidden="true"></span> Tap for your message</button>
+</div>
+
+<!-- Community message: a button in the corner that opens a small card -->
+<div class="fab">
+  <div class="fab__card" id="feedback-card" role="region" aria-label="Feedback" hidden>
+    <button class="fab__close" type="button" aria-label="Close">&times;</button>
+    <p class="fab__text">What do you think? Tell us what is working, what is not and what you would love to see.</p>
+    <a class="btn btn--ink btn--wide" href="community.html#feedback">Leave feedback</a>
+  </div>
+  <button class="fab__btn" type="button" aria-expanded="false" aria-controls="feedback-card"><span class="dot" aria-hidden="true"></span> Feedback</button>
+  <a class="fab__btn" href="community.html#rules"><span class="dot" aria-hidden="true"></span> Guidelines</a>
+</div>
+
+<footer class="band band--olive foot" id="contact">
   <div class="edge" aria-hidden="true"></div>
   <div class="wrap foot__grid">
-    <p class="foot__mark"><img src="img/wordmark.png" alt="SoulHauss" width="510" height="86" loading="lazy"></p>
+    <p class="foot__mark"><img src="img/wordmark-dark.png" alt="SoulHauss" width="510" height="86" loading="lazy"></p>
     <div class="foot__cols">
       <div>
         <h2 class="foot__h">Say hello</h2>
@@ -615,27 +483,28 @@
       </div>
       <div>
         <h2 class="foot__h">Follow along</h2>
-        <p><a href="https://www.instagram.com/soulhauss_/" rel="noopener">Instagram</a></p>
-        <p><a href="https://www.tiktok.com/@soulhauss" rel="noopener">TikTok</a></p>
+        <p class="social">
+          <a href="https://www.instagram.com/soulhauss_/" rel="noopener" aria-label="SoulHauss on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@soulhauss" rel="noopener" aria-label="SoulHauss on TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          </a>
+          <a href="https://t.me/+jyuRZJOMtBNkZWY0" rel="noopener" aria-label="SoulHauss community chat on Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M21 4 3 11.2l5.6 2.1L18 7.4l-7.2 7.4v4.4l3-3.4 4.3 3.2z"/></svg>
+          </a>
+        </p>
       </div>
       <div>
         <h2 class="foot__h">The small print</h2>
-        <p><a href="https://drive.google.com/file/d/1U87a4hfTrTP8uXmrwR9IZz2xdZioe2c7/view" rel="noopener">Community guidelines</a></p>
-        <p>A creative wellbeing hub in Leeds.</p>
+        <p><a href="community.html#rules">Community guidelines</a></p>
       </div>
     </div>
-    <p class="foot__preview">Preview for Shannon, not yet live. Photos are from SoulHauss's own Instagram. Design and build by Myles Dacres.</p>
   </div>
 </footer>
 
-<!-- Thumb bar on phones -->
-<div class="bar" id="bar" aria-hidden="true">
-  <a class="minibat minibat--bar" href="#battery" tabindex="-1" aria-label="Your social battery. Change it."><i></i><i></i><i></i><i></i><i></i></a>
-  <p class="bar__text"><b>Sun 13 Dec, 3pm</b><span>Cosy Club, Leeds. From £8</span></p>
-  <a class="btn btn--bar" href="https://buytickets.at/soulhauss/2161450" rel="noopener" tabindex="-1">Book</a>
-</div>
-
 <script src="js/art.js" defer></script>
+<script src="send.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
