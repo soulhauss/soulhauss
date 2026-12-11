@@ -113,7 +113,6 @@
 <div class="err" id="vl-err" role="alert"></div><button class="go" type="submit">Send my application</button>
 <p class="priv">See our <a href="privacy.html">privacy notice</a>.</p></form>
 <div class="ok" id="vl-ok" role="status" tabindex="-1"><h3>Thank you for applying!</h3><p>If you're shortlisted, we'll be in touch for an informal chat.</p></div></div></div>
-<p id="vol-closed" hidden><b>Applications for this round have now closed.</b> Email <a href="mailto:connect@soulhauss.com">connect@soulhauss.com</a> if you'd like to hear about the next one.</p>
 </div></details>
 </div></section>
 <section class="band band--sage pagebody"><div class="edge" aria-hidden="true"></div><div class="wrap narrow"><div><div class="board" id="bd"></div>
@@ -206,8 +205,6 @@ $("f").addEventListener("submit",e=>{e.preventDefault();let ok=true;
  if(r.ok){$("f").style.display="none";$("ok").classList.add("show")}
  else $("sendErr").textContent=r.notConnected?"This form is not connected yet, so nothing has been sent. (Draft site.)":"Sorry, that did not send. Please try again, or email connect@soulhauss.com."})});
 })();
-// volunteer applications close at 8pm UK time on 15 December 2026
-if(Date.now()>Date.parse("2026-12-15T20:00:00Z")){document.getElementById("vol-open").hidden=true;document.getElementById("vol-closed").hidden=false}
 // a link such as community.html#feedback opens that section
 function openFold(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.classList.contains("fold")){d.open=true;d.scrollIntoView()}}
 addEventListener("hashchange",openFold);addEventListener("load",openFold);
