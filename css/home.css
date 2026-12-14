@@ -381,6 +381,7 @@ html[data-battery="5"] .sun__rays,html[data-battery="5"] .sun__ring{stroke:#3B3D
 .powered__logo img{display:block;width:auto;max-width:none}
 .powered__logo--lcc img{height:46px}
 .powered__logo--ror img{height:52px}
+.powered__logo--sig img{height:52px}
 
 /* one wide group photo among the upright ones, so nobody is cropped off */
 .board .strip{align-items:center}
