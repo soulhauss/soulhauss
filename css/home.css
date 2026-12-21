@@ -207,18 +207,6 @@ html[data-mood="high"] .sun__rays,html[data-mood="high"] .sun__ring{stroke:var(-
 .founder__copy{width:100%;max-width:640px;margin-inline:auto}
 
 /* ---------- Sign-up pop-up ---------- */
-.signpop{position:fixed;z-index:39;right:max(14px,env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));width:min(360px,calc(100vw - 28px));max-height:calc(100vh - 96px);max-height:calc(100dvh - 96px);overflow:auto;padding:18px;border:3px solid var(--pop);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.32)}
-.signpop[hidden],.door-closed .signpop{display:none}
-.signpop__close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:inherit;font:400 1.7rem/1 var(--ff-display);cursor:pointer}
-.signpop__h{margin:0 40px 12px 0;font-family:var(--ff-display);font-size:1.3rem;line-height:1.25}
-.signpop__h em{color:var(--pop)}
-.signpop .join{display:grid;gap:10px;margin:0}
-.signpop .field{margin:0}
-.signpop .field input{height:46px}
-.signpop .check{font-size:.9rem}
-.signpop .check a{color:inherit}
-.signpop .join__done{margin:0}
-@media(max-width:899px){.signpop{left:50%;right:auto;transform:translateX(-50%)}}
 
 /* ---------- Stay in the loop, condensed ---------- */
 .band.nextup{padding-block:clamp(40px,6vw,60px)}
@@ -346,8 +334,6 @@ html[data-battery="5"] .sun__rays,html[data-battery="5"] .sun__ring{stroke:#3B3D
 /* keep the boxes standing out from the section behind them */
 .know .q{background:#FFF8F1;color:#2A2B15}
 .xps .xp__front{background-color:#2A2B15}
-/* two buttons stack in the right corner, so the sign-up pop-up sits above both */
-.signpop{bottom:calc(134px + env(safe-area-inset-bottom));max-height:calc(100vh - 154px);max-height:calc(100dvh - 154px)}
 
 /* plain round dots instead of stars */
 .promises li::before{width:9px;height:9px;border-radius:50%;-webkit-mask:none;mask:none}
@@ -355,9 +341,9 @@ html[data-battery="5"] .sun__rays,html[data-battery="5"] .sun__ring{stroke:#3B3D
 .aff__pick .dot{width:18px;height:18px}
 
 /* Instagram and TikTok as icons */
-.foot .social{display:flex;gap:12px}
-.foot .social a{display:grid;place-items:center;width:48px;height:48px;border:2px solid currentColor;border-radius:50%;color:inherit}
-.foot .social svg{width:22px;height:22px}
+.foot .social,.hello .social{display:flex;gap:12px}
+.foot .social a,.hello .social a{display:grid;place-items:center;width:48px;height:48px;border:2px solid currentColor;border-radius:50%;color:inherit;box-sizing:border-box}
+.foot .social svg,.hello .social svg{width:22px;height:22px}
 .foot .social a:hover{background:var(--paper);color:var(--olive);border-color:var(--paper)}
 
 /* ---------- Powered by: a slow rolling line of names ---------- */
@@ -496,3 +482,13 @@ details.menu>nav hr{border:0;border-top:1px solid rgba(42,36,19,.15);margin:6px 
 @media(min-width:700px){.xps--small .xp-list{max-width:470px}.xps--small .xp{max-width:none}}
 @media(min-width:900px){.xps--small .xp-list{max-width:860px}}
 @media(min-width:700px){.xps--small .xp-list{grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;gap:10px}.xps--small .xp__title{font-size:.95rem}.xps--small .xp__label{padding:8px 9px 10px}}
+
+/* Say hello and Follow along, in the sign-up section: centred, with headings that stand out */
+.hello{max-width:640px;margin:30px auto 0;padding:28px 0 0;border-top:1px solid rgba(42,36,19,.28);color:var(--ink);text-align:center}
+.hello .foot__cols{grid-template-columns:1fr;gap:30px;justify-items:center}
+.hello .foot__h{margin:0 0 10px;font-family:var(--ff-display);font-style:italic;font-weight:700;font-size:clamp(1.55rem,5.2vw,2rem);line-height:1.15;letter-spacing:0;color:var(--pop-deep)}
+.hello .foot__cols p{margin:0}
+.hello .foot__cols p:not(.social) a{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:48px;padding:0;margin-inline:auto;color:inherit;font-size:1.08rem}
+.hello .social{justify-content:center}
+.hello .social a:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+@media(min-width:600px){.hello .foot__cols{grid-template-columns:1fr 1fr;gap:32px}}

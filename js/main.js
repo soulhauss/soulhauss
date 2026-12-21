@@ -501,35 +501,4 @@
       });
     });
   });
-
-  /* ---------- Sign-up pop-up: once, at the Community Board, until crossed off ---------- */
-  const signpop = $('#signpop');
-  const board = $('#board');
-  const mainForm = $('#whats-next');
-  if (signpop && board && mainForm && 'IntersectionObserver' in window) {
-    let closed = false;
-    try { closed = sessionStorage.getItem('sh-signup') === '1'; } catch (e) { /* storage off */ }
-    if (!closed) {
-      let shown = false;
-      const shut = () => {
-        signpop.hidden = true;
-        try { sessionStorage.setItem('sh-signup', '1'); } catch (e) { /* storage off */ }
-      };
-      new IntersectionObserver((entries, io) => {
-        if (shown || root.classList.contains('door-closed')) return;
-        if (!entries.some((en) => en.isIntersecting)) return;
-        shown = true;
-        signpop.hidden = false;
-        io.disconnect();
-      }, { rootMargin: '0px 0px -40% 0px' }).observe(board);
-      // the full form is on screen, so the pop-up gets out of its way
-      new IntersectionObserver((entries) => {
-        if (entries.some((en) => en.isIntersecting)) { shown = true; signpop.hidden = true; }
-      }).observe(mainForm);
-      $('.signpop__close', signpop).addEventListener('click', shut);
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !signpop.hidden) shut(); });
-      // opening a corner card puts the pop-up away, so two things never overlap
-      $$('.fab__btn').forEach((b2) => b2.addEventListener('click', () => { if (!signpop.hidden) shut(); }));
-    }
-  }
 })();
