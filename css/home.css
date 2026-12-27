@@ -402,7 +402,7 @@ details.menu>nav hr{border:0;border-top:1px solid rgba(42,36,19,.15);margin:6px 
 .hh__brand details.menu>summary{justify-content:center;width:44px;padding:0;cursor:pointer;border-radius:10px}
 .hh__brand details.menu>summary svg{width:28px;height:28px}
 
-/* phones: smaller corner buttons, so "Tap for your message" sits clear of the right-hand pair */
+/* phones: smaller corner buttons, so "Tap for your affirmation" sits clear of the right-hand pair */
 @media(max-width:480px){.fab__btn{padding:0 13px;font-size:.86rem;gap:6px}}
 @media(max-width:359px){.fab--left .fab__btn{max-width:150px;text-align:left;line-height:1.2}}
 
