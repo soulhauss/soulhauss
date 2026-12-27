@@ -41,23 +41,23 @@
 <div class="kw">
   <div class="kw__top"><p class="kw__count" id="kw-count" aria-live="polite">Loading the messages</p><a class="kw__share" href="#share">Share your own</a></div>
   <svg id="kw-map" class="kw__map" viewBox="0 0 640 300" role="img" aria-label="A map of the world made of small dots. Each glowing dot is a place a kind message has come from. The messages are listed below the map."></svg>
-  <div class="kw__feed" id="kw-feed" tabindex="0" role="region" aria-label="Kind words from around the world. This list scrolls."></div>
+  <div class="kw__feed" id="kw-feed" tabindex="0" role="region" aria-label="Messages from around the world. This list scrolls."></div>
 </div>
 <details class="kw-form" id="share">
-  <summary><h2>Share a kind word</h2></summary>
+  <summary><h2>Your words count.</h2></summary>
   <div class="kw-form__body">
-  <p class="kw__help" id="kw-intro">Something kind, true or useful for someone else. Shannon reads every message first, so it may take a little while to appear, and we may not use every one.</p>
+  <div id="kw-intro"><p class="kw__lead">However big or small it feels to you, your input could change someone's life. Leave a story, a bit of wisdom or a kindness that helped you, or might help someone else.</p><p class="kw__help">Shannon reads every message first, so it may take a little while to appear, and we may not use every one.</p></div>
   <form id="kw-f" novalidate><div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website2" tabindex="-1" autocomplete="off"></label></div>
   <label class="l" for="kw-text">Your message</label>
-  <textarea id="kw-text" name="text" maxlength="200" required aria-describedby="kw-tip"></textarea>
-  <p class="kw__help" id="kw-tip"><span id="kw-left">200</span> characters left. Please do not include surnames, contact details or anything about other people.</p>
-  <p class="kw__help">Add a first name, city and country if you would like them shown. With a city and country, your message gets its own glowing dot on the map. All three are optional.</p>
+  <textarea id="kw-text" name="text" maxlength="400" required aria-describedby="kw-tip"></textarea>
+  <p class="kw__help" id="kw-tip"><span id="kw-left">400</span> characters left. Please do not include surnames, contact details, exact locations or anything that could identify someone else.</p>
+  <p class="kw__help">Add a city and country to get a glowing dot on the map. Your first name, city and country are all optional.</p>
   <div class="kw__grid">
     <div><label class="l" for="kw-name">First name <span class="opt">(optional)</span></label><input id="kw-name" name="name" type="text" maxlength="60" autocomplete="given-name"></div>
     <div><label class="l" for="kw-city">City <span class="opt">(optional)</span></label><input id="kw-city" name="city" type="text" maxlength="60" autocomplete="address-level2"></div>
     <div><label class="l" for="kw-country">Country <span class="opt">(optional)</span></label><input id="kw-country" name="country" type="text" maxlength="60" autocomplete="country-name"></div>
   </div>
-  <div class="consent"><input id="kw-consent" name="consent" type="checkbox" required><label for="kw-consent">I'm happy for SoulHauss to show my message on the public website, with my first name, city and country if I have added them, and a dot on the map. I know it may not be used, and I can ask for it to be taken down at any time.</label></div>
+  <div class="consent"><input id="kw-consent" name="consent" type="checkbox" required><label for="kw-consent">I'm happy for SoulHauss to show my message on its website and social media, with my first name, city and country if I have added them, and a dot on the map. I know it may not be used, and I can ask for it to be taken down at any time.</label></div>
   <div class="err" id="kw-err" role="alert"></div><button class="go" type="submit">Send for a quick look</button>
   <p class="priv">See our <a href="privacy.html#s7a">privacy notice</a>.</p></form>
   <div class="kw-ok" id="kw-ok" tabindex="-1" hidden><h2>Thank you.</h2><p>Your message is with us. We read every one before it goes up, so it may take a little while. If it is used, it will join the map.</p></div>

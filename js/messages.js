@@ -101,7 +101,7 @@
   var form = document.getElementById('kw-f');
   if (!form) return;
   var err = document.getElementById('kw-err'), button = form.querySelector('.go'), text = document.getElementById('kw-text'), left = document.getElementById('kw-left');
-  function tally() { left.textContent = String(200 - text.value.length); }
+  function tally() { left.textContent = String(400 - text.value.length); }
   text.addEventListener('input', tally);
   tally();
 

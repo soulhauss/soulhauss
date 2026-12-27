@@ -489,3 +489,4 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .kw-form[open] summary::after{content:'\2212'}
 .kw-form summary:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:8px}
 .kw-form__body{margin-top:10px}
+.kw__lead{font-size:1.08rem;line-height:1.5;margin:0 0 8px}
