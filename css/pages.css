@@ -490,3 +490,27 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .kw-form summary:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:8px}
 .kw-form__body{margin-top:10px}
 .kw__lead{font-size:1.08rem;line-height:1.5;margin:0 0 8px}
+/* Messages page: map and form side by side on a laptop, stacked on a phone. The form is compact so the fields stand out. */
+.kw-layout{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media(min-width:960px){.kw-layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px}}
+.kw-layout .kw{margin-bottom:0}
+.kw-form{padding:clamp(14px,3vw,20px)}
+.kw-form summary{min-height:40px}
+.kw-form summary::after{font-size:1.9rem}
+.kw-form summary h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(1.55rem,4.5vw,2rem);line-height:1.1;letter-spacing:0}
+.kw-form summary h2 em{font-style:italic;color:var(--pop-deep)}
+.kw-form__body{margin-top:6px}
+.kw__lead{font-size:.95rem;line-height:1.45;margin:0 0 4px}
+.kw-form .kw__help{font-size:.82rem;line-height:1.4;margin:5px 0 0;opacity:.85}
+.kw-form .l{font-size:.9rem;margin:10px 0 4px}
+.kw-form input[type=text],.kw-form textarea{font-size:1.05rem;padding:11px 13px;border-width:2.5px}
+.kw-form textarea{min-height:130px}
+.kw__grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0 10px}
+.kw-form .consent{margin:12px 0 4px;padding:10px 12px;gap:10px}
+.kw-form .consent label{font-size:.85rem;line-height:1.4}
+.kw-form .consent input{width:22px;height:22px}
+.kw-form .go{min-height:48px;margin-top:8px}
+.kw-form .priv{margin-top:8px;font-size:.82rem}
+.kw__grid .opt{display:block;font-size:.75rem}
+.kw-form textarea{min-height:110px}
+@media(max-width:559px){.kw__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kw__grid>div:nth-child(3){grid-column:1/-1}}
