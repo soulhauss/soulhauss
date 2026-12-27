@@ -437,3 +437,48 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .pagebody a.dates__go--invite{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:44px;padding:0 16px;border-radius:999px;background:transparent;border:2px solid #A44819;color:#7A3410;font-weight:700;font-size:.9rem;text-align:center;line-height:1.15;text-decoration:none}
 .pagebody a.dates__go--invite:hover{background:#A44819;color:#FFF8F1}
 @media(max-width:480px){.pagebody a.dates__go--invite{padding:4px 10px;max-width:96px;font-size:.84rem}}
+
+/* Kind words: the map, the scrolling list and the form to share one */
+.kw{background:#3A3D1F;color:#F3EFDD;border-radius:20px;padding:16px;margin-bottom:28px}
+.kw__top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.kw__count{margin:0;font-size:.95rem;color:#E7DDBE}
+.kw__share{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#E9B454;color:#2A2413;font-weight:600;text-decoration:none}
+.kw__share:hover{background:#F3C874}
+.kw__map{display:block;width:100%;height:auto}
+.kw__mk{cursor:pointer;outline:none}
+.kw__mk:focus-visible .kw__core{stroke:#fff;stroke-width:2}
+.kw__pulse{transform-box:fill-box;transform-origin:center;animation:kwp 2.8s ease-out infinite}
+@keyframes kwp{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+.calm .kw__pulse{animation:none;opacity:.35}
+@media(prefers-reduced-motion:reduce){.kw__pulse{animation:none;opacity:.35}.kw__feed{scroll-behavior:auto}}
+.kw__feed{margin-top:12px;max-height:320px;overflow-y:auto;border-top:1px solid rgba(243,239,221,.25);padding:12px 4px 2px 0;scroll-behavior:smooth;outline:none}
+.calm .kw__feed{scroll-behavior:auto}
+.kw__feed:focus-visible{box-shadow:0 0 0 3px #E9B454}
+.kw__msg{display:block;width:100%;text-align:left;font:inherit;color:#F3EFDD;background:rgba(243,239,221,.08);border:1.5px solid rgba(243,239,221,.22);border-radius:14px;padding:12px 16px;margin:0 0 10px;cursor:pointer}
+.kw__msg:hover{border-color:rgba(243,239,221,.5)}
+.kw__msg[aria-pressed="true"]{border-color:#E9B454;background:rgba(233,180,84,.14)}
+.kw__msg q{display:block;quotes:none;font-family:'Playfair Display',serif;font-size:1.15rem;line-height:1.4}
+.kw__msg small{display:block;margin-top:6px;font-size:.85rem;color:#D9CFAF}
+.kw__empty{margin:0;padding:8px 2px;color:#E7DDBE}
+.kw-form{background:var(--white);color:var(--ink);border:2px solid #3B3D1E;border-radius:20px;padding:clamp(18px,4vw,28px)}
+.kw-form h2{margin:0 0 6px}
+.kw-form .l{display:block;font-weight:600;margin:16px 0 6px}
+.kw-form .opt{font-weight:400;opacity:.75}
+.kw-form input[type=text],.kw-form textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+.kw-form textarea{min-height:110px;resize:vertical}
+.kw-form input:focus-visible,.kw-form textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.kw-form [aria-invalid]{border-color:#7A1F06}
+.kw__help{font-size:.92rem;margin:6px 0 0;opacity:.9}
+.kw__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 14px}
+@media(min-width:600px){.kw__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kw-form .consent{display:flex;gap:12px;align-items:flex-start;margin:18px 0 8px;padding:14px;background:var(--sand);border-radius:12px}
+.kw-form .consent input{width:24px;height:24px;flex:none;margin-top:2px}
+.kw-form .consent label{margin:0;font-weight:400}
+.kw-form .err{color:#7A1F06;font-weight:700;margin:6px 0 0}
+.kw-form .err:empty{display:none}
+.kw-form .go{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;margin-top:10px;font:inherit;font-weight:600;cursor:pointer}
+.kw-form .go[disabled]{opacity:.7;cursor:wait}
+.kw-form .priv{font-size:.88rem;margin-top:14px}
+.kw-ok:focus{outline:none}
+.kw-ok h2{margin:0 0 6px}
+.kw-form form{background:none;border:0;box-shadow:none;padding:0;margin:0;border-radius:0}
