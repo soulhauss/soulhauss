@@ -514,3 +514,15 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .kw__grid .opt{display:block;font-size:.75rem}
 .kw-form textarea{min-height:110px}
 @media(max-width:559px){.kw__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kw__grid>div:nth-child(3){grid-column:1/-1}}
+.pagebody #bd .cardx--link{padding:18px 18px 20px;align-self:start;grid-column:1/-1}
+.cardx--link h3{margin:0 0 8px}
+.cardx--link p+p{margin-top:14px}
+.cardx--link .btn{width:100%;text-align:center}
+/* Community Board: the "Messages from the world" card, centred, with the dotted map behind it */
+.pagebody #bd .cardx--link{grid-column:1/-1;justify-self:center;width:100%;max-width:460px;box-sizing:border-box;text-align:center;padding:30px clamp(20px,6vw,34px) 28px;border-radius:22px;color:var(--paper);background:#2B2D14 url(../img/world-dots.svg) center 46%/118% auto no-repeat;box-shadow:0 14px 34px rgba(30,22,6,.32)}
+.pagebody #bd .cardx--link h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:clamp(1.5rem,5vw,1.85rem);line-height:1.12;margin:0 0 10px;color:var(--paper)}
+.pagebody #bd .cardx--link h3 em{font-style:italic;color:var(--gold)}
+.pagebody #bd .cardx--link p{font-size:.98rem;line-height:1.5;color:var(--paper);max-width:34ch;margin-inline:auto}
+.pagebody #bd .cardx--link p+p{margin-top:18px}
+.pagebody #bd .cardx--link .btn{width:auto;min-width:0;display:inline-flex;justify-content:center;background:var(--gold);color:var(--ink);border-color:var(--gold);padding-inline:28px}
+.pagebody #bd .cardx--link .btn:hover,.pagebody #bd .cardx--link .btn:focus-visible{background:var(--paper);border-color:var(--paper)}

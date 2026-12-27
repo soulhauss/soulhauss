@@ -1,6 +1,14 @@
 {
   "items": [
     {
+      "type": "link",
+      "title": "Messages from",
+      "text": "Read stories, wisdom and kindness from people around the world, and leave one of your own.",
+      "href": "messages.html",
+      "button": "Read and share",
+      "accent": "the world"
+    },
+    {
       "type": "photo",
       "image": "img/board-chat.jpg",
       "alt": "Three women chatting over cups and colouring books at a table",

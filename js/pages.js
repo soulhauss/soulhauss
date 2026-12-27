@@ -14,9 +14,10 @@
    return '<div class="cardx">'+(p?'<img src="'+esc(p)+'" alt="Portrait of '+esc(x.name)+'">':ph("Photo to add"))+'<h3>'+esc(x.name)+'</h3>'+(x.role?'<p>'+esc(x.role)+'</p>':'')+(x.bio?'<p>'+esc(x.bio)+'</p>':'')+(l?'<p><a href="'+esc(l)+'" rel="noopener">Find them online</a></p>':'')+'</div>'}).join("")});
  var b=document.getElementById("bd");
  if(b)load("data/board.json","items",function(list){
-  list=list.filter(function(x){return x&&(x.type==="note"||x.agreed)});
+  list=list.filter(function(x){return x&&(x.type==="note"||x.type==="link"||x.agreed)});
   if(!list.length){var h="";["A good brew","Setting up","Craft table","Tea break","Good people","Golden hour"].forEach(function(t){h+='<div class="cardx">'+ph("Photo goes here")+'<h3>'+t+'</h3><p>Caption to add</p></div>'});b.innerHTML=h;return}
   b.innerHTML=list.map(function(x){
+   if(x.type==="link"){var u=/^[a-z0-9-]+\.html$/.test(String(x.href||""))?x.href:safe(x.href);return '<div class="cardx cardx--link"><h3>'+esc(x.title)+(x.accent?' <em>'+esc(x.accent)+'</em>':'')+'</h3><p>'+esc(x.text)+'</p>'+(u?'<p><a class="btn btn--ink" href="'+esc(u)+'">'+esc(x.button||"Open")+'</a></p>':"")+'</div>'}
    if(x.type==="note")return '<div class="cardx"><h3>'+esc(x.quote)+'</h3><p>'+esc(x.source)+'</p></div>';
    var p=img(x.image),v=safe(x.videoLink),h=x.title||x.caption;
    return '<div class="cardx'+(x.wide?' cardx--wide':'')+'">'+(p?'<img src="'+esc(p)+'" alt="'+esc(x.alt||h||"Community photo")+'">':ph("Photo to add"))+(h?'<h3>'+esc(h)+'</h3>':'')+(x.description?'<p>'+esc(x.description)+'</p>':'')+(v?'<p><a href="'+esc(v)+'" rel="noopener">Watch'+(x.duration?' ('+esc(x.duration)+')':'')+'</a></p>':'')+'</div>'}).join("")});
