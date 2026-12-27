@@ -482,3 +482,10 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
 .kw-ok:focus{outline:none}
 .kw-ok h2{margin:0 0 6px}
 .kw-form form{background:none;border:0;box-shadow:none;padding:0;margin:0;border-radius:0}
+.kw-form summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.kw-form summary::-webkit-details-marker{display:none}
+.kw-form summary h2{margin:0}
+.kw-form summary::after{content:'+';font-size:2.2rem;line-height:1;flex:none;color:#A44819}
+.kw-form[open] summary::after{content:'\2212'}
+.kw-form summary:focus-visible{outline:3px solid var(--ink);outline-offset:6px;border-radius:8px}
+.kw-form__body{margin-top:10px}
