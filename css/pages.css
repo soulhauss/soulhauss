@@ -433,3 +433,6 @@ html[data-battery="3"] .inner .band.pagebody:has(.letter) .tile.k-green{backgrou
  /* once one is open, the other three tuck into a row above it */
  .pagebody .doors:has(.fold[open]){max-width:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 }
+/* Invite only events: a label in place of the Book button */
+.pagebody .dates__go--invite{display:inline-flex;align-items:center;justify-content:center;min-width:76px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #A44819;color:#7A3410;font-weight:700;font-size:.9rem;text-align:center;line-height:1.15}
+@media(max-width:480px){.pagebody .dates__go--invite{padding:4px 10px;max-width:96px;font-size:.84rem}}
